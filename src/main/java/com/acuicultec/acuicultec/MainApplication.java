@@ -1,0 +1,51 @@
+package com.acuicultec.acuicultec;
+
+import io.github.palexdev.materialfx.theming.JavaFXThemes;
+import io.github.palexdev.materialfx.theming.MaterialFXStylesheets;
+import io.github.palexdev.materialfx.theming.UserAgentBuilder;
+import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+import javafx.scene.Parent;
+import javafx.stage.StageStyle;
+
+import java.io.IOException;
+
+public class MainApplication extends Application {
+
+    private static Stage stage;
+
+    @Override
+    public void start(Stage stage) throws IOException {
+        MainApplication.stage = stage;
+        stage.initStyle(StageStyle.UNDECORATED);
+        changeScene("login.fxml");
+
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+
+    public static void changeScene(String fxml) {
+        try {
+            Parent root = FXMLLoader.load(MainApplication.class.getResource("fxml/" + fxml));
+            stage.setScene(new Scene(root));
+            stage.centerOnScreen();
+            stage.setTitle("JavaFX App");
+            stage.show();
+            UserAgentBuilder.builder()
+                    .themes(JavaFXThemes.MODENA) // Optional if you don't need JavaFX's default theme, still recommended though
+                    .themes(MaterialFXStylesheets.forAssemble(true)) // Adds the MaterialFX's default theme. The boolean argument is to include legacy controls
+                    .setDeploy(true) // Whether to deploy each theme's assets on a temporary dir on the disk
+                    .setResolveAssets(true) // Whether to try resolving @import statements and resources urls
+                    .build() // Assembles all the added themes into a single CSSFragment (very powerful class check its documentation)
+                    .setGlobal(); // Finally, sets the produced stylesheet as the global User-Agent stylesheet
+        } catch (IOException e) {
+            e.printStackTrace();
+            System.out.println("ERROR" + e.getMessage());
+        }
+    }
+
+}
