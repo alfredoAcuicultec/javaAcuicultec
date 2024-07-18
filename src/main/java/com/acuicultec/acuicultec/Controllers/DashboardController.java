@@ -43,6 +43,7 @@ public class DashboardController implements Initializable {
         try {
             FXMLLoader loader = new FXMLLoader(MainApplication.class.getResource("fxml/" + fxml));
             BorderPane newPane = loader.load();
+            pnlContenido.getChildren().clear();
             pnlContenido.setCenter(newPane);
         } catch (IOException e) {
             System.out.println(e.getMessage());
