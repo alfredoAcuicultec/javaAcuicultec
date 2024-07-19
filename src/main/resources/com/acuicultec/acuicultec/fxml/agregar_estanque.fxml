@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import io.github.palexdev.materialfx.controls.MFXButton?>
+<?import io.github.palexdev.materialfx.controls.MFXComboBox?>
+<?import io.github.palexdev.materialfx.controls.MFXTextField?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.paint.Color?>
+<?import javafx.scene.text.Font?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1">
+   <columnConstraints>
+      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+   </columnConstraints>
+   <rowConstraints>
+      <RowConstraints maxHeight="50.0" minHeight="10.0" prefHeight="10.0" vgrow="SOMETIMES" />
+      <RowConstraints minHeight="10.0" prefHeight="100.0" vgrow="SOMETIMES" />
+      <RowConstraints maxHeight="100.0" minHeight="10.0" prefHeight="40.0" vgrow="SOMETIMES" />
+   </rowConstraints>
+   <children>
+      <GridPane GridPane.rowIndex="1">
+         <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+         </rowConstraints>
+         <children>
+            <MFXTextField borderGap="0.0" floatMode="ABOVE" floatingText="Nombre estanque" floatingTextGap="4.0" maxWidth="1.7976931348623157E308" measureUnitGap="0.0">
+               <GridPane.margin>
+                  <Insets left="10.0" right="10.0" />
+               </GridPane.margin>
+            </MFXTextField>
+            <MFXTextField borderGap="0.0" floatMode="ABOVE" floatingText="Capacidad" floatingTextGap="4.0" maxWidth="1.7976931348623157E308" measureUnitGap="0.0" GridPane.columnIndex="1">
+               <GridPane.margin>
+                  <Insets left="10.0" right="10.0" />
+               </GridPane.margin>
+            </MFXTextField>
+            <MFXComboBox borderGap="0.0" floatMode="ABOVE" floatingText="Estado" floatingTextGap="0.0" graphicTextGap="0.0" maxWidth="1.7976931348623157E308" GridPane.columnIndex="2">
+               <textFill>
+                  <Color opacity="0.8740457892417908" />
+               </textFill>
+               <GridPane.margin>
+                  <Insets left="10.0" right="10.0" />
+               </GridPane.margin>
+            </MFXComboBox>
+            <MFXComboBox borderGap="0.0" floatMode="ABOVE" floatingText="Tipo" floatingTextGap="0.0" graphicTextGap="0.0" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.rowIndex="1">
+               <textFill>
+                  <Color opacity="0.8740457892417908" />
+               </textFill>
+               <GridPane.margin>
+                  <Insets left="10.0" right="10.0" />
+               </GridPane.margin>
+            </MFXComboBox>
+            <MFXTextField borderGap="0.0" floatMode="ABOVE" floatingText="Densidad" floatingTextGap="4.0" maxWidth="1.7976931348623157E308" measureUnitGap="0.0" GridPane.rowIndex="1">
+               <GridPane.margin>
+                  <Insets left="10.0" right="10.0" />
+               </GridPane.margin>
+            </MFXTextField>
+            <MFXComboBox borderGap="0.0" floatMode="ABOVE" floatingText="Zona 1" floatingTextGap="0.0" graphicTextGap="0.0" maxWidth="1.7976931348623157E308" GridPane.columnSpan="3" GridPane.rowIndex="2">
+               <textFill>
+                  <Color opacity="0.8740457892417908" />
+               </textFill>
+               <GridPane.margin>
+                  <Insets left="10.0" right="10.0" />
+               </GridPane.margin>
+            </MFXComboBox>
+         </children>
+         <GridPane.margin>
+            <Insets top="10.0" />
+         </GridPane.margin>
+      </GridPane>
+      <MFXButton alignment="CENTER" buttonType="RAISED" defaultButton="true" prefWidth="170.0" rippleRadius="10.0" style="-fx-background-color: #0D6EFD;" text="Agregar estanque" textFill="WHITE" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
+         <font>
+            <Font name="Calibri Bold" size="14.0" />
+         </font>
+         <GridPane.margin>
+            <Insets left="10.0" right="10.0" />
+         </GridPane.margin>
+      </MFXButton>
+      <BorderPane prefHeight="200.0" prefWidth="200.0">
+         <left>
+            <Label text="AGREGAR ESTANQUE" BorderPane.alignment="CENTER">
+               <font>
+                  <Font name="Calibri Bold" size="14.0" />
+               </font>
+            </Label>
+         </left>
+         <right>
+            <FontIcon iconLiteral="far-window-close" iconSize="30" BorderPane.alignment="CENTER" />
+         </right>
+      </BorderPane>
+   </children>
+   <padding>
+      <Insets bottom="5.0" left="8.0" right="8.0" />
+   </padding>
+</GridPane>
