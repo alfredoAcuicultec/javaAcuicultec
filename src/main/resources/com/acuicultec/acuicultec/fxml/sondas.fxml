@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane prefHeight="538.0" prefWidth="698.0" style="-fx-background-color: #fff; -fx-border-radius: 50px; -fx-border: 100px;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane fx:id="parentSondas" fx:controller="com.acuicultec.acuicultec.Controllers.SondasControllers" prefHeight="538.0" prefWidth="698.0" style="-fx-background-color: #fff; -fx-border-radius: 50px; -fx-border: 100px;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1">
    <center>
       <MFXTableView id="tabla" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" BorderPane.alignment="CENTER" />
    </center>
@@ -19,10 +19,10 @@
    <top>
       <BorderPane maxHeight="100.0" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <left>
-            <MFXTextField id="txtBusqueda" floatingText="Busqueda" minWidth="200.0" BorderPane.alignment="CENTER" />
+            <MFXTextField fx:id="txtBusqueda" floatingText="Busqueda" minWidth="200.0" BorderPane.alignment="CENTER" />
          </left>
          <right>
-            <MFXButton id="btnSonda" alignment="CENTER" buttonType="RAISED" contentDisplay="CENTER" defaultButton="true" maxWidth="1.7976931348623157E308" minHeight="50.0" prefWidth="200.0" rippleColor="#948b8b" style="-fx-background-color: #0D6EFD;" text="Agregar sonda" textFill="WHITE" BorderPane.alignment="CENTER">
+            <MFXButton onAction="#handlebtnAgregarOnAction" fx:id="btnAgregarSonda" alignment="CENTER" buttonType="RAISED" contentDisplay="CENTER" defaultButton="true" maxWidth="1.7976931348623157E308" minHeight="50.0" prefWidth="200.0" rippleColor="#948b8b" style="-fx-background-color: #0D6EFD;" text="Agregar sonda" textFill="WHITE" BorderPane.alignment="CENTER">
                <font>
                   <Font name="Segoe UI Bold" size="14.0" />
                </font>
