@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import io.github.palexdev.materialfx.controls.MFXButton?>
+<?import io.github.palexdev.materialfx.controls.MFXCheckbox?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="350.0" style="-fx-background-color: #fff;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.acuicultec.acuicultec.Controllers.LoginController">
+   <top>
+      <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
+         <children>
+            <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/acuilcultec.png" />
+               </image>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+            </ImageView>
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Administrador">
+               <font>
+                  <Font name="Calibri Bold" size="29.0" />
+               </font>
+            </Text>
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Base de datos Acuicultec">
+               <font>
+                  <Font name="Calibri" size="18.0" />
+               </font>
+            </Text>
+         </children>
+      </VBox>
+   </top>
+   <center>
+      <VBox alignment="TOP_CENTER" prefHeight="200.0" prefWidth="100.0" spacing="10.0" BorderPane.alignment="CENTER">
+         <children>
+            <Label maxWidth="200.0" text="Usuario">
+               <font>
+                  <Font name="Segoe UI" size="15.0" />
+               </font>
+            </Label>
+            <TextField maxWidth="200.0" minHeight="40.0" promptText="Ingresa tu usuario">
+               <font>
+                  <Font name="Segoe UI" size="15.0" />
+               </font>
+            </TextField>
+            <Label maxWidth="200.0" text="Contraseña" textFill="#545454">
+               <font>
+                  <Font name="Segoe UI" size="15.0" />
+               </font>
+            </Label>
+            <PasswordField maxWidth="200.0" minHeight="40.0" promptText="Ingresa tu contraseña">
+               <font>
+                  <Font name="Segoe UI" size="15.0" />
+               </font>
+            </PasswordField>
+            <Text fill="#da0000" text="El usuario y la contraseña no" visible="false" />
+            <MFXCheckbox gap="2.0" maxWidth="200.0" text="Recuerdame" textExpand="true" wrapText="true">
+               <font>
+                  <Font name="Segoe UI" size="13.0" />
+               </font>
+            </MFXCheckbox>
+            <MFXButton fx:id="button" alignment="CENTER" buttonType="RAISED" defaultButton="true" depthLevel="LEVEL1" minHeight="40.0" onAction="#handleButtonClick" prefWidth="200.0" rippleAnimateBackground="false" rippleColor="#0a3780" style="-fx-background-color: #6C757D;" text="Iniciar Sesión" textFill="WHITE" textOverrun="WORD_ELLIPSIS">
+               <font>
+                  <Font name="Calibri Bold" size="13.0" />
+               </font>
+            </MFXButton>
+         </children>
+         <BorderPane.margin>
+            <Insets top="30.0" />
+         </BorderPane.margin>
+      </VBox>
+   </center>
+</BorderPane>

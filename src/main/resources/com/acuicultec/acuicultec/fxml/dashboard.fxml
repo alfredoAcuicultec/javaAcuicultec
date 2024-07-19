@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import io.github.palexdev.materialfx.controls.MFXRectangleToggleNode?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="1280.0" style="-fx-background-color: #212252;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.acuicultec.acuicultec.Controllers.DashboardController">
+   <left>
+      <VBox prefHeight="200.0" prefWidth="200.0" spacing="5.0" style="-fx-background-color: #212252;" BorderPane.alignment="CENTER">
+         <children>
+            <ImageView fitHeight="100.0" fitWidth="100.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/acuilcultec.png" />
+               </image>
+               <VBox.margin>
+                  <Insets left="30.0" />
+               </VBox.margin>
+            </ImageView>
+            <MFXRectangleToggleNode fx:id="btnAlimentadores" cache="true" maxWidth="1.7976931348623157E308" onAction="#handleButtonAlimentadoresClick" style="-fx-background-color: #43426C;" styleClass="no-border" stylesheets="@../css/stylesheet.css" text="Alimentadores" textFill="WHITE" textOverrun="CLIP">
+               <font>
+                  <Font name="Segoe UI" size="14.0" />
+               </font>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+               <opaqueInsets>
+                  <Insets />
+               </opaqueInsets>
+            </MFXRectangleToggleNode>
+            <MFXRectangleToggleNode fx:id="btnEstanques" maxWidth="1.7976931348623157E308" onAction="#handleButtonEstanquesClick" style="-fx-background-color: #43426C;" styleClass="no-border" stylesheets="@../css/stylesheet.css" text="Estanques" textFill="WHITE" textOverrun="CLIP">
+               <font>
+                  <Font name="Segoe UI" size="14.0" />
+               </font>
+            </MFXRectangleToggleNode>
+            <MFXRectangleToggleNode fx:id="btnSondas" maxWidth="1.7976931348623157E308" onAction="#handleButtonSondasClick" style="-fx-background-color: #43426C;" styleClass="no-border" stylesheets="@../css/stylesheet.css" text="Sondas" textFill="WHITE" textOverrun="CLIP">
+               <font>
+                  <Font name="Segoe UI" size="14.0" />
+               </font>
+            </MFXRectangleToggleNode>
+            <MFXRectangleToggleNode id="btnMonitores" maxWidth="1.7976931348623157E308" style="-fx-background-color: #43426C;" styleClass="no-border" stylesheets="@../css/stylesheet.css" text="Monitores" textFill="WHITE" textOverrun="CLIP">
+               <font>
+                  <Font name="Segoe UI" size="14.0" />
+               </font>
+            </MFXRectangleToggleNode>
+            <MFXRectangleToggleNode id="btnClasificacion" maxWidth="1.7976931348623157E308" style="-fx-background-color: #43426C;" styleClass="no-border" stylesheets="@../css/stylesheet.css" text="Clasificación" textFill="WHITE" textOverrun="CLIP">
+               <font>
+                  <Font name="Segoe UI" size="14.0" />
+               </font>
+            </MFXRectangleToggleNode>
+         </children>
+         <padding>
+            <Insets left="10.0" right="10.0" top="20.0" />
+         </padding>
+      </VBox>
+   </left>
+   <center>
+      <BorderPane fx:id="pnlContenido" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #fff;" styleClass="rounded-border-pane" stylesheets="@../css/stylesheet.css" BorderPane.alignment="CENTER">
+         <BorderPane.margin>
+            <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+         </BorderPane.margin>
+         <padding>
+            <Insets left="20.0" right="20.0" />
+         </padding>
+      </BorderPane>
+   </center>
+</BorderPane>

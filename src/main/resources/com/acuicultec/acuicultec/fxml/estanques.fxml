@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import io.github.palexdev.materialfx.controls.MFXButton?>
+<?import io.github.palexdev.materialfx.controls.MFXTableView?>
+<?import io.github.palexdev.materialfx.controls.MFXTextField?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="538.0" prefWidth="698.0"  xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+   <center>
+      <MFXTableView id="tabla" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" BorderPane.alignment="CENTER" />
+   </center>
+   <padding>
+      <Insets left="20.0" right="20.0" />
+   </padding>
+   <top>
+      <BorderPane maxHeight="100.0" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+         <left>
+            <MFXTextField id="txtBusqueda" floatingText="Busqueda" minWidth="200.0" BorderPane.alignment="CENTER" />
+         </left>
+         <right>
+            <MFXButton id="btnEstanque" alignment="CENTER" buttonType="RAISED" contentDisplay="CENTER" defaultButton="true" maxWidth="1.7976931348623157E308" minHeight="50.0" prefWidth="200.0" rippleColor="#948b8b" style="-fx-background-color: #0D6EFD;" text="Agregar estanque" textFill="WHITE" BorderPane.alignment="CENTER">
+               <font>
+                  <Font name="Calibri Bold" size="14.0" />
+               </font>
+            </MFXButton>
+         </right>
+      </BorderPane>
+   </top>
+   <bottom>
+      <BorderPane maxHeight="100.0" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+         <left>
+            <Label id="lblCantidad" contentDisplay="CENTER" prefHeight="17.0" prefWidth="312.0" text="543 estanques activos" textOverrun="CLIP" BorderPane.alignment="CENTER">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+            </Label>
+         </left>
+         <right>
+            <Label id="lblUltimaMod" alignment="CENTER_RIGHT" contentDisplay="CENTER" text="Utlima modificación: 15 de julio 2024" BorderPane.alignment="CENTER" />
+         </right>
+      </BorderPane>
+   </bottom>
+</BorderPane>
