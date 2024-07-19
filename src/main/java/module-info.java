@@ -12,4 +12,6 @@ module com.acuicultec.acuicultec {
     exports com.acuicultec.acuicultec;
     exports com.acuicultec.acuicultec.Controllers;
     opens com.acuicultec.acuicultec.Controllers to javafx.fxml;
+    exports com.acuicultec.acuicultec.Classes;
+    opens com.acuicultec.acuicultec.Classes to javafx.fxml;
 }

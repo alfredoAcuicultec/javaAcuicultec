@@ -15,9 +15,11 @@ public class DashboardController implements Initializable {
     @FXML
     private BorderPane pnlContenido;
 
-    @FXML
-    private MFXRectangleToggleNode btnAlimentadores;
 
+    @FXML
+    private void handleExit(){
+        MainApplication.stage.close();
+    }
     @FXML
     private void handleButtonAlimentadoresClick() {
         loadFXML("alimentador.fxml");

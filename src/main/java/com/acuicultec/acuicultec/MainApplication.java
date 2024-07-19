@@ -14,7 +14,7 @@ import java.io.IOException;
 
 public class MainApplication extends Application {
 
-    private static Stage stage;
+    public static Stage stage;
 
     @Override
     public void start(Stage stage) throws IOException {
