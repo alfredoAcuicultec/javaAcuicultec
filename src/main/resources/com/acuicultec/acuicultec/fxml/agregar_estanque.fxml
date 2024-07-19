@@ -4,6 +4,7 @@
 <?import io.github.palexdev.materialfx.controls.MFXComboBox?>
 <?import io.github.palexdev.materialfx.controls.MFXTextField?>
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
@@ -79,19 +80,22 @@
             <Insets top="10.0" />
          </GridPane.margin>
       </GridPane>
-      <MFXButton alignment="CENTER" buttonType="RAISED" defaultButton="true" prefWidth="170.0" rippleRadius="10.0" style="-fx-background-color: #0D6EFD;" text="Agregar estanque" textFill="WHITE" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
+      <MFXButton fx:id="btnAgregar" alignment="CENTER" buttonType="RAISED" defaultButton="true" prefWidth="170.0" rippleRadius="10.0" style="-fx-background-color: #0D6EFD;" text="Agregar" textFill="WHITE" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
          <font>
             <Font name="Calibri Bold" size="14.0" />
          </font>
          <GridPane.margin>
             <Insets left="10.0" right="10.0" />
          </GridPane.margin>
+         <cursor>
+            <Cursor fx:constant="HAND" />
+         </cursor>
       </MFXButton>
       <BorderPane prefHeight="200.0" prefWidth="200.0">
          <left>
-            <Label text="AGREGAR ESTANQUE" BorderPane.alignment="CENTER">
+            <Label text="Agregar Estanque" BorderPane.alignment="CENTER">
                <font>
-                  <Font name="Calibri Bold" size="14.0" />
+                  <Font name="Calibri Bold" size="16.0" />
                </font>
             </Label>
          </left>

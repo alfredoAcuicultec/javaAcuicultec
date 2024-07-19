@@ -4,6 +4,7 @@
 <?import io.github.palexdev.materialfx.controls.MFXComboBox?>
 <?import io.github.palexdev.materialfx.controls.MFXTextField?>
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
@@ -85,16 +86,22 @@
             <Insets top="10.0" />
          </GridPane.margin>
       </GridPane>
-      <MFXButton alignment="CENTER_RIGHT" buttonType="RAISED" defaultButton="true" prefWidth="170.0" rippleRadius="10.0" style="-fx-background-color: #0D6EFD;" text="Agregar alimentador" textFill="WHITE" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
+      <MFXButton fx:id="btnAgregar" alignment="CENTER_RIGHT" buttonType="RAISED" defaultButton="true" prefWidth="170.0" rippleRadius="10.0" style="-fx-background-color: #0D6EFD;" text="Agregar" textFill="WHITE" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
          <font>
             <Font name="Calibri Bold" size="14.0" />
          </font>
+         <cursor>
+            <Cursor fx:constant="HAND" />
+         </cursor>
+         <GridPane.margin>
+            <Insets right="10.0" />
+         </GridPane.margin>
       </MFXButton>
       <BorderPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="1">
          <left>
             <Label text="Agregar alimentador" BorderPane.alignment="CENTER">
                <font>
-                  <Font name="Calibri Bold" size="14.0" />
+                  <Font name="Calibri Bold" size="16.0" />
                </font>
             </Label>
          </left>
