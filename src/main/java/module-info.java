@@ -7,6 +7,7 @@ module com.acuicultec.acuicultec {
     requires net.synedra.validatorfx;
     requires MaterialFX;
     requires jdk.compiler;
+    requires java.sql;
 
     opens com.acuicultec.acuicultec to javafx.fxml;
     exports com.acuicultec.acuicultec;
