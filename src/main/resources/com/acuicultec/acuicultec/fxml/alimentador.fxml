@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import io.github.palexdev.materialfx.controls.MFXButton?>
-<?import io.github.palexdev.materialfx.controls.MFXTableView?>
+<?import io.github.palexdev.materialfx.controls.MFXPaginatedTableView?>
 <?import io.github.palexdev.materialfx.controls.MFXTextField?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.Cursor?>
@@ -9,10 +9,7 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane fx:id="parentAlimentador" fx:controller="com.acuicultec.acuicultec.Controllers.AlimentadorController" prefHeight="538.0" prefWidth="698.0" style="-fx-background-color: #fff; -fx-border-radius: 50px; -fx-border: 100px;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
-   <center>
-      <MFXTableView id="tabla" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" BorderPane.alignment="CENTER" />
-   </center>
+<BorderPane fx:id="parentAlimentador" prefHeight="538.0" prefWidth="698.0" style="-fx-background-color: #fff; -fx-border-radius: 50px; -fx-border: 100px;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.acuicultec.acuicultec.Controllers.AlimentadorController">
    <padding>
       <Insets left="20.0" right="20.0" />
    </padding>
@@ -22,7 +19,7 @@
             <MFXTextField fx:id="txtBusqueda" floatingText="Busqueda" minWidth="200.0" BorderPane.alignment="CENTER" />
          </left>
          <right>
-            <MFXButton onAction="#handlebtnAgregarOnAction" fx:id="btnAgregarAlimentador" alignment="CENTER" buttonType="RAISED" contentDisplay="CENTER" defaultButton="true" maxWidth="1.7976931348623157E308" minHeight="50.0" prefWidth="200.0" rippleColor="#948b8b" style="-fx-background-color: #0D6EFD;" text="Agregar Alimentador" textFill="WHITE" BorderPane.alignment="CENTER">
+            <MFXButton fx:id="btnAgregarAlimentador" alignment="CENTER" buttonType="RAISED" contentDisplay="CENTER" defaultButton="true" maxWidth="1.7976931348623157E308" minHeight="50.0" onAction="#handlebtnAgregarOnAction" prefWidth="200.0" rippleColor="#948b8b" style="-fx-background-color: #0D6EFD;" text="Agregar Alimentador" textFill="WHITE" BorderPane.alignment="CENTER">
                <font>
                   <Font name="Calibri Bold" size="14.0" />
                </font>
@@ -47,4 +44,7 @@
          </right>
       </BorderPane>
    </bottom>
+   <center>
+      <MFXPaginatedTableView fx:id="tblDatos" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="206.0" prefWidth="658.0" rowsPerPage="10" BorderPane.alignment="CENTER" />
+   </center>
 </BorderPane>
