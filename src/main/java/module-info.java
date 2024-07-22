@@ -9,6 +9,7 @@ module com.acuicultec.acuicultec {
     requires jdk.compiler;
     requires java.sql;
     requires mysql.connector.j;
+    requires static lombok;
 
     opens com.acuicultec.acuicultec to javafx.fxml;
     exports com.acuicultec.acuicultec;

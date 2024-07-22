@@ -8,7 +8,6 @@ import java.util.Properties;
 public class Constants {
     public static boolean debug = true;
 
-
     public static Properties getProperties(){
         Properties properties = new Properties();
         var path = Paths.get("config.properties");
