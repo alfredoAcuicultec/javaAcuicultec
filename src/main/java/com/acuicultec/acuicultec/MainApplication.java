@@ -1,5 +1,4 @@
 package com.acuicultec.acuicultec;
-
 import io.github.palexdev.materialfx.theming.JavaFXThemes;
 import io.github.palexdev.materialfx.theming.MaterialFXStylesheets;
 import io.github.palexdev.materialfx.theming.UserAgentBuilder;
@@ -11,17 +10,17 @@ import javafx.scene.Parent;
 import javafx.stage.StageStyle;
 
 import java.io.IOException;
+import java.sql.SQLException;
 
 public class MainApplication extends Application {
 
     public static Stage stage;
 
     @Override
-    public void start(Stage stage) throws IOException {
+    public void start(Stage stage) throws IOException, SQLException {
         MainApplication.stage = stage;
         stage.initStyle(StageStyle.UNDECORATED);
         changeScene("login.fxml");
-
     }
 
     public static void main(String[] args) {

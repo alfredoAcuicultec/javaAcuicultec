@@ -8,6 +8,7 @@ module com.acuicultec.acuicultec {
     requires MaterialFX;
     requires jdk.compiler;
     requires java.sql;
+    requires mysql.connector.j;
 
     opens com.acuicultec.acuicultec to javafx.fxml;
     exports com.acuicultec.acuicultec;

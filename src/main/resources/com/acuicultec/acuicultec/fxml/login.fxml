@@ -47,7 +47,7 @@
                   <Font name="Segoe UI" size="15.0" />
                </font>
             </Label>
-            <TextField maxWidth="200.0" minHeight="40.0" promptText="Ingresa tu usuario">
+            <TextField fx:id="username" maxWidth="200.0" minHeight="40.0" promptText="Ingresa tu usuario">
                <font>
                   <Font name="Segoe UI" size="15.0" />
                </font>
@@ -57,13 +57,13 @@
                   <Font name="Segoe UI" size="15.0" />
                </font>
             </Label>
-            <PasswordField maxWidth="200.0" minHeight="40.0" promptText="Ingresa tu contraseña">
+            <PasswordField fx:id="passwd" maxWidth="200.0" minHeight="40.0" promptText="Ingresa tu contraseña">
                <font>
                   <Font name="Segoe UI" size="15.0" />
                </font>
             </PasswordField>
-            <Text fill="#da0000" text="El usuario y la contraseña no" visible="false" />
-            <MFXCheckbox gap="2.0" maxWidth="200.0" text="Recuerdame" textExpand="true" wrapText="true">
+            <Text fx:id="lblIncorrect" fill="#da0000" text="Datos incorrectos" visible="false" />
+            <MFXCheckbox fx:id="cmbRemember" gap="2.0" maxWidth="200.0" text="Recuerdame" textExpand="true" wrapText="true">
                <font>
                   <Font name="Segoe UI" size="13.0" />
                </font>

@@ -20,4 +20,32 @@ public class Constants {
         }
         return properties;
     }
+
+    public static void updateCredentials(String username, String password){
+        Properties props = getProperties();
+        props.setProperty("database.username", username);
+        props.setProperty("database.password", password);
+        try {
+            var path = Paths.get("config.properties");
+            var in = Files.newOutputStream(path);
+            props.store(in, null);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public static void deleteCredentials(){
+        Properties props = getProperties();
+        props.remove("database.username");
+        props.remove("database.password");
+        try {
+            var path = Paths.get("config.properties");
+            var in = Files.newOutputStream(path);
+            props.store(in, null);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+
 }
