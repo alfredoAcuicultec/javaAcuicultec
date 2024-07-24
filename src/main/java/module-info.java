@@ -1,10 +1,6 @@
 module com.acuicultec.acuicultec {
     requires javafx.controls;
     requires javafx.fxml;
-    requires org.kordamp.ikonli.core;
-    requires org.kordamp.ikonli.javafx;
-
-    requires net.synedra.validatorfx;
     requires MaterialFX;
     requires jdk.compiler;
     requires java.sql;

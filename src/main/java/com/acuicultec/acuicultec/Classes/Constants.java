@@ -1,5 +1,9 @@
 package com.acuicultec.acuicultec.Classes;
 
+import com.acuicultec.acuicultec.Models.Alimentadores;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.beans.property.StringProperty;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -46,5 +50,13 @@ public class Constants {
         }
     }
 
-
+    public static <T extends Enum<T>> T fromString(Class<T> enumClass, String name) {
+        try {
+            return Enum.valueOf(enumClass, name);
+        } catch (IllegalArgumentException | NullPointerException e) {
+            return null;
+        }
+    }
 }
+
+

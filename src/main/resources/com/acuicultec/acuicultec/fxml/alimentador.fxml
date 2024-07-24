@@ -45,6 +45,6 @@
       </BorderPane>
    </bottom>
    <center>
-      <MFXPaginatedTableView fx:id="tblDatos" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="206.0" prefWidth="658.0" rowsPerPage="10" BorderPane.alignment="CENTER" />
+      <MFXPaginatedTableView fx:id="tblDatos" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="206.0" prefWidth="658.0" rowsPerPage="7" BorderPane.alignment="CENTER" />
    </center>
 </BorderPane>

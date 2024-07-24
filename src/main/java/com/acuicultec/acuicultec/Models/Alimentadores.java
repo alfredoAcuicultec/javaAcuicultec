@@ -8,7 +8,7 @@ public class Alimentadores {
 
     
     public enum EstadoAlimentador {
-        E, M, R, A;     
+        E, M, R, A
     }
     public enum TipoAlimentador {
         K, A
@@ -18,15 +18,7 @@ public class Alimentadores {
     }
 
     public static enum SuministroElectronicoAlimentador {
-        P, A;
-        public static SuministroElectronicoAlimentador buscarPorNombre(String nombre) {
-        for (SuministroElectronicoAlimentador estado : SuministroElectronicoAlimentador.values()) {
-            if (estado.name().equalsIgnoreCase(nombre)) {
-                return estado;
-            }
-        }
-        return null;
-        }
+        P, A
     }
 
     private IntegerProperty idAlimentador = new SimpleIntegerProperty();
@@ -54,6 +46,33 @@ public class Alimentadores {
     private StringProperty firmware_alimentador = new SimpleStringProperty();
     private IntegerProperty idHidrogono = new SimpleIntegerProperty();
     private IntegerProperty idRutina_hidrofono = new SimpleIntegerProperty();
+
+    private Estanques estanqueObject;
+    private Monitores monitorObject;
+
+    public Estanques getEstanqueObject() {
+        if (estanqueObject == null){
+            estanqueObject = EstanquesDAO.getInstance().getDataById(getIdEstanque());
+        }
+        return estanqueObject;
+    }
+
+    public Monitores getMonitorObject(){
+        if (monitorObject == null){
+            monitorObject = MonitoresDAO.getInstance().getDataById(getIdMonitor());
+        }
+        return monitorObject;
+    }
+    private StringProperty empty = new SimpleStringProperty("");
+
+    public String getEmpty() {
+        return empty.get();
+    }
+
+    public StringProperty emptyProperty() {
+        return empty;
+    }
+
 
     public Alimentadores() {
     }
