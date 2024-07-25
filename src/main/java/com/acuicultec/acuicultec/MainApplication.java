@@ -3,11 +3,14 @@ import io.github.palexdev.materialfx.theming.JavaFXThemes;
 import io.github.palexdev.materialfx.theming.MaterialFXStylesheets;
 import io.github.palexdev.materialfx.theming.UserAgentBuilder;
 import javafx.application.Application;
+import javafx.event.EventHandler;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
 import javafx.scene.Parent;
 import javafx.stage.StageStyle;
+import javafx.stage.Window;
 
 import java.io.IOException;
 import java.sql.SQLException;
@@ -15,12 +18,14 @@ import java.sql.SQLException;
 public class MainApplication extends Application {
 
     public static Stage stage;
+    public static Scene rootScene;
 
     @Override
     public void start(Stage stage) throws IOException, SQLException {
         MainApplication.stage = stage;
         stage.initStyle(StageStyle.UNDECORATED);
         changeScene("login.fxml");
+
     }
 
     public static void main(String[] args) {
@@ -30,7 +35,9 @@ public class MainApplication extends Application {
     public static void changeScene(String fxml) {
         try {
             Parent root = FXMLLoader.load(MainApplication.class.getResource("fxml/" + fxml));
-            stage.setScene(new Scene(root));
+            rootScene = new Scene(root);
+            handleWindowDragging(rootScene);
+            stage.setScene(rootScene);
             stage.centerOnScreen();
             stage.setTitle("JavaFX App");
             stage.show();
@@ -45,6 +52,28 @@ public class MainApplication extends Application {
             e.printStackTrace();
             System.out.println("ERROR" + e.getMessage());
         }
+    }
+
+
+    private static double xOffset = 0;
+    private static double yOffset = 0;
+    
+    private static void handleWindowDragging(Scene scene) {
+        scene.setOnMousePressed(new EventHandler<MouseEvent>() {
+            @Override
+            public void handle(MouseEvent event) {
+                xOffset = stage.getX() - event.getScreenX();
+                yOffset = stage.getY() - event.getScreenY();
+            }
+        });
+
+        scene.setOnMouseDragged(new EventHandler<MouseEvent>() {
+            @Override
+            public void handle(MouseEvent event) {
+                stage.setX(event.getScreenX() + xOffset);
+                stage.setY(event.getScreenY() + yOffset);
+            }
+        });
     }
 
 }
