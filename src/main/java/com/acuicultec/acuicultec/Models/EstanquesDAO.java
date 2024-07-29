@@ -6,6 +6,7 @@ import javafx.beans.value.ObservableObjectValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -27,7 +28,30 @@ public class EstanquesDAO implements CRUD<Estanques> {
 
     @Override
     public ObservableList<Estanques> getData(String cad) {
-        return null;
+        try(ResultSet rs = ConnectionBD.Consulta("select * from estanques where nombre like '%"+cad+"%'")){
+            ArrayList<Estanques> temp = new ArrayList<>();
+            while(rs.next()){
+                Estanques estanque = new Estanques();
+                estanque.setIdEstanque(rs.getInt("idestanque"));
+                estanque.setNombre(rs.getString("nombre"));
+                estanque.setCapacidad(rs.getString("capacidad"));
+                estanque.setEstado(Constants.fromString(Estanques.EstadoEstanque.class, rs.getString("estado")));
+                estanque.setDensidad(rs.getString("densidad"));
+                estanque.setIdClasificacion1(rs.getInt("idclasificacion1"));
+                estanque.setIdClasificacion2(rs.getInt("idclasificacion2"));
+                estanque.setIdClasificacion3(rs.getInt("idclasificacion3"));
+                estanque.setIdClasificacion4(rs.getInt("idclasificacion4"));
+                estanque.setIdClasificacion5(rs.getInt("idclasificacion5"));
+                estanque.setTipo(Constants.fromString(Estanques.TipoEstanque.class, rs.getString("tipo")));
+                estanque.setHectarea(rs.getDouble("hectarea"));
+                temp.add(estanque);
+            }
+            return FXCollections.observableArrayList(temp);
+        }catch (SQLException e){
+            System.out.printf("Error GetData Estanques, " + e.getMessage());
+            return null;
+        }
+
     }
 
     public Estanques getDataById(int id){
@@ -49,23 +73,73 @@ public class EstanquesDAO implements CRUD<Estanques> {
             }
             return estanque;
         }catch (SQLException e){
-            System.out.printf(e.getMessage());
+            System.out.println(e.getMessage());
             return null;
         }
     }
 
     @Override
     public Boolean insert(Estanques data) {
-        return null;
+        String sql = "INSERT INTO ESTANQUES(nombre, capacidad, estado, densidad, idclasificacion1," +
+                " idclasificacion2, idclasificacion3, idclasificacion4, idclasificacion5, tipo, hectarea) values(?,?,?,?,?,?,?,?,?,?,?)";
+        PreparedStatement ps = null;
+        try{
+            ps = ConnectionBD.getConexion().prepareStatement(sql);
+            ps.setString(1, data.getNombre());
+            ps.setString(2, data.getCapacidad());
+            ps.setString(3, data.getEstado().name() );
+            ps.setString(4, data.getDensidad());
+            ps.setInt(5, data.getIdClasificacion1());
+            ps.setInt(6, data.getIdClasificacion2());
+            ps.setInt(7, data.getIdClasificacion3());
+            ps.setInt(8, data.getIdClasificacion4());
+            ps.setInt(9, data.getIdClasificacion5());
+            ps.setString(10, data.getTipo().name());
+            ps.setDouble(11, data.getHectarea());
+            return ps.executeUpdate() > 0;
+        }catch (SQLException e){
+            System.out.printf("Error insert Estanques, " + e.getMessage());
+            return null;
+        }
     }
 
     @Override
     public Boolean update(Estanques data) {
-        return null;
+        String sql = "UPDATE ESTANQUES SET nombre = ?, capacidad = ?, estado = ?, densidad = ?, idclasificacion1 = ?," +
+                " idclasificacion2 = ?, idclasificacion3 = ?, idclasificacion4 = ?, idclasificacion5 = ?, tipo = ?, hectarea = ? where idestanque = ?";
+        PreparedStatement ps = null;
+        try{
+            ps = ConnectionBD.getConexion().prepareStatement(sql);
+            ps.setString(1, data.getNombre());
+            ps.setString(2, data.getCapacidad());
+            ps.setString(3, data.getEstado().name() );
+            ps.setString(4, data.getDensidad());
+            ps.setInt(5, data.getIdClasificacion1());
+            ps.setInt(6, data.getIdClasificacion2());
+            ps.setInt(7, data.getIdClasificacion3());
+            ps.setInt(8, data.getIdClasificacion4());
+            ps.setInt(9, data.getIdClasificacion5());
+            ps.setString(10, data.getTipo().name());
+            ps.setDouble(11, data.getHectarea());
+            ps.setInt(12, data.getIdEstanque());
+            return ps.executeUpdate() > 0;
+        }catch (SQLException e){
+            System.out.printf("Error update Estanques, " + e.getMessage());
+            return null;
+        }
     }
 
     @Override
     public Boolean delete(Estanques data) {
-        return null;
+        String sql = "DELETE FROM estanques where idEstanque = ?";
+        PreparedStatement ps = null;
+        try{
+            ps = ConnectionBD.getConexion().prepareStatement(sql);
+            ps.setInt(1, data.getIdEstanque());
+            return ps.executeUpdate() > 0;
+        }catch (SQLException e){
+            System.out.printf("Error delete Estanques, " + e.getMessage());
+            return null;
+        }
     }
 }

@@ -2,9 +2,13 @@ package com.acuicultec.acuicultec.Models;
 
 import com.acuicultec.acuicultec.Classes.ConnectionBD;
 import com.acuicultec.acuicultec.Classes.Constants;
+import io.github.palexdev.materialfx.controls.MFXTableColumn;
+import io.github.palexdev.materialfx.controls.cell.MFXTableRowCell;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.geometry.Pos;
 
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -26,7 +30,7 @@ public class MonitoresDAO implements CRUD<Monitores> {
 
     @Override
     public ObservableList<Monitores> getData(String cad) {
-        try(ResultSet rs = ConnectionBD.Consulta("select * from monitores")){
+        try(ResultSet rs = ConnectionBD.Consulta("select * from monitores where idmonitor_disp like '%" + cad + "%' or mac like '%"+cad+"%'")){
             ArrayList<Monitores> temp = new ArrayList<>();
             while (rs.next()){
                 Monitores monitor = new Monitores();
@@ -68,16 +72,55 @@ public class MonitoresDAO implements CRUD<Monitores> {
     }
     @Override
     public Boolean insert(Monitores data) {
-        return null;
+        String sql = "INSERT INTO monitores(idmonitor_disp, mac, identificador, panel, bateria, estado) values(?,?,?,?,?,?)";
+        PreparedStatement ps = null;
+        try {
+            ps = ConnectionBD.getConexion().prepareStatement(sql);
+            ps.setString(1, data.getIdMonitor_disp());
+            ps.setString(2, data.getMAC());
+            ps.setInt(3, data.getIdentificador());
+            ps.setString(4, data.getPanel());
+            ps.setString(5, data.getBateria());
+            ps.setString(6, data.getEstado().name());
+            return ps.executeUpdate() > 0;
+        }catch (SQLException e){
+            System.out.println("Error insert monitores " + e.getMessage());
+            return null;
+        }
+
     }
 
     @Override
     public Boolean update(Monitores data) {
-        return null;
+        String sql = "UPDATE monitores set idmonitor_disp = ?, mac = ?, identificador = ?, panel = ?, bateria = ?, estado = ? where idMonitor = ?";
+        PreparedStatement ps = null;
+        try {
+            ps = ConnectionBD.getConexion().prepareStatement(sql);
+            ps.setString(1, data.getIdMonitor_disp());
+            ps.setString(2, data.getMAC());
+            ps.setInt(3, data.getIdentificador());
+            ps.setString(4, data.getPanel());
+            ps.setString(5, data.getBateria());
+            ps.setString(6, data.getEstado().name());
+            ps.setInt(7, data.getIdMonitor());
+            return ps.executeUpdate() > 0;
+        }catch (SQLException e){
+            System.out.println("Error update monitores " + e.getMessage());
+            return null;
+        }
     }
 
     @Override
     public Boolean delete(Monitores data) {
-        return null;
+        String sql = "DELETE FROM monitores WHERE idmonitor = ?";
+        PreparedStatement ps = null;
+        try {
+            ps = ConnectionBD.getConexion().prepareStatement(sql);
+            ps.setInt(1, data.getIdMonitor());
+            return ps.executeUpdate() > 0;
+        }catch (SQLException e){
+            System.out.println("Error delete monitores " + e.getMessage());
+            return null;
+        }
     }
 }

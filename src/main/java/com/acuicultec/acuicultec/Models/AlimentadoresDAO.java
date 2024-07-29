@@ -2,10 +2,11 @@ package com.acuicultec.acuicultec.Models;
 
 import com.acuicultec.acuicultec.Classes.ConnectionBD;
 
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Types;
 import java.util.ArrayList;
-import java.util.Optional;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -30,7 +31,7 @@ public class AlimentadoresDAO implements CRUD<Alimentadores> {
 
     @Override
     public ObservableList<Alimentadores> getData(String cad) {
-        try (ResultSet rs = ConnectionBD.Consulta("select * from alimentadores") ) {
+        try (ResultSet rs = ConnectionBD.Consulta("SELECT * FROM alimentadores WHERE nombre LIKE '%" + cad + "%' OR mac LIKE '%" + cad + "%'") ) {
             ArrayList<Alimentadores> temp = new ArrayList<>();
             while(rs.next()){
                 Alimentadores alimentador = new Alimentadores();
@@ -46,9 +47,9 @@ public class AlimentadoresDAO implements CRUD<Alimentadores> {
                 alimentador.setMotor1(rs.getString("motor1"));
                 alimentador.setMotor2(rs.getString("motor2"));
                 alimentador.setMAC(rs.getString("mac"));
-                alimentador.setEstado(Alimentadores.EstadoAlimentador.valueOf(rs.getString("estado")));
-                alimentador.setTipo(Alimentadores.TipoAlimentador.valueOf(rs.getString("tipo")));
-                alimentador.setTipo_rutina(Alimentadores.TipoRutinaAlimentador.valueOf(rs.getString("tipo_rutina")));
+                alimentador.setEstado(Constants.fromString(Alimentadores.EstadoAlimentador.class, rs.getString("estado")));
+                alimentador.setTipo(Constants.fromString(Alimentadores.TipoAlimentador.class, rs.getString("tipo")));
+                alimentador.setTipo_rutina(Constants.fromString(Alimentadores.TipoRutinaAlimentador.class, rs.getString("tipo_rutina")));
                 alimentador.setIdMonitor(rs.getInt("idmonitor"));
                 alimentador.setIdentificador(rs.getString("identificador"));
                 alimentador.setSumunistro_electronico(Constants.fromString(Alimentadores.SuministroElectronicoAlimentador.class,rs.getString("suministro_electrico")));
@@ -56,7 +57,7 @@ public class AlimentadoresDAO implements CRUD<Alimentadores> {
                 alimentador.setUltima_act_hora_alimentador(rs.getTimestamp("ultima_act_hora_alimentador"));
                 alimentador.setUltima_act_firmware_alimentador(rs.getTimestamp("ultima_act_firmware_alimentador"));
                 alimentador.setFirmware_alimentador(rs.getString("idhidrofono"));
-                alimentador.setIdHidrogono(rs.getInt("idhidrofono"));
+                alimentador.setIdHidrofono(rs.getInt("idhidrofono"));
                 alimentador.setIdRutina_hidrofono(rs.getInt("idrutina_hidrofono"));
                 temp.add(alimentador);
             }
@@ -69,16 +70,111 @@ public class AlimentadoresDAO implements CRUD<Alimentadores> {
 
     @Override
     public Boolean insert(Alimentadores data) {
-        return null;
+
+        String sql = "INSERT INTO `alimentadores` (`idestanque`, `idalimento`, `idalimentador_disp`, `nombre`, `capacidad`, `bateria`, `senal`, `panel`, `idrutina`, `motor1`, `motor2`, `mac`, `estado`, `tipo`, `tipo_rutina`, `idmonitor`, `identificador`, `suministro_electrico`, `fecha_hora_alimentador`, `ultima_act_hora_alimentador`, `ultima_act_firmware_alimentador`, `firmware_alimentador`, `idhidrofono`, `idrutina_hidrofono`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
+        PreparedStatement preparedStatement = null;
+        try {
+            preparedStatement = ConnectionBD.getConexion().prepareStatement(sql);
+            preparedStatement.setInt(1, data.getIdEstanque());
+//            preparedStatement.setNull(2, Types.INTEGER);
+            preparedStatement.setInt(2, data.getIdAlimento());
+            preparedStatement.setString(3, data.getIdAlimentador_disp());
+            preparedStatement.setString(4, data.getNombre());
+            preparedStatement.setString(5, data.getCapacidad());
+            preparedStatement.setString(6, data.getBateria());
+            preparedStatement.setInt(7, data.getSenal());
+            preparedStatement.setString(8, data.getPanel());
+            preparedStatement.setNull(9, Types.INTEGER);
+//            preparedStatement.setInt(9, data.getIdRutina());
+            preparedStatement.setString(10, data.getMotor1());
+            preparedStatement.setString(11, data.getMotor2());
+            preparedStatement.setString(12, data.getMAC());
+            preparedStatement.setString(13, (data.getEstado() != null ) ? data.getEstado().name() : null);
+            preparedStatement.setString(14, (data.getTipo() != null) ? data.getTipo().name() : null);
+            preparedStatement.setString(15, (data.getTipo_rutina() != null) ? data.getTipo_rutina().name() : null);
+            preparedStatement.setInt(16, data.getIdMonitor());
+            preparedStatement.setString(17, data.getIdentificador());
+            preparedStatement.setString(18, data.getSumunistro_electronico().name());
+            preparedStatement.setTimestamp(19, data.getFecha_hora_alimentador());
+            preparedStatement.setTimestamp(20, data.getUltima_act_hora_alimentador());
+            preparedStatement.setTimestamp(21, data.getUltima_act_firmware_alimentador());
+            preparedStatement.setString(22, data.getFirmware_alimentador());
+            preparedStatement.setNull(23, Types.INTEGER);
+//            preparedStatement.setInt(23, data.getIdHidrofono());
+            preparedStatement.setNull(24, Types.INTEGER);
+//            preparedStatement.setInt(24, data.getIdRutina_hidrofono());
+
+            return preparedStatement.executeUpdate() > 0;
+        } catch (SQLException e) {
+            System.out.println("Error al insert alimentador, " + e.getMessage());
+            return Boolean.FALSE;
+
+        }
+
+
     }
 
     @Override
     public Boolean update(Alimentadores data) {
-        return null;
+        String sql = "UPDATE alimentadores  set `idestanque` = ?, `idalimento` = ?, `idalimentador_disp` = ?," +
+                "  `nombre` = ?,  `capacidad` = ?,  `bateria` = ?,  `senal` = ?,  `panel` = ?, " +
+                "  `idrutina` = ?,  `motor1` = ?,  `motor2` = ?,  `mac` = ?,  `estado` = ?,  `tipo` = ?, " +
+                "  `tipo_rutina` = ?, set `idmonitor` = ?,  `identificador` = ?,  `suministro_electrico` = ?,  `fecha_hora_alimentador` = ?," +
+                "  `ultima_act_hora_alimentador` = ?,  `ultima_act_firmware_alimentador` = ?,  `firmware_alimentador` = ?,  `idhidrofono` = ?, " +
+                "  `idrutina_hidrofono` = ? where idAlimentador = ?";
+        PreparedStatement preparedStatement = null;
+        try {
+            preparedStatement = ConnectionBD.getConexion().prepareStatement(sql);
+            preparedStatement.setInt(1, data.getIdEstanque());
+//            preparedStatement.setNull(2, Types.INTEGER);
+            preparedStatement.setInt(2, data.getIdAlimento());
+            preparedStatement.setString(3, data.getIdAlimentador_disp());
+            preparedStatement.setString(4, data.getNombre());
+            preparedStatement.setString(5, data.getCapacidad());
+            preparedStatement.setString(6, data.getBateria());
+            preparedStatement.setInt(7, data.getSenal());
+            preparedStatement.setString(8, data.getPanel());
+            preparedStatement.setNull(9, Types.INTEGER);
+//            preparedStatement.setInt(9, data.getIdRutina());
+            preparedStatement.setString(10, data.getMotor1());
+            preparedStatement.setString(11, data.getMotor2());
+            preparedStatement.setString(12, data.getMAC());
+            preparedStatement.setString(13, (data.getEstado() != null ) ? data.getEstado().name() : null);
+            preparedStatement.setString(14, (data.getTipo() != null) ? data.getTipo().name() : null);
+            preparedStatement.setString(15, (data.getTipo_rutina() != null) ? data.getTipo_rutina().name() : null);
+            preparedStatement.setInt(16, data.getIdMonitor());
+            preparedStatement.setString(17, data.getIdentificador());
+            preparedStatement.setString(18, data.getSumunistro_electronico().name());
+            preparedStatement.setTimestamp(19, data.getFecha_hora_alimentador());
+            preparedStatement.setTimestamp(20, data.getUltima_act_hora_alimentador());
+            preparedStatement.setTimestamp(21, data.getUltima_act_firmware_alimentador());
+            preparedStatement.setString(22, data.getFirmware_alimentador());
+            preparedStatement.setNull(23, Types.INTEGER);
+//            preparedStatement.setInt(23, data.getIdHidrofono());
+            preparedStatement.setNull(24, Types.INTEGER);
+            preparedStatement.setInt(25, data.getIdAlimentador());
+//            preparedStatement.setInt(24, data.getIdRutina_hidrofono());
+
+            return preparedStatement.executeUpdate() > 0;
+        } catch (SQLException e) {
+            System.out.println("Error al actualizar alimentador, " + e.getMessage());
+            return Boolean.FALSE;
+
+        }
     }
 
     @Override
     public Boolean delete(Alimentadores data) {
-        return null;
+        String sql = "DELETE FROM alimentadores where idAlimentador = ?";
+        PreparedStatement preparedStatement = null;
+        try {
+            preparedStatement = ConnectionBD.getConexion().prepareStatement(sql);
+            preparedStatement.setInt(1, data.getIdAlimentador());
+            return preparedStatement.executeUpdate() > 0;
+        } catch (SQLException e) {
+            System.out.println("Error al eliminar alimentador, " + e.getMessage());
+            return Boolean.FALSE;
+
+        }
     }
 }

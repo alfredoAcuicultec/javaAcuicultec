@@ -44,7 +44,7 @@ public class Alimentadores {
     private ObjectProperty<Timestamp> ultima_act_hora_alimentador = new SimpleObjectProperty<>();
     private ObjectProperty<Timestamp> ultima_act_firmware_alimentador = new SimpleObjectProperty<>();
     private StringProperty firmware_alimentador = new SimpleStringProperty();
-    private IntegerProperty idHidrogono = new SimpleIntegerProperty();
+    private IntegerProperty idHidrofono = new SimpleIntegerProperty();
     private IntegerProperty idRutina_hidrofono = new SimpleIntegerProperty();
 
     private Estanques estanqueObject;
@@ -353,16 +353,16 @@ public class Alimentadores {
         this.firmware_alimentador.set(firmware_alimentador);
     }
 
-    public int getIdHidrogono() {
-        return idHidrogono.get();
+    public int getIdHidrofono() {
+        return idHidrofono.get();
     }
 
-    public IntegerProperty idHidrogonoProperty() {
-        return idHidrogono;
+    public IntegerProperty idHidrofonoProperty() {
+        return idHidrofono;
     }
 
-    public void setIdHidrogono(int idHidrogono) {
-        this.idHidrogono.set(idHidrogono);
+    public void setIdHidrofono(int idHidrofono) {
+        this.idHidrofono.set(idHidrofono);
     }
 
     public int getIdRutina_hidrofono() {

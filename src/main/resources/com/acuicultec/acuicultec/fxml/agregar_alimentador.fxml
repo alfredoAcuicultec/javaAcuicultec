@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Font?>
 
-<GridPane fx:id="parentDialogAlimentador" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="280.0" prefWidth="597.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.acuicultec.acuicultec.Controllers.AlimentadorController">
+<GridPane fx:id="parentDialogAlimentador" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="280.0" prefWidth="597.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.acuicultec.acuicultec.Controllers.AgregarAlimentadorController">
   <columnConstraints>
       <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
       <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -23,7 +23,7 @@
       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
   </rowConstraints>
    <children>
-      <MFXTextField id="txtNombreAlimentador" floatingText="Nombre alimentador" maxWidth="1.7976931348623157E308">
+      <MFXTextField fx:id="txtNombre" floatingText="Nombre alimentador" maxWidth="1.7976931348623157E308">
          <font>
             <Font name="Segoe UI" size="12.0" />
          </font>
@@ -31,7 +31,7 @@
             <Insets left="10.0" right="10.0" />
          </GridPane.margin>
       </MFXTextField>
-      <MFXTextField id="txtMAC" floatingText="MAC" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1">
+      <MFXTextField fx:id="txtMAC" floatingText="MAC" maxWidth="1.7976931348623157E308" onKeyReleased="#handleKeyReleased" GridPane.columnIndex="1">
          <font>
             <Font name="Segoe UI" size="12.0" />
          </font>
@@ -39,7 +39,7 @@
             <Insets left="10.0" right="10.0" />
          </GridPane.margin>
       </MFXTextField>
-      <MFXTextField id="txtCapacidad" floatingText="Capacidad (Kg)" maxWidth="1.7976931348623157E308" GridPane.columnIndex="2" GridPane.rowIndex="1">
+      <MFXTextField fx:id="txtCapacidad" floatingText="Capacidad (Kg)" maxWidth="1.7976931348623157E308" GridPane.columnIndex="2" GridPane.rowIndex="1">
          <font>
             <Font name="Segoe UI" size="12.0" />
          </font>
@@ -47,22 +47,22 @@
             <Insets left="10.0" right="10.0" />
          </GridPane.margin>
       </MFXTextField>
-      <MFXComboBox id="cmbSuministro" floatingText="Suministro" maxWidth="1.7976931348623157E308" prefHeight="50.0" GridPane.columnIndex="2">
+      <MFXComboBox fx:id="cmbSuministro" floatingText="Suministro" maxWidth="1.7976931348623157E308" prefHeight="50.0" GridPane.columnIndex="2">
          <GridPane.margin>
             <Insets left="10.0" right="10.0" />
          </GridPane.margin>
       </MFXComboBox>
-      <MFXComboBox id="cmbEstanque" floatingText="Estanque" maxWidth="1.7976931348623157E308" prefHeight="50.0" GridPane.rowIndex="1">
+      <MFXComboBox fx:id="cmbEstanque" floatingText="Estanque" maxWidth="1.7976931348623157E308" prefHeight="50.0" GridPane.rowIndex="1">
          <GridPane.margin>
             <Insets left="10.0" right="10.0" />
          </GridPane.margin>
       </MFXComboBox>
-      <MFXComboBox id="cmbMonitor" floatingText="Monitor" maxWidth="1.7976931348623157E308" prefHeight="50.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+      <MFXComboBox fx:id="cmbMonitor" floatingText="Monitor" maxWidth="1.7976931348623157E308" prefHeight="50.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
          <GridPane.margin>
             <Insets left="10.0" right="10.0" />
          </GridPane.margin>
       </MFXComboBox>
-      <MFXTextField id="txtIdAlimentador" allowEdit="false" disable="true" floatingText="ID" maxWidth="1.7976931348623157E308" GridPane.rowIndex="2">
+      <MFXTextField fx:id="txtIdAlimentador" allowEdit="false" disable="true" floatingText="ID" maxWidth="1.7976931348623157E308" GridPane.rowIndex="2">
          <font>
             <Font name="Segoe UI" size="12.0" />
          </font>
@@ -70,7 +70,7 @@
             <Insets left="10.0" right="10.0" />
          </GridPane.margin>
       </MFXTextField>
-      <MFXButton id="btnAgregar" fx:id="btnAgregarAlimentador" alignment="CENTER" buttonType="RAISED" contentDisplay="CENTER" defaultButton="true" maxWidth="1.7976931348623157E308" minHeight="50.0" onAction="#handlebtnAgregarOnAction" prefWidth="200.0" rippleColor="#948b8b" style="-fx-background-color: #0D6EFD;" text="Agregar" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="3">
+      <MFXButton fx:id="btnAgregarAlimentador" alignment="CENTER" buttonType="RAISED" contentDisplay="CENTER" defaultButton="true" maxWidth="1.7976931348623157E308" minHeight="50.0" onAction="#handleAddButton" prefWidth="200.0" rippleColor="#948b8b" style="-fx-background-color: #0D6EFD;" text="Agregar" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="3">
          <font>
             <Font name="Calibri Bold" size="14.0" />
          </font>
