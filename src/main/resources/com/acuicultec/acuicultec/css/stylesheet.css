@@ -10,3 +10,8 @@
 	-fx-border-color: white;
 	-fx-border-width: 1;
 }
+
+.root {
+	-fx-font-family: "Segoe UI";
+	-fx-font-size: 12;
+}
