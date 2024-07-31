@@ -16,7 +16,7 @@
    <top>
       <BorderPane maxHeight="100.0" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <right>
-            <MFXButton fx:id="btnAgregarAlimentador" alignment="CENTER" buttonType="RAISED" contentDisplay="CENTER" defaultButton="true" maxWidth="1.7976931348623157E308" minHeight="50.0" onMouseClicked="#handlebtnAgregarAlimentadorOnAction" prefWidth="200.0" rippleColor="#948b8b" style="-fx-background-color: #0D6EFD;" text="Agregar Alimentador" textFill="WHITE" BorderPane.alignment="CENTER">
+            <MFXButton fx:id="btnAgregar" alignment="CENTER" buttonType="RAISED" contentDisplay="CENTER" defaultButton="true" maxWidth="1.7976931348623157E308" minHeight="50.0" prefWidth="200.0" rippleColor="#948b8b" style="-fx-background-color: #0D6EFD;" text="Agregar Alimentador" textFill="WHITE" BorderPane.alignment="CENTER">
                <font>
                   <Font name="Calibri Bold" size="14.0" />
                </font>

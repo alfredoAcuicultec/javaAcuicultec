@@ -119,7 +119,7 @@ public class AlimentadoresDAO implements CRUD<Alimentadores> {
         String sql = "UPDATE alimentadores  set `idestanque` = ?, `idalimento` = ?, `idalimentador_disp` = ?," +
                 "  `nombre` = ?,  `capacidad` = ?,  `bateria` = ?,  `senal` = ?,  `panel` = ?, " +
                 "  `idrutina` = ?,  `motor1` = ?,  `motor2` = ?,  `mac` = ?,  `estado` = ?,  `tipo` = ?, " +
-                "  `tipo_rutina` = ?, set `idmonitor` = ?,  `identificador` = ?,  `suministro_electrico` = ?,  `fecha_hora_alimentador` = ?," +
+                "  `tipo_rutina` = ?, `idmonitor` = ?,  `identificador` = ?,  `suministro_electrico` = ?,  `fecha_hora_alimentador` = ?," +
                 "  `ultima_act_hora_alimentador` = ?,  `ultima_act_firmware_alimentador` = ?,  `firmware_alimentador` = ?,  `idhidrofono` = ?, " +
                 "  `idrutina_hidrofono` = ? where idAlimentador = ?";
         PreparedStatement preparedStatement = null;

@@ -8,18 +8,29 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Control;
 import javafx.scene.control.TextFormatter;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
+import javafx.stage.Stage;
 import javafx.util.StringConverter;
 import javafx.util.converter.DefaultStringConverter;
 import javafx.util.converter.IntegerStringConverter;
+import lombok.Setter;
 import org.controlsfx.control.textfield.TextFields;
+import org.controlsfx.validation.Severity;
+import org.controlsfx.validation.ValidationResult;
+import org.controlsfx.validation.ValidationSupport;
+import org.controlsfx.validation.Validator;
+import org.controlsfx.validation.decoration.ValidationDecoration;
 
 
 import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.ResourceBundle;
 import java.util.function.UnaryOperator;
+import java.util.regex.Pattern;
 
 public class AgregarAlimentadorController implements Initializable {
 
@@ -30,30 +41,65 @@ public class AgregarAlimentadorController implements Initializable {
     @FXML private MFXComboBox<Estanques> cmbEstanque;
     @FXML private MFXComboBox<Monitores> cmbMonitor;
     @FXML private MFXTextField txtIdAlimentador;
+    @FXML private MFXButton btnAgregar;
 
-    @FXML
-    private MFXButton btnAgregar;
+    ArrayList<ValidationSupport> listaValidacion = new ArrayList<>();
+    ObservableList<Alimentadores> obser = FXCollections.observableArrayList();
+
+    Alimentadores updateAlimentador;
+
+    public void setUpdateAlimentador(Alimentadores alimentador){
+        this.updateAlimentador = alimentador;
+        btnAgregar.setText("Actualizar");
+        cmbEstanque.selectItem(cmbEstanque.getItems().stream().filter(x -> x.getIdEstanque() == alimentador.getIdEstanque()).findFirst().orElse(null));
+        txtIdAlimentador.setText(alimentador.getIdAlimentador_disp());
+        txtNombre.setText(alimentador.getNombre());
+        txtCapacidad.setText(alimentador.getCapacidad());
+        txtMAC.setText(alimentador.getMAC());
+        cmbMonitor.selectItem(cmbMonitor.getItems().stream().filter(x -> x.getIdMonitor() == alimentador.getIdMonitor()).findFirst().orElse(null));
+        if (alimentador.getSumunistro_electronico() != null)
+            cmbSuministro.selectItem(cmbSuministro.getItems().stream().filter(x -> x.name().equalsIgnoreCase(alimentador.getSumunistro_electronico().name())).findFirst().orElse(null));
+    }
 
     @FXML
     private void handleAddButton(){
+
+        for (ValidationSupport vs : listaValidacion){
+            vs.initInitialDecoration();
+            if (!vs.getValidationResult().getErrors().isEmpty()){
+                return;
+            }
+        }
         Alimentadores alimentadores = new Alimentadores();
+
         alimentadores.setNombre(txtNombre.getText());
-        alimentadores.setMAC(txtMAC.getText());
+        alimentadores.setMAC(txtMAC.getText().toUpperCase());
         alimentadores.setSumunistro_electronico(cmbSuministro.getSelectedItem());
         alimentadores.setIdEstanque(cmbEstanque.getSelectedItem().getIdEstanque());
         alimentadores.setIdMonitor(cmbMonitor.getSelectedItem().getIdMonitor());
-        alimentadores.setIdAlimentador_disp("001");
+        alimentadores.setIdAlimentador_disp(txtIdAlimentador.getText().toUpperCase());
         alimentadores.setIdAlimento(1);
 //        alimentadores.setIdRutina(91);
 //        alimentadores.setIdHidrofono(1);
 //        alimentadores.setIdRutina_hidrofono(1);
         alimentadores.setCapacidad(txtCapacidad.getText());
-        Boolean ok = AlimentadoresDAO.getInstance().insert(alimentadores);
-        if (ok) {
-            System.out.println("guardado correctamente");
+
+        if (updateAlimentador != null){
+            alimentadores.setIdAlimentador(updateAlimentador.getIdAlimentador());
+            if (AlimentadoresDAO.getInstance().update(alimentadores))
+                System.out.println("Actualizado correctamente");
+            else
+                System.out.println("Error al actualizar");
         }else{
-            System.out.println("Error al guardar alimentador.");
+            if (AlimentadoresDAO.getInstance().insert(alimentadores))
+                System.out.println("Registrado correctamente");
+            else
+                System.out.println("Error al registrar");
         }
+        Stage stage = (Stage) cmbSuministro.getScene().getWindow();
+
+        stage.close();
+
     }
 
     private void initCmbMonitor() {
@@ -70,9 +116,53 @@ public class AgregarAlimentadorController implements Initializable {
                 return null;
             }
         });
+
+        // Filtrar
+        ObservableList<Monitores> filteredItems = FXCollections.observableArrayList(lista);
+        cmbMonitor.textProperty().addListener((observable, oldValue, newValue) -> {
+            filteredItems.setAll(
+                    lista.filtered(item -> item.getIdMonitor_disp().toLowerCase().contains(newValue.toLowerCase()))
+            );
+            if(!filteredItems.isEmpty())
+                cmbMonitor.setMeasureUnit(filteredItems.getFirst().getIdMonitor_disp());
+            else
+                cmbMonitor.setMeasureUnit("");
+        });
+        cmbMonitor.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
+            if (event.getCode() == KeyCode.ENTER) {
+                if (!filteredItems.isEmpty()) {
+                    var first = filteredItems.getFirst();
+                    cmbMonitor.selectItem(first);
+                    cmbMonitor.setText(first.getIdMonitor_disp());
+                    cmbMonitor.positionCaret(first.getIdMonitor_disp().length());
+                    cmbMonitor.setMeasureUnit("");
+                }
+                event.consume(); // Evitar que el evento se propague
+            }
+        });
+
+        cmbMonitor.setOnAction(event -> {
+            cmbMonitor.setMeasureUnit("");
+        });
+        cmbMonitor.delegateFocusedProperty().addListener((obs, wasFocused, isNowFocused) -> {
+            if (!isNowFocused) {
+                if (!filteredItems.isEmpty()){
+                    cmbMonitor.selectItem(filteredItems.getFirst());
+                    cmbMonitor.setText(filteredItems.getFirst().getIdMonitor_disp());
+                }  else if (cmbMonitor.getSelectedItem() != null) {
+                    cmbMonitor.clearSelection();
+                }
+                cmbMonitor.setMeasureUnit("");
+            }
+
+        });
+        ValidationSupport vs = new ValidationSupport();
+        vs.registerValidator(cmbMonitor, (Control c, String value) ->
+                ValidationResult.fromErrorIf(c, "Seleccione un monitor", ((MFXComboBox<?>) c).getSelectedItem() == null));
+        listaValidacion.add(vs);
     }
 
-    private void initCmbEstanque(){
+    private void initCmbEstanque() {
         ObservableList<Estanques> lista = EstanquesDAO.getInstance().getData("");
         cmbEstanque.setItems(lista);
         cmbEstanque.setConverter(new StringConverter<Estanques>() {
@@ -87,22 +177,51 @@ public class AgregarAlimentadorController implements Initializable {
             }
         });
 
+
         // Filtrar
         ObservableList<Estanques> filteredItems = FXCollections.observableArrayList(lista);
         cmbEstanque.textProperty().addListener((observable, oldValue, newValue) -> {
             filteredItems.setAll(
                     lista.filtered(item -> item.getNombre().toLowerCase().contains(newValue.toLowerCase()))
             );
+            if(!filteredItems.isEmpty())
+                cmbEstanque.setMeasureUnit(filteredItems.getFirst().getNombre());
+            else
+                cmbEstanque.setMeasureUnit("");
         });
         cmbEstanque.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
             if (event.getCode() == KeyCode.ENTER) {
                 if (!filteredItems.isEmpty()) {
-                    cmbEstanque.selectItem(filteredItems.getFirst());
+                    var first = filteredItems.getFirst();
+                    cmbEstanque.selectItem(first);
+                    cmbEstanque.setText(first.getNombre());
+                    cmbEstanque.positionCaret(first.getNombre().length());
+                    cmbEstanque.setMeasureUnit("");
                 }
                 event.consume(); // Evitar que el evento se propague
             }
         });
 
+        cmbEstanque.setOnAction(event -> {
+            cmbEstanque.setMeasureUnit("");
+        });
+
+        cmbEstanque.delegateFocusedProperty().addListener((obs, wasFocused, isNowFocused) -> {
+            if (!isNowFocused ) {
+                if (!filteredItems.isEmpty()){
+                    cmbEstanque.selectItem(filteredItems.getFirst());
+                    cmbEstanque.setText(filteredItems.getFirst().getNombre());
+
+                } else if (cmbEstanque.getSelectedItem() != null) {
+                    cmbEstanque.clearSelection();
+                }
+                cmbEstanque.setMeasureUnit("");
+            }
+        });
+        ValidationSupport vs = new ValidationSupport();
+        vs.registerValidator(cmbEstanque, (Control c, String value) ->
+                ValidationResult.fromErrorIf(c, "Seleccione un estanque", ((MFXComboBox<?>) c).getSelectedItem() == null));
+        listaValidacion.add(vs);
     }
 
     private void initCmbSuministro(){
@@ -113,7 +232,7 @@ public class AgregarAlimentadorController implements Initializable {
         cmbSuministro.setConverter(new StringConverter<Alimentadores.SuministroElectronicoAlimentador>() {
             @Override
             public String toString(Alimentadores.SuministroElectronicoAlimentador suministroElectronicoAlimentador) {
-                return  (suministroElectronicoAlimentador != null) ? suministroElectronicoAlimentador.name().equals("A") ? "C. A" : "C. P" : "";
+                return  (suministroElectronicoAlimentador != null) ? suministroElectronicoAlimentador.name().equals("A") ? "C. A" : "P" : "";
             }
 
             @Override
@@ -121,41 +240,109 @@ public class AgregarAlimentadorController implements Initializable {
                 return null;
             }
         });
-        cmbSuministro.selectFirst();
+
+        ObservableList<Alimentadores.SuministroElectronicoAlimentador> filteredItems = FXCollections.observableArrayList(lista);
+        cmbSuministro.textProperty().addListener((observable, oldValue, newValue) -> {
+            filteredItems.setAll(
+                    lista.filtered(item -> item.name().toLowerCase().contains(newValue.toLowerCase()))
+            );
+            if (!filteredItems.isEmpty())
+                cmbSuministro.setMeasureUnit(filteredItems.getFirst().name());
+            else
+                cmbSuministro.setMeasureUnit("");
+
+        });
+        cmbSuministro.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
+            if (event.getCode() == KeyCode.ENTER) {
+                if (!filteredItems.isEmpty()) {
+                    var first = filteredItems.getFirst();
+                    cmbSuministro.selectItem(first);
+                    cmbSuministro.setText(first.name());
+                    cmbSuministro.positionCaret(first.name().length());
+                    cmbSuministro.setMeasureUnit("");
+                }
+                event.consume(); // Evitar que el evento se propague
+            }
+        });
+        cmbSuministro.setOnAction(event -> {
+            cmbSuministro.setMeasureUnit("");
+        });
+        cmbSuministro.delegateFocusedProperty().addListener((obs, wasFocused, isNowFocused) -> {
+            if (!isNowFocused) {
+                if (!filteredItems.isEmpty()){
+                    cmbSuministro.selectItem(filteredItems.getFirst());
+                    cmbSuministro.setText(filteredItems.getFirst().name());
+                } else if (cmbSuministro.getSelectedItem() != null) {
+                    cmbSuministro.clearSelection();
+                }
+                cmbSuministro.setMeasureUnit("");
+            }
+        });
+        //Validator
+        ValidationSupport vs = new ValidationSupport();
+        vs.registerValidator(cmbSuministro, (Control c, String value) ->
+                ValidationResult.fromErrorIf(c, "Seleccione el tipo de suministro", ((MFXComboBox<?>) c).getSelectedItem() == null));
+        vs.setErrorDecorationEnabled(true);
+        listaValidacion.add(vs);
     }
 
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        initCmbEstanque();
-        initCmbSuministro();
-        initCmbMonitor();
+        ValidationSupport txtAlimentadorVS = new ValidationSupport();
+        obser.clear();
+        obser.setAll(AlimentadoresDAO.getInstance().getData(""));
 
-
-        formatOnlyNumber(txtCapacidad);
-//        formatMAC(txtMAC);
-    }
-
-    private void formatOnlyNumber(MFXTextField control){
-        StringConverter<Integer> converter = new IntegerStringConverter();
-        UnaryOperator<TextFormatter.Change> filter = change -> {
-            String newText = change.getControlNewText();
-            if (newText.matches("\\d*")) {
-
-                return change;
-            } else {
-                return null; // Rechazar el cambio
+        txtAlimentadorVS.registerValidator(txtIdAlimentador, Validator.combine( (Control c, String value) -> { // primer validacion
+            boolean condition = value == null ? true : !Pattern.matches("^(.{0}|[a-fA-F0-9]{3})$", value);
+            return ValidationResult.fromMessageIf(c, "Tamaño incorrecto", Severity.ERROR, condition);
+        }, (Control c, String value) -> { // segunda validacion (que el elemento no exista en la bd)
+            if (value.isBlank())
+                value = ((MFXTextField) c).getPromptText();
+            String finalValue = value;
+            boolean encontrado = obser.stream().anyMatch(x -> x.getIdAlimentador_disp().equalsIgnoreCase(finalValue));
+            if (encontrado && updateAlimentador != null && updateAlimentador.getIdAlimentador_disp().equalsIgnoreCase(finalValue)){
+                encontrado = false;
             }
-        };
-        TextFormatter<Integer> formatter = new TextFormatter<>(converter, null, filter);
-        control.delegateSetTextFormatter(formatter);
+            return ValidationResult.fromErrorIf(c, "Este nombre ya existe", encontrado);
+        }));
+
+
+        ValidationSupport txtMACVS = new ValidationSupport();
+        txtMACVS.registerValidator(txtMAC, Validator.combine((Control c, String value) -> {
+            boolean condition = value == null ? true : !Pattern.matches("^(.{0}|[a-fA-F0-9]{8})$", value);
+            return ValidationResult.fromMessageIf(c, "Tamaño de MAC incorrecto", Severity.ERROR, condition);
+        }, (Control c, String value) -> {
+            if (value.isBlank())
+                value = ((MFXTextField) c).getPromptText();
+            String finalValue = value;
+            boolean encontrado = obser.stream().anyMatch(x -> x.getMAC().equalsIgnoreCase(finalValue));
+            if (encontrado && updateAlimentador != null && updateAlimentador.getMAC().equalsIgnoreCase(finalValue)){
+                encontrado = false;
+            }
+            return ValidationResult.fromErrorIf(c, "Esta MAC ya existe", encontrado);
+        }));
+        initCmbEstanque();
+        listaValidacion.add(txtAlimentadorVS);
+
+        //Nombre alimentador validaciom
+
+
+        listaValidacion.add(txtMACVS);
+        initCmbMonitor();
+        initCmbSuministro();
+        formatMAC(txtMAC);
+        formatMAC(txtIdAlimentador);
+
     }
+
+
 
     private void formatMAC(MFXTextField control){
 
         UnaryOperator<TextFormatter.Change> filter = change -> {
             String newText = change.getControlNewText();
-            if (newText.matches("([a-fA-F0-9]*){0,12}")) {
+            if (newText.matches("([a-fA-F0-9]*)")) {
                 return change;
             } else {
                 return null; // Rechazar el cambio
@@ -163,28 +350,6 @@ public class AgregarAlimentadorController implements Initializable {
         };
         TextFormatter<String> formatter = new TextFormatter<>(new DefaultStringConverter(), null, filter);
         control.delegateSetTextFormatter(formatter);
-    }
-
-    private String formatMacAddress(String text) {
-        if (text.length() > 12) {
-            text = text.substring(0, 12);
-        }
-        StringBuilder formattedText = new StringBuilder(text);
-        for (int i = 2; i < formattedText.length(); i += 3) {
-            formattedText.insert(i, ':');
-        }
-
-        return formattedText.toString();
-    }
-
-    @FXML
-    public void handleKeyReleased(javafx.scene.input.KeyEvent keyEvent) {
-        String text = txtMAC.getText();
-        if (!text.matches("([a-fA-F0-9:]*){0,12}")){
-            txtMAC.setStyle("-fx-border-color: red");
-        } else {
-            txtMAC.setStyle("-fx-border-color: blue");
-        }
     }
 
 }
