@@ -1,8 +1,5 @@
 package com.acuicultec.acuicultec.Classes;
 
-import com.acuicultec.acuicultec.Models.Alimentadores;
-import javafx.beans.property.SimpleStringProperty;
-import javafx.beans.property.StringProperty;
 
 import java.io.IOException;
 import java.nio.file.Files;

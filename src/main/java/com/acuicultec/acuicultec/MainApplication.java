@@ -36,6 +36,7 @@ public class MainApplication extends Application {
         try {
             Parent root = FXMLLoader.load(MainApplication.class.getResource("fxml/" + fxml));
             rootScene = new Scene(root);
+            rootScene.getStylesheets().add(MainApplication.class.getResource("css/stylesheet.css").toExternalForm());
             handleWindowDragging(rootScene);
             stage.setScene(rootScene);
             stage.centerOnScreen();
