@@ -9,9 +9,12 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.TextFormatter;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.util.StringConverter;
 import javafx.util.converter.DefaultStringConverter;
 import javafx.util.converter.IntegerStringConverter;
+import org.controlsfx.control.textfield.TextFields;
 
 
 import java.net.URL;
@@ -81,6 +84,22 @@ public class AgregarAlimentadorController implements Initializable {
             @Override
             public Estanques fromString(String s) {
                 return null;
+            }
+        });
+
+        // Filtrar
+        ObservableList<Estanques> filteredItems = FXCollections.observableArrayList(lista);
+        cmbEstanque.textProperty().addListener((observable, oldValue, newValue) -> {
+            filteredItems.setAll(
+                    lista.filtered(item -> item.getNombre().toLowerCase().contains(newValue.toLowerCase()))
+            );
+        });
+        cmbEstanque.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
+            if (event.getCode() == KeyCode.ENTER) {
+                if (!filteredItems.isEmpty()) {
+                    cmbEstanque.selectItem(filteredItems.getFirst());
+                }
+                event.consume(); // Evitar que el evento se propague
             }
         });
 

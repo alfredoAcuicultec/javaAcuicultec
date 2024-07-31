@@ -52,7 +52,7 @@
             <Insets left="10.0" right="10.0" />
          </GridPane.margin>
       </MFXComboBox>
-      <MFXComboBox fx:id="cmbEstanque" floatingText="Estanque" maxWidth="1.7976931348623157E308" prefHeight="50.0">
+      <MFXComboBox fx:id="cmbEstanque" allowEdit="true" floatingText="Estanque" maxWidth="1.7976931348623157E308" prefHeight="50.0" selectable="true">
          <GridPane.margin>
             <Insets left="10.0" right="10.0" />
          </GridPane.margin>

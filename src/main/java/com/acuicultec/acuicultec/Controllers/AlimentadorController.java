@@ -2,6 +2,7 @@ package com.acuicultec.acuicultec.Controllers;
 
 import com.acuicultec.acuicultec.Classes.ConnectionBD;
 import com.acuicultec.acuicultec.Classes.Constants;
+import com.acuicultec.acuicultec.Classes.Dialog;
 import com.acuicultec.acuicultec.MainApplication;
 import com.acuicultec.acuicultec.Models.Alimentadores;
 import com.acuicultec.acuicultec.Models.AlimentadoresDAO;
@@ -20,20 +21,22 @@ import io.github.palexdev.materialfx.filter.StringFilter;
 import io.github.palexdev.materialfx.utils.others.observables.When;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.event.EventType;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.geometry.Pos;
 import javafx.scene.Cursor;
 import javafx.scene.Node;
-import javafx.scene.control.Control;
-import javafx.scene.control.Label;
+import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.*;
 
 import javafx.stage.Modality;
+import javafx.util.Callback;
 
 
 import java.io.IOException;
@@ -47,6 +50,7 @@ public class AlimentadorController implements Initializable {
 
     @FXML
     private BorderPane parentAlimentador;
+
     @FXML
     private MFXTextField txtBusqueda;
 
@@ -58,6 +62,7 @@ public class AlimentadorController implements Initializable {
 
     @FXML
     private MFXTableView<Alimentadores> tblAlimentador;
+
 
     @FXML
     public void handlebtnAgregarAlimentadorOnAction() throws IOException {
@@ -97,31 +102,53 @@ public class AlimentadorController implements Initializable {
         MFXTableColumn<Alimentadores> suministroColumn = new MFXTableColumn<>("Suministro", false);
         MFXTableColumn<Alimentadores> capacidadColumn = new MFXTableColumn<>("Capacidad", false);
         MFXTableColumn<Alimentadores> accionesColumn = new MFXTableColumn<>("Acciones", false);
-        MFXTableColumn<Alimentadores> actionColumn = new MFXTableColumn<>("Alimentador", false);
-        actionColumn.setRowCellFactory(x -> new MFXTableRowCell<>(Alimentadores::getNombre) {{
-            setAlignment(Pos.CENTER);
-//            System.out.println(x.getIdAlimentador());
-        }});
+        MFXTableColumn<Alimentadores> nombreColumn = new MFXTableColumn<>("Alimentador", false);
+        MFXTableColumn<Alimentadores> macColumn = new MFXTableColumn<>("MAC", false);
+        nombreColumn.setRowCellFactory(data -> {
+            MFXTableRowCell<Alimentadores, String> cell = new MFXTableRowCell<>(Alimentadores::getNombre);
+//            MFXTableRowCell<Alimentadores, String> cell = new MFXTableRowCell<>(Alimentadores::getNombre);
+//            cell.setOnMouseClicked(event -> {
+//                MFXTableRow<Alimentadores> row = (MFXTableRow<Alimentadores>) cell.getParent();
+//                int rowIndex = row.getIndex();
+//                Alimentadores alimentador = tblAlimentador.getItems().get(rowIndex);
+//                System.out.println("ID del Alimentador: " + alimentador.getIdAlimentador());
+//            });
+            return cell;
+        });
+        macColumn.setRowCellFactory(data -> {
+            MFXTableRowCell<Alimentadores, String> cell = new MFXTableRowCell<>(Alimentadores::getMAC);
+            return cell;
+        });
 
 
-        accionesColumn.setRowCellFactory(alimentador -> {
-            MFXTableRowCell<Alimentadores, String> cell = new MFXTableRowCell<>(Alimentadores::getEmpty);
+        accionesColumn.setRowCellFactory(x -> {
+            MFXTableRowCell<Alimentadores, String> cell;
             try {
                 FXMLLoader fxmlLoader = new FXMLLoader(MainApplication.class.getResource("fxml/panelAcciones.fxml"));
-                fxmlLoader.setController(new Object() {
-                    @FXML private ImageView btnEliminar;
-                    @FXML private ImageView btnEditar;
-                    @FXML
-                    private void initialize() {
-                        btnEliminar.setOnMouseClicked(c -> {
-                            System.out.println("Eliminar, " + alimentador.getIdAlimentador());
-                        });
-                        btnEditar.setOnMouseClicked(c -> {
-                            System.out.println("Editar");
-                        });
-                    }
-                });
                 Node customNode = fxmlLoader.load();
+                ImageView btnEeditar = (ImageView) customNode.lookup("#btnEditar");
+                ImageView btnEliminar = (ImageView) customNode.lookup("#btnEliminar");
+                cell = new MFXTableRowCell<>(alimentador -> {
+                    btnEeditar.setOnMouseClicked(event -> {
+                        System.out.println("Editando "+  alimentador.getIdAlimentador());
+                    });
+                    btnEliminar.setOnMouseClicked(event -> {
+                        Dialog.generateDialog(MainApplication.stage, parentAlimentador,
+                                Dialog.TypeDialog.WARNING, "¿Estas seguro que desea eliminar el alimentador?\n\n"
+                                + "Nombre: " + alimentador.getNombre() + "\nMAC: " + alimentador.getMAC(), "Confirmar eliminación",
+                                () -> {
+                                    Boolean isOk = AlimentadoresDAO.getInstance().delete(alimentador);
+                                    if (!isOk)
+                                        new Alert(Alert.AlertType.ERROR, "Error al eliminar!").showAndWait();
+                                    else
+                                        loadDataTable(txtBusqueda.getText());
+
+                                }
+                        );
+                    });
+                    return alimentador.getEmpty();
+                });
+
                 cell.setGraphic(customNode);
             } catch (IOException e) {
                 throw new RuntimeException(e);
@@ -129,46 +156,36 @@ public class AlimentadorController implements Initializable {
             return cell;
         });
 
-//        actionColumn.setRowCellFactory(data -> {
-//            MFXTableRowCell<Alimentadores, String> cell = new MFXTableRowCell<>(Alimentadores::getMAC);
-//            try {
-//                FXMLLoader fxmlLoader = new FXMLLoader(MainApplication.class.getResource("fxml/panelInfo.fxml"));
+        MFXTableColumn<Alimentadores> dataColumn = new MFXTableColumn<>("Alimentador", false);
+        dataColumn.setRowCellFactory(data -> {
+            MFXTableRowCell<Alimentadores, String> cell;
+            try {
+                FXMLLoader fxmlLoader = new FXMLLoader(MainApplication.class.getResource("fxml/panelInfo.fxml"));
+                Node customNode = fxmlLoader.load();
+                Label lblNombre = (Label) customNode.lookup("#lblNombre");
+                Label lblMAC = (Label) customNode.lookup("#lblMAC");
+
+                 cell = new MFXTableRowCell<>(alimentador -> {
+                     String cadenaModificada = alimentador.getMAC().replaceAll("(.{2})", "$1:");
+                     cadenaModificada = cadenaModificada.endsWith(":") ? cadenaModificada.substring(0, cadenaModificada.length() - 1) : cadenaModificada;
+                     lblMAC.setText(cadenaModificada);
+                     lblMAC.setText(alimentador.getMAC());
+                     lblNombre.setText(alimentador.getNombre());
+                     return alimentador.getEmpty();
+                 });
+//                cell.setOnMouseClicked(event -> {
+//                    MFXTableRow<Alimentadores> row = (MFXTableRow<Alimentadores>) cell.getParent();
+//                    int rowIndex = row.getIndex();
+//                    Alimentadores alimentador = tblAlimentador.getItems().get(rowIndex);
 //
-//
-//                Node customNode = fxmlLoader.load();
-//
-//                Label lblNombre = (Label) customNode.lookup("#lblNombre");
-//                Label lblMAC = (Label) customNode.lookup("#lblMAC");
-//
-////                miBoton.setOnAction(e -> {
-////                    // Lógica del botón aquí
-////                });
-////                System.out.println(alimentador.getIdAlimentador());
-//                lblNombre.setText(Alimentadores::getNombre);
-//                lblMAC.setText(data.getMAC());
-//
-////                fxmlLoader.setController(new Object() {
-////                    @FXML
-////                    private Label lblNombre;
-////                    @FXML
-////                    private Label lblMAC;
-////
-////                    @FXML
-////                    public void initialize(URL url, ResourceBundle resourceBundle) {
-////                        System.out.println(alimentador.getIdAlimentador());
-////                        lblNombre.setText(alimentador.getNombre());
-////                        String cadenaModificada = alimentador.getMAC().replaceAll("(.{2})", "$1:");
-////                        cadenaModificada = cadenaModificada.endsWith(":") ? cadenaModificada.substring(0, cadenaModificada.length() - 1) : cadenaModificada;
-////                        lblMAC.setText(cadenaModificada);
-////                    }
-////                });
-//
-//                cell.setGraphic(customNode);
-//            } catch (IOException e) {
-//                throw new RuntimeException(e);
-//            }
-//            return cell;
-//        });
+//                    System.out.println("ID del Alimentador: " + alimentador.getIdAlimentador());
+//                });
+                cell.setGraphic(customNode);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+            return cell;
+        });
 
         monitorColumn.setRowCellFactory(x -> {
             MFXTableRowCell<Alimentadores, String> cell = new MFXTableRowCell<>(alimentador -> alimentador.getMonitorObject().getIdMonitor_disp());
@@ -188,23 +205,31 @@ public class AlimentadorController implements Initializable {
             return cell;
         });
 
-        tblAlimentador.getTableColumns().addAll(actionColumn, estanqueColumn, monitorColumn, suministroColumn, capacidadColumn, accionesColumn);
+        tblAlimentador.getTableColumns().addAll(dataColumn, estanqueColumn, monitorColumn, suministroColumn, capacidadColumn, accionesColumn);
 
 
-//        tblAlimentador.getFilters().addAll(
-//                new StringFilter<>("Alimentador", Alimentadores::getNombre),
-//                new StringFilter<>("MAC", Alimentadores::getMAC),
-//                new IntegerFilter<>("Capacidad", x -> Integer.parseInt(x.getCapacidad())),
-//                new BooleanFilter<>("Activo", x -> x.getSenal() == 1)
-//        );
+        tblAlimentador.getFilters().addAll(
+                new StringFilter<>("Alimentador", Alimentadores::getNombre),
+                new StringFilter<>("MAC", Alimentadores::getMAC),
+                new IntegerFilter<>("Capacidad", x -> Integer.parseInt(x.getCapacidad())),
+                new BooleanFilter<>("Activo", x -> x.getSenal() == 1)
+        );
 
-//        tblAlimentador.autosizeColumnsOnInitialization();
-//        When.onChanged(tblAlimentador.currentPageProperty())
-//                .then((oldValue, newValue) -> tblAlimentador.autosizeColumns())
-//                .listen();
+        tblAlimentador.autosizeColumnsOnInitialization();
+        When.onChanged(tblAlimentador.itemsProperty())
+                .then((oldValue, newValue) -> tblAlimentador.autosizeColumns())
+                .listen();
 
         tblAlimentador.setTableRowFactory(tv -> {
             MFXTableRow<Alimentadores> row = new MFXTableRow<>(tblAlimentador, tv);
+//            row.dataProperty().addListener((obs, oldItem, newItem) -> {
+//                if (newItem != null) {//
+//                    int idAlimentador = newItem.getIdAlimentador();
+//                    String nombre = newItem.getNombre();
+//                    System.out.println("Creando fila para: " + nombre);
+//                    System.out.println("ID del Alimentador: " + idAlimentador);
+//                }
+//            });
             row.setPrefHeight(45);
             return row;
         });
@@ -234,7 +259,11 @@ public class AlimentadorController implements Initializable {
 
     }
 
+
 }
+
+
+
 
 
 
