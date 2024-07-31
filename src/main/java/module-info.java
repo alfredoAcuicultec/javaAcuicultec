@@ -6,6 +6,7 @@ module com.acuicultec.acuicultec {
     requires java.sql;
     requires mysql.connector.j;
     requires static lombok;
+    requires org.controlsfx.controls;
 
     opens com.acuicultec.acuicultec to javafx.fxml;
     exports com.acuicultec.acuicultec;
