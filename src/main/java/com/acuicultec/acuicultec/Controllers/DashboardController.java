@@ -34,6 +34,10 @@ public class DashboardController implements Initializable {
     private void handleButtonSondasClick(){
         loadFXML("sondas.fxml");
     }
+    @FXML
+    private void handleButtonClasificacionClick(){
+        loadFXML("clasificacion.fxml");
+    }
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
