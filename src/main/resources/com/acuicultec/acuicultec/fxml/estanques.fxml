@@ -16,10 +16,10 @@
    <top>
       <BorderPane maxHeight="100.0" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <left>
-            <MFXTextField fx:id="txtBusquedaa" floatingText="Busqueda" minWidth="200.0" BorderPane.alignment="CENTER" />
+            <MFXTextField fx:id="txtBusqueda" floatingText="Busqueda" minWidth="200.0" BorderPane.alignment="CENTER" />
          </left>
          <right>
-            <MFXButton fx:id="btnAgregarEstanque" alignment="CENTER" buttonType="RAISED" contentDisplay="CENTER" defaultButton="true" maxWidth="1.7976931348623157E308" minHeight="50.0" prefWidth="200.0" rippleColor="#948b8b" style="-fx-background-color: #0D6EFD;" text="Agregar estanque" textFill="WHITE" BorderPane.alignment="CENTER">
+            <MFXButton fx:id="btnAgregar" alignment="CENTER" buttonType="RAISED" contentDisplay="CENTER" defaultButton="true" maxWidth="1.7976931348623157E308" minHeight="50.0" prefWidth="200.0" rippleColor="#948b8b" style="-fx-background-color: #0D6EFD;" text="Agregar estanque" textFill="WHITE" BorderPane.alignment="CENTER">
                <font>
                   <Font name="Calibri Bold" size="14.0" />
                </font>

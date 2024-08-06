@@ -9,6 +9,7 @@ import javafx.collections.ObservableList;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Types;
 import java.util.ArrayList;
 
 public class EstanquesDAO implements CRUD<Estanques> {
@@ -83,6 +84,7 @@ public class EstanquesDAO implements CRUD<Estanques> {
         String sql = "INSERT INTO ESTANQUES(nombre, capacidad, estado, densidad, idclasificacion1," +
                 " idclasificacion2, idclasificacion3, idclasificacion4, idclasificacion5, tipo, hectarea) values(?,?,?,?,?,?,?,?,?,?,?)";
         PreparedStatement ps = null;
+        System.out.println(data.getIdClasificacion1() + " > " + data.getIdClasificacion2() + " > " + data.getIdClasificacion3() + " > " + data.getIdClasificacion4() );
         try{
             ps = ConnectionBD.getConexion().prepareStatement(sql);
             ps.setString(1, data.getNombre());
@@ -90,16 +92,28 @@ public class EstanquesDAO implements CRUD<Estanques> {
             ps.setString(3, data.getEstado().name() );
             ps.setString(4, data.getDensidad());
             ps.setInt(5, data.getIdClasificacion1());
-            ps.setInt(6, data.getIdClasificacion2());
-            ps.setInt(7, data.getIdClasificacion3());
-            ps.setInt(8, data.getIdClasificacion4());
-            ps.setInt(9, data.getIdClasificacion5());
+            if (data.getIdClasificacion2() == 0)
+                ps.setNull(6, Types.INTEGER);
+            else
+                ps.setInt(6, data.getIdClasificacion2());
+            if(data.getIdClasificacion3() == 0)
+                ps.setNull(7, Types.INTEGER);
+            else
+                ps.setInt(7, data.getIdClasificacion3());
+            if(data.getIdClasificacion4() == 0)
+                ps.setNull(8, Types.INTEGER);
+            else
+                ps.setInt(8, data.getIdClasificacion4());
+            if(data.getIdClasificacion5() == 0)
+                ps.setNull(9, Types.INTEGER);
+            else
+                ps.setInt(9, data.getIdClasificacion5());
             ps.setString(10, data.getTipo().name());
             ps.setDouble(11, data.getHectarea());
             return ps.executeUpdate() > 0;
         }catch (SQLException e){
             System.out.printf("Error insert Estanques, " + e.getMessage());
-            return null;
+            return false;
         }
     }
 
@@ -115,10 +129,22 @@ public class EstanquesDAO implements CRUD<Estanques> {
             ps.setString(3, data.getEstado().name() );
             ps.setString(4, data.getDensidad());
             ps.setInt(5, data.getIdClasificacion1());
-            ps.setInt(6, data.getIdClasificacion2());
-            ps.setInt(7, data.getIdClasificacion3());
-            ps.setInt(8, data.getIdClasificacion4());
-            ps.setInt(9, data.getIdClasificacion5());
+            if (data.getIdClasificacion2() == 0)
+                ps.setNull(6, Types.INTEGER);
+            else
+                ps.setInt(6, data.getIdClasificacion2());
+            if(data.getIdClasificacion3() == 0)
+                ps.setNull(7, Types.INTEGER);
+            else
+                ps.setInt(7, data.getIdClasificacion3());
+            if(data.getIdClasificacion4() == 0)
+                ps.setNull(8, Types.INTEGER);
+            else
+                ps.setInt(8, data.getIdClasificacion4());
+            if(data.getIdClasificacion5() == 0)
+                ps.setNull(9, Types.INTEGER);
+            else
+                ps.setInt(9, data.getIdClasificacion5());
             ps.setString(10, data.getTipo().name());
             ps.setDouble(11, data.getHectarea());
             ps.setInt(12, data.getIdEstanque());

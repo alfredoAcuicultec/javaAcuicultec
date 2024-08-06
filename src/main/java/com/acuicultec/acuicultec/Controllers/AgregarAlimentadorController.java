@@ -334,6 +334,13 @@ public class AgregarAlimentadorController implements Initializable {
         formatMAC(txtMAC);
         formatMAC(txtIdAlimentador);
 
+        txtCapacidad.delegateSetTextFormatter(new TextFormatter<>(change -> {
+            String newText = change.getControlNewText();
+            if (newText.matches("\\d*")) {
+                return change; // Permitir el cambio
+            }
+            return null; // Rechazar el cambio
+        }));
     }
 
 

@@ -2,6 +2,8 @@ package com.acuicultec.acuicultec.Models;
 
 import javafx.beans.property.*;
 
+import java.util.Arrays;
+
 public class Estanques {
 
     public enum EstadoEstanque {
@@ -23,6 +25,41 @@ public class Estanques {
     private IntegerProperty idClasificacion5 = new SimpleIntegerProperty();
     private ObjectProperty<TipoEstanque> tipo = new SimpleObjectProperty<>();
     private DoubleProperty hectarea = new SimpleDoubleProperty();
+
+    private StringProperty clasificacion = new SimpleStringProperty();
+
+
+    public String getClasificacion() {
+        String cad = getIdClasificacion1() + ".";
+        if (getIdClasificacion2() != 0) cad += getIdClasificacion2() + ".";
+        if (getIdClasificacion3() != 0) cad += getIdClasificacion3() + ".";
+        if (getIdClasificacion4() != 0) cad += getIdClasificacion4() + ".";
+        if (getIdClasificacion5() != 0) cad += getIdClasificacion5() + ".";
+        cad = cad.substring(0, cad.length() - 1);
+        clasificacion.set(cad);
+        return clasificacion.get();
+    }
+
+    public void setClasificacion(String cad) {
+        if (cad.isBlank()) {
+         return;
+        }
+        int[] split = Arrays.stream(cad.split("\\.")).mapToInt(Integer::parseInt).toArray();
+        switch(split.length){
+            case 5 -> setIdClasificacion5(split[4]);
+            case 4 -> setIdClasificacion4(split[3]);
+            case 3 -> setIdClasificacion3(split[2]);
+            case 2 -> setIdClasificacion2(split[1]);
+            case 1 -> setIdClasificacion1(split[0]);
+        }
+        if (!cad.isBlank())
+            setClasificacion(cad.substring(0, cad.length() - (cad.length() == 1 ? 1 : 2) ));
+
+    }
+
+    public StringProperty clasificacionProperty() {
+        return clasificacion;
+    }
 
     public int getIdEstanque() {
         return idEstanque.get();
