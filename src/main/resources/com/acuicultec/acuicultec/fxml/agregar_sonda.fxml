@@ -12,7 +12,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Font?>
 
-<GridPane fx:id="parentDialogSonda" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="280.0" prefWidth="597.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.acuicultec.acuicultec.Controllers.SondasController">
+<GridPane fx:id="parentDialogSonda" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="280.0" prefWidth="597.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.acuicultec.acuicultec.Controllers.AgregarSondaController">
    <columnConstraints>
       <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
       <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -25,7 +25,7 @@
       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
    </rowConstraints>
    <children>
-      <MFXTextField id="txtNombreSonda" floatingText="Nombre sonda" maxWidth="1.7976931348623157E308">
+      <MFXTextField fx:id="txtIDSonda" floatingText="ID Sonda" maxWidth="1.7976931348623157E308" promptText="001" textLimit="45">
          <font>
             <Font name="Segoe UI" size="12.0" />
          </font>
@@ -33,7 +33,7 @@
             <Insets left="10.0" right="10.0" />
          </GridPane.margin>
       </MFXTextField>
-      <MFXTextField id="txtID" floatingText="ID" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1">
+      <MFXTextField fx:id="txtMAC" floatingText="MAC" maxWidth="1.7976931348623157E308" promptText="FFFFFFFF" textLimit="8" GridPane.columnIndex="1">
          <font>
             <Font name="Segoe UI" size="12.0" />
          </font>
@@ -41,7 +41,15 @@
             <Insets left="10.0" right="10.0" />
          </GridPane.margin>
       </MFXTextField>
-      <MFXTextField id="txtMAC" floatingText="MAC" maxWidth="1.7976931348623157E308" GridPane.columnIndex="2">
+      <MFXTextField fx:id="txtNumero" floatingText="Numero" maxWidth="1.7976931348623157E308" promptText="001" textLimit="3" GridPane.columnIndex="2">
+         <font>
+            <Font name="Segoe UI" size="12.0" />
+         </font>
+         <GridPane.margin>
+            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+         </GridPane.margin>
+      </MFXTextField>
+      <MFXTextField fx:id="txtID" floatingText="Identificador" maxWidth="1.7976931348623157E308" promptText="ABD3CCDF" textLimit="14" GridPane.rowIndex="1">
          <font>
             <Font name="Segoe UI" size="12.0" />
          </font>
@@ -49,12 +57,64 @@
             <Insets left="10.0" right="10.0" />
          </GridPane.margin>
       </MFXTextField>
-      <MFXComboBox id="cmbNumero" floatingText="Tipo" maxWidth="1.7976931348623157E308" prefHeight="50.0" GridPane.columnSpan="2" GridPane.rowIndex="1">
+      <MFXComboBox fx:id="cmbEstanque" allowEdit="true" floatingText="Estanque" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="1">
          <GridPane.margin>
-            <Insets left="10.0" right="10.0" />
+            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
          </GridPane.margin>
       </MFXComboBox>
-      <MFXButton id="btnAgregar" fx:id="btnAgregarSonda" alignment="CENTER" buttonType="RAISED" contentDisplay="CENTER" defaultButton="true" maxWidth="1.7976931348623157E308" minHeight="50.0"  prefWidth="200.0" rippleColor="#948b8b" style="-fx-background-color: #0D6EFD;" text="Agregar" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="3">
+      <MFXComboBox fx:id="cmbMonitor" allowEdit="true" floatingText="Monitor" maxWidth="1.7976931348623157E308" GridPane.columnIndex="2" GridPane.rowIndex="1">
+         <GridPane.margin>
+            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+         </GridPane.margin>
+      </MFXComboBox>
+      <FlowPane alignment="BASELINE_LEFT" columnHalignment="CENTER" prefHeight="200.0" prefWidth="200.0" GridPane.columnSpan="3" GridPane.rowIndex="2">
+         <children>
+            <MFXCheckbox fx:id="cbTemperatura" gap="3.0" graphicTextGap="2.0" text="Temperatura">
+               <FlowPane.margin>
+                  <Insets left="5.0" />
+               </FlowPane.margin></MFXCheckbox>
+            <MFXCheckbox fx:id="cbOxigeno" gap="3.0" graphicTextGap="2.0" text="Oxigeno">
+               <FlowPane.margin>
+                  <Insets left="5.0" />
+               </FlowPane.margin></MFXCheckbox>
+            <MFXCheckbox fx:id="cbSaturacion" gap="3.0" graphicTextGap="2.0" text="Saturacion">
+               <FlowPane.margin>
+                  <Insets left="5.0" />
+               </FlowPane.margin></MFXCheckbox>
+            <MFXCheckbox fx:id="cbSalinidad" gap="3.0" graphicTextGap="2.0" text="Salinidad">
+               <FlowPane.margin>
+                  <Insets left="5.0" />
+               </FlowPane.margin></MFXCheckbox>
+            <MFXCheckbox fx:id="cbConductividad" gap="3.0" graphicTextGap="2.0" text="Conductividad">
+               <FlowPane.margin>
+                  <Insets left="5.0" />
+               </FlowPane.margin></MFXCheckbox>
+            <MFXCheckbox fx:id="cbPH" gap="3.0" graphicTextGap="2.0" text="PH">
+               <FlowPane.margin>
+                  <Insets left="5.0" />
+               </FlowPane.margin></MFXCheckbox>
+            <MFXCheckbox fx:id="cbORP" gap="3.0" graphicTextGap="2.0" text="ORP">
+               <FlowPane.margin>
+                  <Insets left="5.0" />
+               </FlowPane.margin></MFXCheckbox>
+            <MFXCheckbox fx:id="cbAmonio" gap="3.0" graphicTextGap="2.0" text="Amonio">
+               <FlowPane.margin>
+                  <Insets left="5.0" />
+               </FlowPane.margin></MFXCheckbox>
+            <MFXCheckbox fx:id="cbAmoniaco" gap="3.0" graphicTextGap="2.0" text="Amoniaco">
+               <FlowPane.margin>
+                  <Insets left="5.0" />
+               </FlowPane.margin></MFXCheckbox>
+            <MFXCheckbox fx:id="cbPotasio" gap="3.0" graphicTextGap="2.0" text="Potasio">
+               <FlowPane.margin>
+                  <Insets left="5.0" />
+               </FlowPane.margin></MFXCheckbox>
+         </children>
+         <GridPane.margin>
+            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+         </GridPane.margin>
+      </FlowPane>
+      <MFXButton fx:id="btnAgregarSonda" alignment="CENTER" buttonType="RAISED" contentDisplay="CENTER" defaultButton="true" maxWidth="1.7976931348623157E308" minHeight="50.0" prefWidth="200.0" rippleColor="#948b8b" style="-fx-background-color: #0D6EFD;" text="Agregar" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="3">
          <font>
             <Font name="Calibri Bold" size="14.0" />
          </font>
@@ -65,20 +125,6 @@
             <Insets left="10.0" right="10.0" />
          </GridPane.margin>
       </MFXButton>
-      <FlowPane alignment="BASELINE_LEFT" columnHalignment="CENTER" prefHeight="200.0" prefWidth="200.0" GridPane.columnSpan="3" GridPane.rowIndex="2">
-         <children>
-            <MFXCheckbox id="cbTemperatura" text="Temperatura" />
-            <MFXCheckbox id="cbOxigeno" text="Oxigeno" />
-            <MFXCheckbox id="cbSaturacion" text="Saturacion" />
-            <MFXCheckbox id="cbSalinidad" text="Salinidad" />
-            <MFXCheckbox id="cbConductividad" text="Conductividad" />
-            <MFXCheckbox id="cbPH" text="PH" />
-            <MFXCheckbox id="cbORP" text="ORP" />
-            <MFXCheckbox id="cbAmonio" text="Amonio" />
-            <MFXCheckbox id="cbAmoniaco" text="Amoniaco" />
-            <MFXCheckbox id="cbPotasio" text="Potasio" />
-         </children>
-      </FlowPane>
    </children>
    <padding>
       <Insets top="30.0" />

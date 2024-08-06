@@ -11,6 +11,7 @@ import javafx.geometry.Pos;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Types;
 import java.util.ArrayList;
 
 public class SondasDAO implements CRUD<Sondas> {
@@ -95,7 +96,7 @@ public class SondasDAO implements CRUD<Sondas> {
     @Override
     public Boolean insert(Sondas data) {
         String sql = "INSERT INTO sondas(idsonda_disp, mac, numero, identificador, s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, idestanque, idmonitor)" +
-                " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
+                " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
         PreparedStatement ps = null;
         try {
             ps = ConnectionBD.getConexion().prepareStatement(sql);
@@ -114,11 +115,14 @@ public class SondasDAO implements CRUD<Sondas> {
             ps.setInt(13, data.getS9());
             ps.setInt(14, data.getS10());
             ps.setInt(15, data.getIdEstanque());
-            ps.setInt(16, data.getIdMonitor());
+            if (data.getIdMonitor() == 0)
+                ps.setNull(16, Types.INTEGER);
+            else
+                ps.setInt(16, data.getIdMonitor());
             return ps.executeUpdate() > 0;
         }catch (SQLException e){
             System.out.println("Error insert monitores " + e.getMessage());
-            return null;
+            return Boolean.FALSE;
         }
 
     }
@@ -145,26 +149,29 @@ public class SondasDAO implements CRUD<Sondas> {
             ps.setInt(13, data.getS9());
             ps.setInt(14, data.getS10());
             ps.setInt(15, data.getIdEstanque());
-            ps.setInt(16, data.getIdMonitor());
+            if (data.getIdMonitor() == 0)
+                ps.setNull(16, Types.INTEGER);
+            else
+                ps.setInt(16, data.getIdMonitor());
             ps.setInt(17, data.getIdSonda());
             return ps.executeUpdate() > 0;
         }catch (SQLException e){
             System.out.println("Error update sondas " + e.getMessage());
-            return null;
+            return false;
         }
     }
 
     @Override
     public Boolean delete(Sondas data) {
-        String sql = "DELETE FROM monitores WHERE idmonitor = ?";
+        String sql = "DELETE FROM sondas WHERE idsonda = ?";
         PreparedStatement ps = null;
         try {
             ps = ConnectionBD.getConexion().prepareStatement(sql);
-            ps.setInt(1, data.getIdMonitor());
+            ps.setInt(1, data.getIdSonda());
             return ps.executeUpdate() > 0;
         }catch (SQLException e){
-            System.out.println("Error delete monitores " + e.getMessage());
-            return null;
+            System.out.println("Error delete sonda " + e.getMessage());
+            return false;
         }
     }
 }
