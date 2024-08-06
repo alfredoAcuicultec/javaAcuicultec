@@ -59,9 +59,6 @@ public class ClasificacionController implements Initializable {
         }
         treeview.requestFocus();
         treeview.getSelectionModel().select(rootItem.getChildren().get(0));
-
-
-
     }
 
     private void deleteClasificacion(){

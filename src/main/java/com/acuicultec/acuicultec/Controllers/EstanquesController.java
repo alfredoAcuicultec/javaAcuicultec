@@ -116,7 +116,7 @@ public class EstanquesController implements Initializable {
                 cell = new MFXTableRowCell<>(estanque -> {
                     btnEeditar.setOnMouseClicked(event -> {
                         AgregarEstanqueController controlador = handlebtnAgregarEstanque(true);
-                        controlador.setUpdateAlimentador(estanque);
+                        controlador.setUpdateEstanque(estanque);
 
                     });
                     btnEliminar.setOnMouseClicked(event -> {

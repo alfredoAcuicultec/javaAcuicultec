@@ -165,7 +165,7 @@ public class EstanquesDAO implements CRUD<Estanques> {
             return ps.executeUpdate() > 0;
         }catch (SQLException e){
             System.out.printf("Error delete Estanques, " + e.getMessage());
-            return null;
+            return false;
         }
     }
 }

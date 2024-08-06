@@ -16,19 +16,16 @@ public class Clasificacion {
     private StringProperty  nombre                  = new SimpleStringProperty();
     private BooleanProperty activo                  = new SimpleBooleanProperty(true);
     private IntegerProperty idPadre                   = new SimpleIntegerProperty();
-    @Getter
-    @Setter
+    @Getter @Setter
     private Clasificacion padre;
-    @Getter
-    @Setter
+    @Getter @Setter
     private ArrayList<Clasificacion> hijos;
-    @Getter
-    @Setter
+    @Getter @Setter
     private ArrayList<Clasificacion> hermanos;
-
-    @Getter
-    @Setter
+    @Getter @Setter
     private int idTabla;
+    @Getter @Setter
+    private String tree;
 
 
     public Clasificacion() {

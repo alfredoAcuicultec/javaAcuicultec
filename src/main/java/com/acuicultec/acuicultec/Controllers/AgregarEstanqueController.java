@@ -61,7 +61,7 @@ public class AgregarEstanqueController implements Initializable {
             selectClasificacion(cad, c);
         }
     }
-    public void setUpdateAlimentador(Estanques estanque){
+    public void setUpdateEstanque(Estanques estanque){
         this.updateEstanque = estanque;
         btnAgregarEstanque.setText("Actualizar");
         txtNombreEstanque.setText(estanque.getNombre());
