@@ -41,9 +41,7 @@ public class EstanquesController implements Initializable {
     @FXML private MFXPaginatedTableView<Estanques> tblEstanques;
     @FXML private MFXTextField txtBusqueda;
     @FXML private MFXButton btnAgregar;
-
-
-
+    @FXML private Label lblCantidad;
 
     public AgregarEstanqueController handlebtnAgregarEstanque(boolean update) {
         FXMLLoader loader = new FXMLLoader(MainApplication.class.getResource("fxml/agregar_estanque.fxml"));
@@ -96,22 +94,7 @@ public class EstanquesController implements Initializable {
                 cell = new MFXTableRowCell<>(estanque -> {
                     lblNombre.setText(estanque.getNombre());
                     String cad = "Z ";
-                    if (estanque.getIdClasificacion1() != 0){
-                        cad += estanque.getIdClasificacion1() + "-";
-                    }
-                    if (estanque.getIdClasificacion2() != 0){
-                        cad += estanque.getIdClasificacion2() + "-";
-                    }
-                    if (estanque.getIdClasificacion3() != 0){
-                        cad += estanque.getIdClasificacion3() + "-";
-                    }
-                    if (estanque.getIdClasificacion4() != 0){
-                        cad += estanque.getIdClasificacion4() + "-";
-                    }
-                    if (estanque.getIdClasificacion5() != 0){
-                        cad += estanque.getIdClasificacion5() + "-";
-                    }
-                    cad = cad.substring(0, cad.length() - 1);
+                    cad += estanque.getClasificacion();
                     lblZona.setText(cad);
                     return "";
                 });
@@ -178,9 +161,7 @@ public class EstanquesController implements Initializable {
     private void loadTableData(String cad){
         obser.clear();
         obser = EstanquesDAO.getInstance().getData(cad);
-//        for (Estanques x : obser){
-//            System.out.println(x.getClasificacion());
-//        }
+        lblCantidad.setText(obser.size() + " estanques obtenidos.");
         tblEstanques.setItems(obser);
     }
 
