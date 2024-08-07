@@ -45,7 +45,7 @@ public class Sondas {
     }
 
     public void setIdsonda_disp(String idsonda_disp) {
-        this.idsonda_disp.set(idsonda_disp);
+        this.idsonda_disp.set(idsonda_disp.toUpperCase());
     }
 
     public String getMac() {
@@ -57,7 +57,7 @@ public class Sondas {
     }
 
     public void setMac(String mac) {
-        this.mac.set(mac);
+        this.mac.set(mac.toUpperCase());
     }
 
     public String getNumero() {

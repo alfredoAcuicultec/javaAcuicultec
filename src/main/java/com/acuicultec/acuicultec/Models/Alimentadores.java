@@ -122,7 +122,7 @@ public class Alimentadores {
     }
 
     public void setIdAlimentador_disp(String idAlimentador_disp) {
-        this.idAlimentador_disp.set(idAlimentador_disp);
+        this.idAlimentador_disp.set(idAlimentador_disp.toUpperCase());
     }
 
     public String getNombre() {
@@ -230,7 +230,7 @@ public class Alimentadores {
     }
 
     public void setMAC(String MAC) {
-        this.MAC.set(MAC);
+        this.MAC.set(MAC.toUpperCase());
     }
 
     public EstadoAlimentador getEstado() {
