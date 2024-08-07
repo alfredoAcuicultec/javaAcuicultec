@@ -35,6 +35,10 @@ public class DashboardController implements Initializable {
         loadFXML("sondas.fxml");
     }
     @FXML
+    private void handleButtonMonitoresClick(){
+        loadFXML("monitores.fxml");
+    }
+    @FXML
     private void handleButtonClasificacionClick(){
         loadFXML("clasificacion.fxml");
     }

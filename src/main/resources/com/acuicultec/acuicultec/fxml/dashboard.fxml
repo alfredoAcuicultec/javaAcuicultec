@@ -48,7 +48,7 @@
                   <Cursor fx:constant="HAND" />
                </cursor>
             </MFXRectangleToggleNode>
-            <MFXRectangleToggleNode fx:id="btnMonitores" maxWidth="1.7976931348623157E308" style="-fx-background-color: #43426C;" styleClass="no-border" stylesheets="@../css/stylesheet.css" text="Monitores" textFill="WHITE" textOverrun="CLIP">
+            <MFXRectangleToggleNode fx:id="btnMonitores" onAction="#handleButtonMonitoresClick" maxWidth="1.7976931348623157E308" style="-fx-background-color: #43426C;" styleClass="no-border" stylesheets="@../css/stylesheet.css" text="Monitores" textFill="WHITE" textOverrun="CLIP">
                <font>
                   <Font name="Segoe UI" size="14.0" />
                </font>

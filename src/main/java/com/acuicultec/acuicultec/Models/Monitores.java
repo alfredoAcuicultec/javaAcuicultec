@@ -12,8 +12,8 @@ public class Monitores {
     private StringProperty idMonitor_disp = new SimpleStringProperty();
     private StringProperty MAC = new SimpleStringProperty();
     private IntegerProperty identificador = new SimpleIntegerProperty();
-    private StringProperty panel = new SimpleStringProperty();
-    private StringProperty bateria = new SimpleStringProperty();
+    private StringProperty panel = new SimpleStringProperty("100");
+    private StringProperty bateria = new SimpleStringProperty("100");
     private ObjectProperty<estadoMonitor> estado = new SimpleObjectProperty<>();
 
     public int getIdMonitor() {
@@ -37,7 +37,7 @@ public class Monitores {
     }
 
     public void setIdMonitor_disp(String idMonitor_disp) {
-        this.idMonitor_disp.set(idMonitor_disp);
+        this.idMonitor_disp.set(idMonitor_disp.toUpperCase());
     }
 
     public String getMAC() {
@@ -49,7 +49,7 @@ public class Monitores {
     }
 
     public void setMAC(String MAC) {
-        this.MAC.set(MAC);
+        this.MAC.set(MAC.toUpperCase());
     }
 
     public int getIdentificador() {
