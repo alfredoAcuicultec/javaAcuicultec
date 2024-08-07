@@ -1,10 +1,15 @@
 package com.acuicultec.acuicultec.Classes;
 
 
+import io.github.palexdev.materialfx.controls.MFXTextField;
+import javafx.scene.control.TextFormatter;
+import javafx.util.converter.DefaultStringConverter;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.Properties;
+import java.util.function.UnaryOperator;
 
 public class Constants {
     public static boolean debug = true;
@@ -53,6 +58,31 @@ public class Constants {
         } catch (IllegalArgumentException | NullPointerException e) {
             return null;
         }
+    }
+
+    public static void formatMAC(MFXTextField control){
+
+        UnaryOperator<TextFormatter.Change> filter = change -> {
+            String newText = change.getControlNewText();
+            if (newText.matches("([a-fA-F0-9]*)")) {
+                return change;
+            } else {
+                return null; // Rechazar el cambio
+            }
+        };
+        TextFormatter<String> formatter = new TextFormatter<>(new DefaultStringConverter(), null, filter);
+        control.delegateSetTextFormatter(formatter);
+    }
+
+    public static void formatOnlyNumber(MFXTextField texfield){
+        TextFormatter<String> formatter = new TextFormatter<>(change -> {
+            String newText = change.getControlNewText();
+            if (newText.matches("\\d*")) {
+                return change;
+            }
+            return null;
+        });
+        texfield.delegateSetTextFormatter(formatter);
     }
 }
 

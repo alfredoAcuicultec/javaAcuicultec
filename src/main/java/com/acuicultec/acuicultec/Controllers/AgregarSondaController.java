@@ -1,5 +1,6 @@
 package com.acuicultec.acuicultec.Controllers;
 
+import com.acuicultec.acuicultec.Classes.Constants;
 import com.acuicultec.acuicultec.Models.*;
 import io.github.palexdev.materialfx.controls.MFXButton;
 import io.github.palexdev.materialfx.controls.MFXCheckbox;
@@ -266,18 +267,8 @@ public class AgregarSondaController implements Initializable {
 
         initCmbEstanque();
         initCmbMonitor();
-        formatMAC(txtNumero);
-        formatMAC(txtMAC);
+        Constants.formatMAC(txtNumero);
+        Constants.formatMAC(txtMAC);
     }
 
-    private void formatMAC(MFXTextField texfield){
-        TextFormatter<String> formatter = new TextFormatter<>(change -> {
-            String newText = change.getControlNewText();
-            if (newText.matches("[a-fA-F0-9]*")) {
-                return change;
-            }
-            return null;
-        });
-        texfield.delegateSetTextFormatter(formatter);
-    }
 }

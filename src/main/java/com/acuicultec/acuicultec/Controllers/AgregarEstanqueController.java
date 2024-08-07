@@ -1,6 +1,7 @@
 package com.acuicultec.acuicultec.Controllers;
 
 import com.acuicultec.acuicultec.Classes.ClasificacionTreeCell;
+import com.acuicultec.acuicultec.Classes.Constants;
 import com.acuicultec.acuicultec.Models.*;
 import io.github.palexdev.materialfx.controls.MFXButton;
 import io.github.palexdev.materialfx.controls.MFXCheckbox;
@@ -178,20 +179,11 @@ public class AgregarEstanqueController implements Initializable {
         listaValidacion.add(txtNombreEstanqueVS);
         loadTreeView();
 
-      onlyNumber(txtCapacidadEstanque);
-      onlyNumber(txtDensidadEstanque);
+      Constants.formatOnlyNumber(txtCapacidadEstanque);
+      Constants.formatOnlyNumber(txtDensidadEstanque);
       loadCmbTipo();
 
     }
 
-    private void onlyNumber(MFXTextField texfield){
-        TextFormatter<String> formatter = new TextFormatter<>(change -> {
-            String newText = change.getControlNewText();
-            if (newText.matches("\\d*")) {
-                return change;
-            }
-            return null;
-        });
-        texfield.delegateSetTextFormatter(formatter);
-    }
+
 }

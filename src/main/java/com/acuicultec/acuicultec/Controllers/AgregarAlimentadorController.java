@@ -1,6 +1,7 @@
 package com.acuicultec.acuicultec.Controllers;
 
 
+import com.acuicultec.acuicultec.Classes.Constants;
 import com.acuicultec.acuicultec.Models.*;
 import io.github.palexdev.materialfx.controls.*;
 
@@ -331,33 +332,14 @@ public class AgregarAlimentadorController implements Initializable {
         listaValidacion.add(txtMACVS);
         initCmbMonitor();
         initCmbSuministro();
-        formatMAC(txtMAC);
-        formatMAC(txtIdAlimentador);
-
-        txtCapacidad.delegateSetTextFormatter(new TextFormatter<>(change -> {
-            String newText = change.getControlNewText();
-            if (newText.matches("\\d*")) {
-                return change; // Permitir el cambio
-            }
-            return null; // Rechazar el cambio
-        }));
+        Constants.formatMAC(txtMAC);
+        Constants.formatMAC(txtIdAlimentador);
+        Constants.formatOnlyNumber(txtCapacidad);
     }
 
 
 
-    private void formatMAC(MFXTextField control){
 
-        UnaryOperator<TextFormatter.Change> filter = change -> {
-            String newText = change.getControlNewText();
-            if (newText.matches("([a-fA-F0-9]*)")) {
-                return change;
-            } else {
-                return null; // Rechazar el cambio
-            }
-        };
-        TextFormatter<String> formatter = new TextFormatter<>(new DefaultStringConverter(), null, filter);
-        control.delegateSetTextFormatter(formatter);
-    }
 
 }
 

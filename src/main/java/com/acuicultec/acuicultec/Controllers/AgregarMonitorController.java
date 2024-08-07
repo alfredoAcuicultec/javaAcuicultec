@@ -1,5 +1,6 @@
 package com.acuicultec.acuicultec.Controllers;
 
+import com.acuicultec.acuicultec.Classes.Constants;
 import com.acuicultec.acuicultec.Models.*;
 import io.github.palexdev.materialfx.controls.MFXButton;
 import io.github.palexdev.materialfx.controls.MFXComboBox;
@@ -147,34 +148,11 @@ public class AgregarMonitorController implements Initializable {
         listaValidacion.add(txtIdentificadorVS);
 
         initCmbEstado();
-        onlyNumber(txtIdentificador);
-        formatMAC(txtMonitorHEX);
-        formatMAC(txtMACMonitor);
+        Constants.formatOnlyNumber(txtIdentificador);
+        Constants.formatMAC(txtMonitorHEX);
+        Constants.formatMAC(txtMACMonitor);
     }
 
-    private void onlyNumber(MFXTextField texfield){
-        TextFormatter<String> formatter = new TextFormatter<>(change -> {
-            String newText = change.getControlNewText();
-            if (newText.matches("\\d*")) {
-                return change;
-            }
-            return null;
-        });
-        texfield.delegateSetTextFormatter(formatter);
-    }
 
-    private void formatMAC(MFXTextField control){
-
-        UnaryOperator<TextFormatter.Change> filter = change -> {
-            String newText = change.getControlNewText();
-            if (newText.matches("([a-fA-F0-9]*)")) {
-                return change;
-            } else {
-                return null; // Rechazar el cambio
-            }
-        };
-        TextFormatter<String> formatter = new TextFormatter<>(new DefaultStringConverter(), null, filter);
-        control.delegateSetTextFormatter(formatter);
-    }
 
 }
