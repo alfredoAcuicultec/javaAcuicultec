@@ -67,7 +67,7 @@ public class AgregarEstanqueController implements Initializable {
         btnAgregarEstanque.setText("Actualizar");
         txtNombreEstanque.setText(estanque.getNombre());
         txtCapacidadEstanque.setText(estanque.getCapacidad());
-        txtDensidadEstanque.setText(estanque.getDensidad());
+        txtDensidadEstanque.setText(estanque.getDensidad().replaceAll("\\D", ""));
         cmbTipoEstanque.selectItem(cmbTipoEstanque.getItems().stream().filter(x -> x.name().equalsIgnoreCase(estanque.getTipo().name())).findFirst().orElse(null));
         cbActivo.setSelected(estanque.getEstado().name().equalsIgnoreCase("A"));
         selectClasificacion(estanque.getClasificacion(), treeview.getRoot());
