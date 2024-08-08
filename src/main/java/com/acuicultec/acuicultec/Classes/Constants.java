@@ -6,6 +6,7 @@ import javafx.scene.control.TextFormatter;
 import javafx.util.converter.DefaultStringConverter;
 
 import java.io.IOException;
+import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.Properties;
@@ -14,14 +15,25 @@ import java.util.function.UnaryOperator;
 public class Constants {
     public static boolean debug = true;
 
-    public static Properties getProperties(){
+    public static Properties getProperties()  {
         Properties properties = new Properties();
         var path = Paths.get("config.properties");
         try {
             var in = Files.newInputStream(path);
             properties.load(in);
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            properties.setProperty("database.username", "root");
+            properties.setProperty("database.password", "1234");
+            properties.setProperty("database.port", "3306");
+            properties.setProperty("database.host", "localhost");
+            OutputStream in = null;
+            try {
+                in = Files.newOutputStream(path);
+                properties.store(in, null);
+            } catch (IOException ex) {
+                throw new RuntimeException(ex);
+            }
+
         }
         return properties;
     }
