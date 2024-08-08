@@ -31,7 +31,7 @@ public class AlimentadoresDAO implements CRUD<Alimentadores> {
 
     @Override
     public ObservableList<Alimentadores> getData(String cad) {
-        try (ResultSet rs = ConnectionBD.Consulta("SELECT * FROM alimentadores WHERE nombre LIKE '%" + cad + "%' OR mac LIKE '%" + cad + "%'") ) {
+        try (ResultSet rs = ConnectionBD.Consulta("SELECT * FROM alimentadores WHERE nombre LIKE '%" + cad + "%' OR mac LIKE '%" + cad + "%' or idalimentador_disp LIKE '%" + cad + "%'") ) {
             ArrayList<Alimentadores> temp = new ArrayList<>();
             while(rs.next()){
                 Alimentadores alimentador = new Alimentadores();

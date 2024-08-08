@@ -114,7 +114,8 @@ public class AlimentadorController implements Initializable {
         MFXTableColumn<Alimentadores> suministroColumn = new MFXTableColumn<>("Suministro", false);
         MFXTableColumn<Alimentadores> capacidadColumn = new MFXTableColumn<>("Capacidad", false);
         MFXTableColumn<Alimentadores> accionesColumn = new MFXTableColumn<>("Acciones", false);
-
+        MFXTableColumn<Alimentadores> dataColumn = new MFXTableColumn<>("Alimentador", false);
+        MFXTableColumn<Alimentadores> idAlimentadorColumn = new MFXTableColumn<>("ID Alimentador", false);
         accionesColumn.setRowCellFactory(x -> {
             MFXTableRowCell<Alimentadores, String> cell;
             try {
@@ -152,7 +153,7 @@ public class AlimentadorController implements Initializable {
             return cell;
         });
 
-        MFXTableColumn<Alimentadores> dataColumn = new MFXTableColumn<>("Alimentador", false);
+
         dataColumn.setRowCellFactory(data -> {
             MFXTableRowCell<Alimentadores, String> cell;
             try {
@@ -196,12 +197,13 @@ public class AlimentadorController implements Initializable {
             MFXTableRowCell<Alimentadores, String> cell = new MFXTableRowCell<>(alimentador -> alimentador.getSumunistro_electronico() == null ? "" : alimentador.getSumunistro_electronico().name());
             return cell;
         });
+        idAlimentadorColumn.setRowCellFactory(x -> new MFXTableRowCell<>(Alimentadores::getIdAlimentador_disp));
         capacidadColumn.setRowCellFactory(x -> {
             MFXTableRowCell<Alimentadores, String> cell = new MFXTableRowCell<>(alimentador -> alimentador.getCapacidad() + " KG");
             return cell;
         });
 
-        tblAlimentador.getTableColumns().addAll(dataColumn, estanqueColumn, monitorColumn, suministroColumn, capacidadColumn, accionesColumn);
+        tblAlimentador.getTableColumns().addAll(dataColumn, idAlimentadorColumn, estanqueColumn, monitorColumn, suministroColumn, capacidadColumn, accionesColumn);
 
 
         tblAlimentador.getFilters().addAll(
