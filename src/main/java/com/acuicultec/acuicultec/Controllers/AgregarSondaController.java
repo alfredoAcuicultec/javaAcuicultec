@@ -269,6 +269,8 @@ public class AgregarSondaController implements Initializable {
         initCmbMonitor();
         Constants.formatMAC(txtNumero);
         Constants.formatMAC(txtMAC);
+        Constants.formatMAC(txtIDSonda);
+
     }
 
 }

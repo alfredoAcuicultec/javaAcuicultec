@@ -1,5 +1,6 @@
 package com.acuicultec.acuicultec.Controllers;
 
+import com.acuicultec.acuicultec.Classes.Constants;
 import com.acuicultec.acuicultec.Classes.Dialog;
 import com.acuicultec.acuicultec.MainApplication;
 import com.acuicultec.acuicultec.Models.*;
@@ -312,6 +313,7 @@ public class SondasController implements Initializable {
         btnAgregarSonda.setOnMouseClicked(event -> {
             handlebtnAgregarSonda(false);
         });
+
 
     }
 }
