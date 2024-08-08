@@ -27,7 +27,7 @@ public class MainApplication extends Application {
         changeScene("login.fxml");
 
     }
-
+    
     public static void main(String[] args) {
         launch(args);
     }
@@ -36,11 +36,12 @@ public class MainApplication extends Application {
         try {
             Parent root = FXMLLoader.load(MainApplication.class.getResource("fxml/" + fxml));
             rootScene = new Scene(root);
+
             rootScene.getStylesheets().add(MainApplication.class.getResource("css/stylesheet.css").toExternalForm());
             handleWindowDragging(rootScene);
             stage.setScene(rootScene);
             stage.centerOnScreen();
-            stage.setTitle("JavaFX App");
+            stage.setTitle("Acuicultec App");
             stage.show();
             UserAgentBuilder.builder()
                     .themes(JavaFXThemes.MODENA) // Optional if you don't need JavaFX's default theme, still recommended though

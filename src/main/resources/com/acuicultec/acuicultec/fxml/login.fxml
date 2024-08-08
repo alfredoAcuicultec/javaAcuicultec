@@ -20,7 +20,7 @@
          <children>
             <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@../images/acuilcultec.png" />
+                  <Image url="@../images/katanalogo.png" />
                </image>
                <cursor>
                   <Cursor fx:constant="HAND" />
