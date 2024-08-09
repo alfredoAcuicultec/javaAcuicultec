@@ -2,8 +2,7 @@ package com.acuicultec.acuicultec.Controllers;
 
 import com.acuicultec.acuicultec.Classes.Dialog;
 import com.acuicultec.acuicultec.MainApplication;
-import com.acuicultec.acuicultec.Models.Monitores;
-import com.acuicultec.acuicultec.Models.MonitoresDAO;
+import com.acuicultec.acuicultec.Models.*;
 import io.github.palexdev.materialfx.controls.*;
 import io.github.palexdev.materialfx.controls.cell.MFXTableRowCell;
 import io.github.palexdev.materialfx.dialogs.MFXGenericDialog;
@@ -121,9 +120,25 @@ public class MonitoresController implements Initializable {
                                         + "Nombre: " + monitor.getIdMonitor_disp(), "Confirmar eliminación",
                                 () -> {
                                     Boolean isOk = MonitoresDAO.getInstance().delete(monitor);
-                                    if (!isOk)
-                                        new Alert(Alert.AlertType.ERROR, "Error al eliminar!").showAndWait();
-                                    else
+                                    if (!isOk) {
+                                        StringBuilder nombreAlimentadores = new StringBuilder();
+                                        for(Alimentadores e : AlimentadoresDAO.getInstance().getAlimentadoresByIdMonitor(monitor.getIdMonitor())){
+                                            nombreAlimentadores.append(e.getNombre()).append(", ");
+                                        }
+                                        StringBuilder nombreSondas = new StringBuilder();
+                                        for(Sondas e : SondasDAO.getInstance().getSondasByIdMonitor(monitor.getIdMonitor())){
+                                            nombreSondas.append(e.getIdsonda_disp()).append(", ");
+                                        }
+
+                                        String texto = """
+                        El monitor <b>%s</b> no se puede eliminar debido a que está asignado
+                        al alimentador <span style="color: red;">%s</span>. %s <span style="color: red;">%s</span>
+                        """.formatted(monitor.getIdMonitor_disp(), nombreAlimentadores, "Y a las sondas ",nombreSondas);
+                                        Dialog.generateDialogDelete(MainApplication.stage, parentMonitores, Dialog.TypeDialog.WARNING
+                                                , texto, "Error al eliminar", false, () -> {
+                                                    System.out.println("hola");
+                                                });
+                                    }else
                                         loadTableData(txtBusqueda.getText());
                                 }
                         );

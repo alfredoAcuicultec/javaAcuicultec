@@ -120,7 +120,7 @@ public class MonitoresDAO implements CRUD<Monitores> {
             return ps.executeUpdate() > 0;
         }catch (SQLException e){
             System.out.println("Error delete monitores " + e.getMessage());
-            return null;
+            return false;
         }
     }
 }

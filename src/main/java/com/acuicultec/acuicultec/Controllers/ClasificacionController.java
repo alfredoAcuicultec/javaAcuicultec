@@ -1,8 +1,12 @@
 package com.acuicultec.acuicultec.Controllers;
 
 import com.acuicultec.acuicultec.Classes.ClasificacionTreeCell;
+import com.acuicultec.acuicultec.Classes.Dialog;
+import com.acuicultec.acuicultec.MainApplication;
 import com.acuicultec.acuicultec.Models.Clasificacion;
 import com.acuicultec.acuicultec.Models.ClasificacionDAO;
+import com.acuicultec.acuicultec.Models.Estanques;
+import com.acuicultec.acuicultec.Models.EstanquesDAO;
 import io.github.palexdev.materialfx.controls.MFXButton;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
@@ -13,6 +17,7 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import org.controlsfx.control.PopOver;
 
@@ -25,6 +30,7 @@ public class ClasificacionController implements Initializable {
 
     @FXML private Label lblCantidad;
     @FXML private TreeView<Clasificacion> treeview;
+    @FXML private BorderPane parentClasificacion;
 
     PopOver contextMenu = new PopOver();
     AtomicReference<Clasificacion> selected = new AtomicReference<>();
@@ -67,7 +73,22 @@ public class ClasificacionController implements Initializable {
             if(ClasificacionDAO.getInstance().delete(clasificacion)){
                 System.out.println("Eliminado correctamente");
                 loadTreeView();
-            }
+
+            }else{
+                StringBuilder nombreEstanques = new StringBuilder();
+                for(Estanques e : EstanquesDAO.getInstance().getEstanquesByClasficacion(clasificacion.getIdTabla(), clasificacion.getIdClasificacion())){
+                    nombreEstanques.append(e.getNombre()).append(", ");
+                }
+                String texto = """
+                        La clasificación <b>%s</b> no se puede eliminar debido a que está asignado
+                        al estanque <span style="color: red;">%s</span>. 
+                        Cambia los estanques de clasificación o eliminalos.
+                        """.formatted(clasificacion.getNombre(), nombreEstanques);
+                Dialog.generateDialogDelete(MainApplication.stage, parentClasificacion, Dialog.TypeDialog.WARNING
+                        , texto, "Error al eliminar", false, () -> {
+                            System.out.println("hola");
+                        });
+            };
             contextMenu.hide();
         }
     }
@@ -155,10 +176,7 @@ public class ClasificacionController implements Initializable {
                         contextMenu.show(this, event.getScreenX(), event.getScreenY());
                         selected.set(getItem());
                         treeItemSelected.set(getTreeItem());
-                        if (getItem().isActivo())
-                            itemEstado.setText("Desactivar");
-                        else
-                            itemEstado.setText("Activar");
+                        itemEstado.setText(getItem().isActivo() ? "Desactivar" : "Activar");
                     }
                 });
 

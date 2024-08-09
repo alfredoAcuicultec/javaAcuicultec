@@ -78,6 +78,35 @@ public class EstanquesDAO implements CRUD<Estanques> {
             return null;
         }
     }
+    public ArrayList<Estanques> getEstanquesByClasficacion(int idTabla, int idClasficacion){
+        try(ResultSet rs = ConnectionBD.Consulta("select * from estanques where idclasificacion" + idTabla +" = "+idClasficacion)){
+            ArrayList<Estanques> lista = new ArrayList<>();
+
+            while(rs.next()){
+                Estanques estanque = new Estanques();
+                estanque.setIdEstanque(rs.getInt("idestanque"));
+                estanque.setNombre(rs.getString("nombre"));
+                estanque.setCapacidad(rs.getString("capacidad"));
+                estanque.setEstado(Constants.fromString(Estanques.EstadoEstanque.class, rs.getString("estado")));
+                estanque.setDensidad(rs.getString("densidad"));
+                estanque.setIdClasificacion1(rs.getInt("idclasificacion1"));
+                estanque.setIdClasificacion2(rs.getInt("idclasificacion2"));
+                estanque.setIdClasificacion3(rs.getInt("idclasificacion3"));
+                estanque.setIdClasificacion4(rs.getInt("idclasificacion4"));
+                estanque.setIdClasificacion5(rs.getInt("idclasificacion5"));
+                estanque.setTipo(Constants.fromString(Estanques.TipoEstanque.class, rs.getString("tipo")));
+                estanque.setHectarea(rs.getDouble("hectarea"));
+                lista.add(estanque);
+            }
+            return lista;
+        }catch (SQLException e){
+            System.out.println(e.getMessage());
+            return null;
+        }
+    }
+
+
+
 
     @Override
     public Boolean insert(Estanques data) {

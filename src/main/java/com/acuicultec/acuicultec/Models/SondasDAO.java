@@ -8,10 +8,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.geometry.Pos;
 
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Types;
+import java.sql.*;
 import java.util.ArrayList;
 
 public class SondasDAO implements CRUD<Sondas> {
@@ -56,6 +53,37 @@ public class SondasDAO implements CRUD<Sondas> {
                 temp.add(sonda);
             }
             return FXCollections.observableArrayList(temp);
+        } catch (SQLException e){
+            System.out.println(e.getMessage());
+            e.printStackTrace();
+        }
+        return null;
+    }
+    public ArrayList<Sondas> getSondasByIdMonitor(int id) {
+        try(ResultSet rs = ConnectionBD.Consulta("select * from sondas where idmonitor = "+id)){
+            ArrayList<Sondas> temp = new ArrayList<>();
+            while (rs.next()){
+                Sondas sonda = new Sondas();
+                sonda.setIdSonda(rs.getInt("idsonda"));
+                sonda.setIdsonda_disp(rs.getString("idsonda_disp"));
+                sonda.setMac(rs.getString("mac"));
+                sonda.setNumero(rs.getString("numero"));
+                sonda.setIdentificador(rs.getString("identificador"));
+                sonda.setS1(rs.getInt("s1"));
+                sonda.setS2(rs.getInt("s2"));
+                sonda.setS3(rs.getInt("s3"));
+                sonda.setS4(rs.getInt("s4"));
+                sonda.setS5(rs.getInt("s5"));
+                sonda.setS6(rs.getInt("s6"));
+                sonda.setS7(rs.getInt("s7"));
+                sonda.setS8(rs.getInt("s8"));
+                sonda.setS9(rs.getInt("s9"));
+                sonda.setS10(rs.getInt("s10"));
+                sonda.setIdEstanque(rs.getInt("idestanque"));
+                sonda.setIdMonitor(rs.getInt("idmonitor"));
+                temp.add(sonda);
+            }
+            return temp;
         } catch (SQLException e){
             System.out.println(e.getMessage());
             e.printStackTrace();

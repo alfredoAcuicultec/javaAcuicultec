@@ -2,10 +2,7 @@ package com.acuicultec.acuicultec.Models;
 
 import com.acuicultec.acuicultec.Classes.ConnectionBD;
 
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Types;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -62,6 +59,43 @@ public class AlimentadoresDAO implements CRUD<Alimentadores> {
                 temp.add(alimentador);
             }
             return FXCollections.observableArrayList(temp);
+        } catch (SQLException ex) {
+            Logger.getLogger(AlimentadoresDAO.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        return null;
+    }
+    public ArrayList<Alimentadores> getAlimentadoresByIdMonitor(int id) {
+        try (ResultSet rs = ConnectionBD.Consulta("SELECT * FROM alimentadores WHERE idmonitor=" + id) ) {
+            ArrayList<Alimentadores> temp = new ArrayList<>();
+            while(rs.next()){
+                Alimentadores alimentador = new Alimentadores();
+                alimentador.setIdAlimentador(rs.getInt(1));
+                alimentador.setIdEstanque(rs.getInt("idestanque"));
+                alimentador.setIdAlimentador_disp(rs.getString("idalimentador_disp"));
+                alimentador.setNombre(rs.getString("nombre"));
+                alimentador.setCapacidad(rs.getString("capacidad"));
+                alimentador.setBateria(rs.getString("bateria"));
+                alimentador.setSenal(rs.getInt("senal"));
+                alimentador.setPanel(rs.getString("panel"));
+                alimentador.setIdRutina(rs.getInt("idrutina"));
+                alimentador.setMotor1(rs.getString("motor1"));
+                alimentador.setMotor2(rs.getString("motor2"));
+                alimentador.setMAC(rs.getString("mac"));
+                alimentador.setEstado(Constants.fromString(Alimentadores.EstadoAlimentador.class, rs.getString("estado")));
+                alimentador.setTipo(Constants.fromString(Alimentadores.TipoAlimentador.class, rs.getString("tipo")));
+                alimentador.setTipo_rutina(Constants.fromString(Alimentadores.TipoRutinaAlimentador.class, rs.getString("tipo_rutina")));
+                alimentador.setIdMonitor(rs.getInt("idmonitor"));
+                alimentador.setIdentificador(rs.getString("identificador"));
+                alimentador.setSumunistro_electronico(Constants.fromString(Alimentadores.SuministroElectronicoAlimentador.class,rs.getString("suministro_electrico")));
+                alimentador.setFecha_hora_alimentador(rs.getTimestamp("fecha_hora_alimentador"));
+                alimentador.setUltima_act_hora_alimentador(rs.getTimestamp("ultima_act_hora_alimentador"));
+                alimentador.setUltima_act_firmware_alimentador(rs.getTimestamp("ultima_act_firmware_alimentador"));
+                alimentador.setFirmware_alimentador(rs.getString("idhidrofono"));
+                alimentador.setIdHidrofono(rs.getInt("idhidrofono"));
+                alimentador.setIdRutina_hidrofono(rs.getInt("idrutina_hidrofono"));
+                temp.add(alimentador);
+            }
+            return temp;
         } catch (SQLException ex) {
             Logger.getLogger(AlimentadoresDAO.class.getName()).log(Level.SEVERE, null, ex);
         }
