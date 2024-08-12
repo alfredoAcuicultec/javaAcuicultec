@@ -20,6 +20,10 @@ import java.sql.ResultSet;
 import java.util.Properties;
 import java.util.ResourceBundle;
 
+/**
+ * Controlador para la pantalla de inicio de sesión.
+ * Implementa la interfaz Initializable para inicializar los componentes de la interfaz gráfica.
+ */
 public class LoginController implements Initializable {
 
     @FXML
@@ -37,6 +41,12 @@ public class LoginController implements Initializable {
     @FXML
     private Text lblIncorrect;
 
+    /**
+     * Método para realizar el inicio de sesión.
+     * Verifica las credenciales ingresadas y establece la conexión con la base de datos.
+     *
+     * @return true si las credenciales son correctas, false en caso contrario.
+     */
     private boolean login(){
         if (ConnectionBD.getConexion(username.getText(), passwd.getText()) == null){
             return false;
@@ -44,6 +54,11 @@ public class LoginController implements Initializable {
         return true;
     }
 
+    /**
+     * Maneja el evento de clic en el botón de inicio de sesión.
+     * Si las credenciales son correctas y la opción "Recordar" está seleccionada, guarda las credenciales.
+     * Si las credenciales son incorrectas, muestra un mensaje de error temporalmente.
+     */
     @FXML
     private void handleButtonClick() {
         if(login()){
@@ -68,6 +83,13 @@ public class LoginController implements Initializable {
         }
     }
 
+    /**
+     * Inicializa los componentes de la interfaz gráfica.
+     * Carga las credenciales almacenadas previamente, si existen, y las muestra en los campos correspondientes.
+     *
+     * @param url URL de la ubicación del archivo FXML.
+     * @param resourceBundle Recursos internacionales para la localización.
+     */
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         Properties props = Constants.getProperties();

@@ -6,28 +6,30 @@ import io.github.palexdev.materialfx.dialogs.MFXGenericDialogBuilder;
 import io.github.palexdev.materialfx.dialogs.MFXStageDialog;
 import io.github.palexdev.materialfx.enums.ScrimPriority;
 import io.github.palexdev.mfxresources.fonts.MFXFontIcon;
-import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
-import javafx.scene.Node;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
-import javafx.scene.text.FontWeight;
-import javafx.scene.text.Font;
-import javafx.scene.text.Text;
-import javafx.scene.text.TextFlow;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
-import javafx.scene.paint.Color;
 import javafx.scene.web.WebView;
 import java.util.Map;
 
+/**
+ * Define una clase de utilidad para crear diferentes tipos de diálogos con iconos y estilos específicos.
+ * Incluye métodos para abrir diálogos de información, advertencia, error y genéricos, así como para convertir estilos de diálogo.
+ * Proporciona funcionalidad para generar diálogos con contenido, título, acciones y apariencia personalizables basados en el tipo de diálogo.
+ */
 public class Dialog {
+
     public static  enum TypeDialog {
         WARNING, GENERIC, ERROR, INFORMATION
     }
 
 
+    /**
+     * Ventana de dialogo con icologia de informacion
+     * @param dialogContent Ventana a la que se le aplicará el estilo
+     * @param title titulo de la ventana
+     */
     private static void openInfo(MFXGenericDialog dialogContent, String title) {
         MFXFontIcon infoIcon = new MFXFontIcon("fas-circle-info", 18);
         dialogContent.setHeaderIcon(infoIcon);
@@ -37,6 +39,11 @@ public class Dialog {
     }
 
 
+    /**
+     * Ventana de dialogo con icologia de warning
+     * @param dialogContent Ventana a la que se le aplicará el estilo
+     * @param title Titulo de la ventana
+     */
     private static void openWarning(MFXGenericDialog dialogContent, String title) {
         MFXFontIcon warnIcon = new MFXFontIcon("fas-circle-exclamation", 18);
         dialogContent.setHeaderIcon(warnIcon);
@@ -45,7 +52,11 @@ public class Dialog {
 
     }
 
-
+    /**
+     * Ventana de dialogo con iconologia de error
+     * @param dialogContent Ventana a la que se le aplicará el estilo
+     * @param title Titulo de la ventana
+     */
     private static void openError( MFXGenericDialog dialogContent, String title) {
         MFXFontIcon errorIcon = new MFXFontIcon("fas-circle-xmark", 18);
         dialogContent.setHeaderIcon(errorIcon);
@@ -54,6 +65,11 @@ public class Dialog {
 
     }
 
+    /**
+     * Clase que convierte una clase de estilo a otra
+     * @param styleClass
+     * @param dialogContent
+     */
     private static void convertDialogTo(String styleClass, MFXGenericDialog dialogContent) {
         dialogContent.getStyleClass().removeIf(
                 s -> s.equals("mfx-info-dialog") || s.equals("mfx-warn-dialog") || s.equals("mfx-error-dialog")
@@ -63,6 +79,11 @@ public class Dialog {
             dialogContent.getStyleClass().add(styleClass);
     }
 
+    /**
+     * Ventana de dialogo genérica
+     * @param dialogContent Ventana a la que se le aplicará el estilo
+     * @param title Titulo de la ventana
+     */
     private static void openGeneric(MFXGenericDialog dialogContent, String title) {
         dialogContent.setHeaderIcon(null);
         dialogContent.setHeaderText(title.isEmpty() ? "" : title);
@@ -71,6 +92,18 @@ public class Dialog {
 
     }
 
+    /**
+     * Genera una ventana de diálogo con contenido, título, acciones y apariencia personalizables según el tipo de diálogo especificado.
+     * El diálogo puede mostrar información, advertencias, errores o mensajes genéricos.
+     * Soporta el uso de WebView para cargar y mostrar contenido HTML dentro del diálogo.
+     *
+     * @param stage El stage al que se adjuntará el diálogo
+     * @param owner El panel owner del diálogo
+     * @param tipo El tipo de diálogo que se mostrará (WARNING, GENERIC, ERROR, INFORMATION)
+     * @param text El texto o contenido HTML que se mostrará en el diálogo
+     * @param title El título de la ventana de diálogo
+     * @param callback La función callback que se ejecutará cuando el usuario interactúe con el diálogo
+     */
     public static void generateDialog(Stage stage, Pane owner, TypeDialog tipo, String text, String title, Runnable callback){
 
         WebView webView = new WebView();
@@ -121,6 +154,19 @@ public class Dialog {
         dialog.showDialog();
     }
 
+    /**
+     * Genera una ventana de diálogo para borrar con contenido, título, acciones y apariencia personalizables en función del tipo de diálogo especificado.
+     * Soporta la visualización de diálogos de advertencia, genéricos, de error o de información.
+     * Utiliza un WebView para cargar y mostrar contenido HTML dentro del diálogo.
+     *
+     * @param stage El escenario al que adjuntar el diálogo
+     * @param owner El panel propietario del diálogo
+     * @param tipo El tipo de diálogo a mostrar (WARNING, GENERIC, ERROR, INFORMATION)
+     * @param text El texto o contenido HTML a mostrar en el diálogo
+     * @param title Título de la ventana de diálogo
+     * @param forzado Indica si el borrado es forzado
+     * @param callback La función callback a ejecutar cuando el usuario interactúe con el diálogo
+     */
     public static void generateDialogDelete(Stage stage, Pane owner, TypeDialog tipo, String text, String title, boolean forzado, Runnable callback){
 
         WebView webView = new WebView();

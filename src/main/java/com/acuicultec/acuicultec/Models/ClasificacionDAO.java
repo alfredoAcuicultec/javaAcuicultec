@@ -10,6 +10,10 @@ import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
+/**
+ * La clase `ClasificacionDAO` implementa la interfaz `CRUD` para gestionar las operaciones de la entidad `Clasificacion` en la base de datos.
+ * Esta clase sigue el patrón Singleton para asegurar que solo exista una instancia de `ClasificacionDAO`.
+ */
 public class ClasificacionDAO implements CRUD<Clasificacion> {
 
     private ClasificacionDAO(){
@@ -22,8 +26,13 @@ public class ClasificacionDAO implements CRUD<Clasificacion> {
         return instance;
     }
 
-
-
+    /**
+     * Obtiene el padre de una clasificación específica.
+     *
+     * @param cla     Identificador de la tabla de clasificación.
+     * @param idPadre Identificador del padre.
+     * @return La instancia de `Clasificacion` que representa al padre.
+     */
     public Clasificacion getPadre(int cla, int idPadre){
         Clasificacion clasificacion = new Clasificacion();
         try(ResultSet rs = ConnectionBD.Consulta( "SELECT * FROM CLASIFICACION" + cla + "where idclasificacion" + cla + " = " + idPadre)){
@@ -39,6 +48,15 @@ public class ClasificacionDAO implements CRUD<Clasificacion> {
         }
         return clasificacion;
     }
+
+    /**
+     * Obtiene los hijos de una clasificación específica.
+     *
+     * @param cla     Identificador de la tabla de clasificación.
+     * @param idPadre Identificador del padre.
+     * @param padre   Instancia de `Clasificacion` que representa al padre.
+     * @return Lista de instancias de `Clasificacion` que representan a los hijos.
+     */
     public ArrayList<Clasificacion> getHijos(int cla, int idPadre, Clasificacion padre){
         ArrayList<Clasificacion> lista = new ArrayList<>();
         try(ResultSet rs = ConnectionBD.Consulta( "SELECT * FROM CLASIFICACION" + cla + " where idclasificacion" + (cla - 1) + " = " + idPadre)){
@@ -65,6 +83,12 @@ public class ClasificacionDAO implements CRUD<Clasificacion> {
         return lista;
     }
 
+    /**
+     * Obtiene todas las clasificaciones de una tabla específica.
+     *
+     * @param cla Identificador de la tabla de clasificación.
+     * @return Lista de instancias de `Clasificacion` que representan las clasificaciones.
+     */
     public ArrayList<Clasificacion> getClasificacion(int cla){
 
         ArrayList<Clasificacion> lista = new ArrayList<>();
@@ -93,86 +117,6 @@ public class ClasificacionDAO implements CRUD<Clasificacion> {
         }
        return lista;
     }
-//
-//    public ArrayList<Clasificacion>[] getClasificaciones(){ //ponerlo en arreglo int[]
-//        ArrayList<Clasificacion>[] lista = new ArrayList[5];
-//        for (int i = 4; i >= 0 ; i--) {
-//            lista[i] =  getClasificacion(i + 1, true);
-//        }
-//
-//        return lista;
-//    }
-//
-//
-//    public Clasificacion getDataByClasificacion(String cad, boolean recursive) {
-//        int[] elements = Arrays.stream(cad.split("\\.")).mapToInt(Integer::parseInt).toArray();
-//        Clasificacion clasificacion = new Clasificacion();
-//        try(ResultSet rs = ConnectionBD.Consulta( "SELECT * FROM CLASIFICACION" + elements.length + " WHERE idclasificacion" + elements.length + " = " + elements[elements.length - 1])){
-//
-//            if(rs.next()){
-//                clasificacion.setIdClasificacion(rs.getInt(1));
-//                clasificacion.setNombre(rs.getString(2));
-//                clasificacion.setActivo(rs.getInt(3) == 1);
-//                clasificacion.setIdPadre(rs.getMetaData().getColumnCount() == 4 ? rs.getInt(4) : 0 );
-//                if (recursive) {
-//                    clasificacion.setParent(rs.getMetaData().getColumnCount() == 4 ? getDataByClasificacion(
-//                            cad.substring(0, cad.length() - 2), true
-//                    ) : null);
-//                }
-//
-//            }
-//        } catch (SQLException e){
-//            System.out.println(e.getMessage());
-//        }
-//        return clasificacion;
-//    }
-//    public Clasificacion getDataByClasificacion(int numClasi, int id, boolean recursive) {
-//        Clasificacion clasificacion = new Clasificacion();
-//        try(ResultSet rs = ConnectionBD.Consulta( "SELECT * FROM CLASIFICACION" + numClasi + " WHERE idclasificacion" + numClasi + " = " + id )){
-//            if(rs.next()){
-//                clasificacion.setIdClasificacion(rs.getInt(1));
-//                clasificacion.setNombre(rs.getString(2));
-//                clasificacion.setActivo(rs.getInt(3) == 1);
-//                clasificacion.setIdPadre(rs.getMetaData().getColumnCount() == 4 ? rs.getInt(4) : 0 );
-//                if (recursive && rs.getMetaData().getColumnCount() == 4) {
-//                    clasificacion.setParent(getDataByClasificacion(numClasi - 1,
-//                            rs.getInt(4), true
-//                    ));
-//                }
-//
-//            }
-//        } catch (SQLException e){
-//            System.out.println(e.getMessage());
-//        }
-//        return clasificacion;
-//    }
-//    public ArrayList<Clasificacion> getDataByParentClasificacion(int numClasi, int id, boolean recursive) {
-//        ArrayList<Clasificacion> lista = new ArrayList<>();
-//        if ((numClasi -1) <= 0) return lista;
-//        try(ResultSet rs = ConnectionBD.Consulta( "SELECT * FROM CLASIFICACION" + numClasi + " WHERE idclasificacion" + (numClasi - 1) + " = " + id )){
-//            while(rs.next()){
-//                Clasificacion clasificacion = new Clasificacion();
-//                clasificacion.setIdClasificacion(rs.getInt(1));
-//                clasificacion.setNombre(rs.getString(2));
-//                clasificacion.setActivo(rs.getInt(3) == 1);
-//                clasificacion.setIdPadre(rs.getMetaData().getColumnCount() == 4 ? rs.getInt(4) : 0 );
-//                if (recursive) {
-//                    clasificacion.setHijo(getDataByParentClasificacion(numClasi + 1,
-//                            rs.getInt(1), true
-//                    ));
-//                }
-//                lista.add(clasificacion);
-//            }
-//        } catch (SQLException e){
-//            System.out.println(e.getMessage());
-//        }
-//        return lista;
-//    }
-
-    public void insert(String cad){
-        int[] elements = Arrays.stream(cad.split("\\.")).mapToInt(Integer::parseInt).toArray();
-
-    }
 
 
     @Override
@@ -180,6 +124,11 @@ public class ClasificacionDAO implements CRUD<Clasificacion> {
         return null;
     }
 
+    /**
+     *  Inserta una nueva clasificación en la tabla clasificacion .
+     * @param data Clasificacion a insertar
+     * @return retorna true si se inserta correctamente.
+     */
     @Override
     public Boolean insert(Clasificacion data) {
         String sql = data.getIdPadre() == 0 ? "INSERT INTO clasificacion?(nombre, activo) values(?,?)" : "INSERT INTO clasificacion?(nombre, activo, idclasificacion?) values(?,?,?)";
@@ -204,6 +153,11 @@ public class ClasificacionDAO implements CRUD<Clasificacion> {
         }
     }
 
+    /**
+     * Actualiza la informacion de una clasificacion
+     * @param data Informacion a actualizar
+     * @return retorna true si se modifica correctamente
+     */
     @Override
     public Boolean update(Clasificacion data) {
         String sql =  "UPDATE clasificacion? set nombre = ?, activo = ? WHERE idclasificacion? = ?";
@@ -223,6 +177,11 @@ public class ClasificacionDAO implements CRUD<Clasificacion> {
         }
     }
 
+    /**
+     * Elimina una clasificacion
+     * @param data Clasificacion a eliminar
+     * @return retorna true si se elimina correctamente.
+     */
     @Override
     public Boolean delete(Clasificacion data) {
         String sql = "DELETE FROM clasificacion? where idclasificacion? = ?";

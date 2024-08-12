@@ -1,14 +1,12 @@
 package com.acuicultec.acuicultec.Classes;
-
-import java.io.IOException;
-import java.io.InputStream;
-import java.nio.file.Files;
-import java.nio.file.Paths;
 import java.sql.*;
 import java.util.Properties;
 
 import static javax.swing.JOptionPane.showMessageDialog;
-
+/**
+ * Representa una clase para gestionar la conexión a la base de datos.
+ * Proporciona métodos para establecer una conexión, recuperar la conexión y ejecutar consultas.
+ */
 public class ConnectionBD {
 
     private static Connection conexion;
@@ -26,6 +24,10 @@ public class ConnectionBD {
         return conexion;
     }
 
+    /**
+     * Obtener conexion a la BD con informacion la informacion por defecto (localhost, root, 1234, 3306)
+     * @return conexion a la BD
+     */
     private static Connection getConnection(){
 
         try {
@@ -48,6 +50,13 @@ public class ConnectionBD {
         }
         return null;
     }
+
+    /**
+     * Obtener la conexion a la BD con usuario y password personalizados
+     * @param user usuario para iniciar sesion en la BD
+     * @param passwd contraseña para iniciar sesion en la BD
+     * @return conexion a la BD
+     */
     private static Connection getConnection(String user, String passwd){
         try {
             Properties props = Constants.getProperties();
@@ -63,6 +72,11 @@ public class ConnectionBD {
         return null;
     }
 
+    /**
+     * Realizar consultas que involucre la obtencion de informacion<code>ResultSet</code>
+     * @param consulta cadena SQL a ejecutar
+     * @return lista de registros obtenidos de la BD
+     */
     public static ResultSet Consulta(String consulta) {
         ResultSet rs = null;
         try {

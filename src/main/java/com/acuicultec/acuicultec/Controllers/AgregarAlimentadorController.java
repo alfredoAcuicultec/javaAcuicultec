@@ -33,6 +33,12 @@ import java.util.ResourceBundle;
 import java.util.function.UnaryOperator;
 import java.util.regex.Pattern;
 
+/**
+ * Clase controladora para añadir un nuevo alimentador con soporte de validación.
+ * Inicializa campos de texto y cuadros combinados para detalles del alimentador.
+ * Proporciona métodos para establecer/actualizar la información del alimentador y manejar acciones de adición/actualización.
+ * Implementa la validación para el ID del alimentador y la dirección MAC.
+ */
 public class AgregarAlimentadorController implements Initializable {
 
     @FXML private MFXTextField txtNombre;
@@ -49,6 +55,11 @@ public class AgregarAlimentadorController implements Initializable {
 
     Alimentadores updateAlimentador;
 
+    /**
+     * Establece la actualización de la información del alimentador basándose en el objeto Alimentadores proporcionado.
+     * Actualiza los elementos de la interfaz de usuario con los detalles del alimentador, como el nombre, la dirección MAC, la capacidad, etc.
+     * Maneja la selección de los elementos correspondientes en los cuadros combinados para estanque, monitor y suministro.
+     */
     public void setUpdateAlimentador(Alimentadores alimentador){
         this.updateAlimentador = alimentador;
         btnAgregar.setText("Actualizar");
@@ -62,6 +73,12 @@ public class AgregarAlimentadorController implements Initializable {
             cmbSuministro.selectItem(cmbSuministro.getItems().stream().filter(x -> x.name().equalsIgnoreCase(alimentador.getSumunistro_electronico().name())).findFirst().orElse(null));
     }
 
+    /**
+     * Accion que agrega/actualiza registro en la tabla Alimentador.
+     * Valida los campos de texto y cuadros combinados antes de agregar/actualizar.
+     * Si la validación falla, se muestra un mensaje de error.
+     * Si la validación es exitosa, se agrega/actualiza el registro y se cierra la ventana.
+     */
     @FXML
     private void handleAddButton(){
 
@@ -103,6 +120,11 @@ public class AgregarAlimentadorController implements Initializable {
 
     }
 
+    /**
+     * Inicializa el combobox monitor
+     * Agrega filtro comobo busqueda rapida/autocompletado de los registros
+     * Agrega validación de que el campo no quede vacio.
+     */
     private void initCmbMonitor() {
         ObservableList<Monitores> lista = MonitoresDAO.getInstance().getData("");
         cmbMonitor.setItems(lista);
@@ -163,6 +185,12 @@ public class AgregarAlimentadorController implements Initializable {
         listaValidacion.add(vs);
     }
 
+    /**
+     * Inicializa el combobox Estanque
+     * Agrega filtro comobo busqueda rapida/autocompletado de los registros
+     * Agrega validación de que el campo no quede vacio.
+     * Agrega autocompletado del campo
+     */
     private void initCmbEstanque() {
         ObservableList<Estanques> lista = EstanquesDAO.getInstance().getData("");
         cmbEstanque.setItems(lista);
@@ -225,6 +253,12 @@ public class AgregarAlimentadorController implements Initializable {
         listaValidacion.add(vs);
     }
 
+    /**
+     * Inicializa el comobobx semunistro
+     * Agrega filtro comobo busqueda rapida/autocompletado de los registros
+     * Agrega validación de que el campo no quede vacio.
+     * Agrega autocompletado del campo
+     */
     private void initCmbSuministro(){
         ObservableList<Alimentadores.SuministroElectronicoAlimentador> lista = FXCollections.observableArrayList();
         lista.add(Alimentadores.SuministroElectronicoAlimentador.P);
@@ -288,6 +322,12 @@ public class AgregarAlimentadorController implements Initializable {
     }
 
 
+    /**
+     * Agrega validacion de algunos campos
+     * Se mandar a  llamar los metodos
+     * @param url
+     * @param resourceBundle
+     */
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         ValidationSupport txtAlimentadorVS = new ValidationSupport();

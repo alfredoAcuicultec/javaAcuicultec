@@ -10,12 +10,8 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Control;
-import javafx.scene.control.TextFormatter;
-import javafx.scene.input.KeyCode;
-import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
 import javafx.util.StringConverter;
-import javafx.util.converter.DefaultStringConverter;
 import org.controlsfx.validation.ValidationResult;
 import org.controlsfx.validation.ValidationSupport;
 import org.controlsfx.validation.Validator;
@@ -23,8 +19,12 @@ import org.controlsfx.validation.Validator;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
-import java.util.function.UnaryOperator;
 
+
+/**
+ * Clase controladora para añadir y actualizar monitores en el sistema.
+ * Maneja la validación de la entrada del usuario y las operaciones de la base de datos.
+ */
 public class AgregarMonitorController implements Initializable {
 
     @FXML private MFXTextField txtMonitorHEX;
@@ -37,6 +37,11 @@ public class AgregarMonitorController implements Initializable {
     ObservableList<Monitores> obser = FXCollections.observableArrayList();
 
     Monitores updateMonitor;
+
+    /**
+     *  Establece el monitor a actualizar y llena los campos con su información.
+     * @param monitor Monitor a actualizar.
+     */
     public void setUpdateMonitor(Monitores monitor){
         updateMonitor = monitor;
         txtMonitorHEX.setText(monitor.getIdMonitor_disp());
@@ -47,6 +52,10 @@ public class AgregarMonitorController implements Initializable {
     }
 
 
+     /**
+     * Maneja el evento de presionar el botón de agregar.
+     * Valida la entrada del usuario y actualiza o inserta el monitor en la base de datos.
+     */
     @FXML
     private void handleAddButton() {
 
@@ -79,6 +88,9 @@ public class AgregarMonitorController implements Initializable {
 
     }
 
+    /**
+     *  Inicializa el combobox de estado del monitor.
+     */
     private void initCmbEstado() {
         ObservableList<Monitores.estadoMonitor> lista = FXCollections.observableArrayList();
         lista.add(Monitores.estadoMonitor.E);
@@ -103,6 +115,12 @@ public class AgregarMonitorController implements Initializable {
 
     }
 
+    /**
+     * Iniciliza la clase
+     * Se aplican mascaras y validaciones a los campos
+     * @param url
+     * @param resourceBundle
+     */
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         obser.clear();

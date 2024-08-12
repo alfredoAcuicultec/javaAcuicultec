@@ -5,6 +5,10 @@ import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 
+/**
+ * Clase que representa una sonda con sus respectivas propiedades.
+ * Incluye métodos para acceder y modificar cada propiedad de la sonda.
+ */
 public class Sondas {
     private IntegerProperty idSonda = new SimpleIntegerProperty();
     private StringProperty idsonda_disp = new SimpleStringProperty();

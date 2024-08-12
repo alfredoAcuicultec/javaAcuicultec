@@ -13,6 +13,11 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 
+/**
+ * Clase que implementa las operaciones CRUD para la entidad Monitores en la base de datos.
+ * Utiliza un patrón Singleton para garantizar una única instancia de la clase.
+ *
+ */
 public class MonitoresDAO implements CRUD<Monitores> {
 
 
@@ -28,6 +33,13 @@ public class MonitoresDAO implements CRUD<Monitores> {
         return instance;
     }
 
+    /**
+     * Método que obtiene una lista de monitores según un criterio de búsqueda proporcionado.
+     * Realiza una consulta a la base de datos para obtener los registros que coincidan con el criterio.
+     *
+     * @param cad Cadena de búsqueda para filtrar los monitores por ID o MAC.
+     * @return Lista observable de monitores que cumplen con el criterio de búsqueda.
+     */
     @Override
     public ObservableList<Monitores> getData(String cad) {
         try(ResultSet rs = ConnectionBD.Consulta("select * from monitores where idmonitor_disp like '%" + cad + "%' or mac like '%"+cad+"%'")){
@@ -51,6 +63,12 @@ public class MonitoresDAO implements CRUD<Monitores> {
         return null;
     }
 
+    /**
+     * Obtiene los datos de un monitor basado en su ID.
+     *
+     * @param id El ID del monitor a buscar en la base de datos.
+     * @return El objeto Monitores con la información del monitor encontrado, o null si no se encuentra.
+     */
     public Monitores getDataById(int id){
         try(ResultSet rs = ConnectionBD.Consulta("select * from monitores where idmonitor = " + id)){
             Monitores monitor = new Monitores();
@@ -70,6 +88,13 @@ public class MonitoresDAO implements CRUD<Monitores> {
         }
         return null;
     }
+
+    /**
+     * Inserta un nuevo registro de monitor en la base de datos.
+     *
+     * @param data Objeto Monitores con los datos del monitor a insertar.
+     * @return Verdadero si la inserción fue exitosa, falso si falló.
+     */
     @Override
     public Boolean insert(Monitores data) {
         String sql = "INSERT INTO monitores(idmonitor_disp, mac, identificador, panel, bateria, estado) values(?,?,?,?,?,?)";
@@ -90,6 +115,12 @@ public class MonitoresDAO implements CRUD<Monitores> {
 
     }
 
+    /**
+     * Actualiza un registro de monitor en la base de datos.
+     *
+     * @param data Objeto Monitores con los nuevos datos a actualizar.
+     * @return Verdadero si la actualización fue exitosa, falso si falló.
+     */
     @Override
     public Boolean update(Monitores data) {
         String sql = "UPDATE monitores set idmonitor_disp = ?, mac = ?, identificador = ?, panel = ?, bateria = ?, estado = ? where idMonitor = ?";
@@ -110,6 +141,12 @@ public class MonitoresDAO implements CRUD<Monitores> {
         }
     }
 
+    /**
+     * Elimina un registro de monitor en la base de datos.
+     *
+     * @param data Objeto Monitores con los datos del monitor a eliminar.
+     * @return Verdadero si la eliminación fue exitosa, falso si falló.
+     */
     @Override
     public Boolean delete(Monitores data) {
         String sql = "DELETE FROM monitores WHERE idmonitor = ?";

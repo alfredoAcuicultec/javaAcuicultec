@@ -11,6 +11,11 @@ import javafx.geometry.Pos;
 import java.sql.*;
 import java.util.ArrayList;
 
+/**
+ * Clase que implementa la interfaz CRUD para la gestión de datos de sondas en la base de datos.
+ * Proporciona métodos para obtener datos de sondas, insertar, actualizar y eliminar registros de sondas.
+ *
+ */
 public class SondasDAO implements CRUD<Sondas> {
 
 
@@ -27,6 +32,12 @@ public class SondasDAO implements CRUD<Sondas> {
     }
 
 
+    /**
+     * Obtiene una lista observable de sondas que coinciden con un identificador o dirección MAC proporcionados.
+     *
+     * @param cad Cadena de búsqueda para filtrar las sondas por identificador o MAC.
+     * @return Lista observable de sondas que cumplen con el criterio de búsqueda.
+     */
     @Override
     public ObservableList<Sondas> getData(String cad) {
         try(ResultSet rs = ConnectionBD.Consulta("select * from sondas where identificador like '%" + cad + "%' or mac like '%"+cad+"%'")){
@@ -59,6 +70,13 @@ public class SondasDAO implements CRUD<Sondas> {
         }
         return null;
     }
+
+    /**
+     * Obtiene una lista de sondas asociadas a un monitor específico.
+     *
+     * @param id El ID del monitor para el cual se desean obtener las sondas.
+     * @return Una lista de objetos Sondas que pertenecen al monitor dado.
+     */
     public ArrayList<Sondas> getSondasByIdMonitor(int id) {
         try(ResultSet rs = ConnectionBD.Consulta("select * from sondas where idmonitor = "+id)){
             ArrayList<Sondas> temp = new ArrayList<>();
@@ -91,6 +109,12 @@ public class SondasDAO implements CRUD<Sondas> {
         return null;
     }
 
+    /**
+     * Obtiene los datos de una sonda basados en su ID.
+     *
+     * @param id El ID de la sonda a buscar en la base de datos.
+     * @return La sonda encontrada con todos sus atributos o null si no se encuentra.
+     */
     public Sondas getDataById(int id){
         try(ResultSet rs = ConnectionBD.Consulta("select * from sondas where idsonda = " + id)){
             Sondas monitor = new Sondas();
@@ -121,6 +145,13 @@ public class SondasDAO implements CRUD<Sondas> {
         }
         return null;
     }
+
+    /**
+     * Inserta un nuevo registro de sonda en la base de datos.
+     *
+     * @param data Objeto de tipo Sondas que contiene los datos de la sonda a insertar.
+     * @return Verdadero si la inserción fue exitosa, falso si ocurrió un error.
+     */
     @Override
     public Boolean insert(Sondas data) {
         String sql = "INSERT INTO sondas(idsonda_disp, mac, numero, identificador, s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, idestanque, idmonitor)" +
@@ -155,6 +186,13 @@ public class SondasDAO implements CRUD<Sondas> {
 
     }
 
+
+    /**
+     * Actualiza un registro de sonda en la base de datos con la información proporcionada en el objeto 'data'.
+     *
+     * @param data Objeto de tipo Sondas con los datos actualizados de la sonda.
+     * @return Verdadero si la actualización fue exitosa, falso si ocurrió un error.
+     */
     @Override
     public Boolean update(Sondas data) {
         String sql = "UPDATE sondas set idsonda_disp = ?, mac = ?, numero = ?, identificador = ?, s1 = ?, s2 = ?, s3 = ?, s4 = ?, s5 = ?, s6 = ?, s7 = ?," +
@@ -189,6 +227,12 @@ public class SondasDAO implements CRUD<Sondas> {
         }
     }
 
+    /**
+     * Elimina un registro de sonda en la base de datos según el ID de sonda proporcionado.
+     *
+     * @param data Objeto de tipo Sondas que contiene el ID de la sonda a eliminar.
+     * @return Verdadero si la eliminación fue exitosa, falso si ocurrió un error.
+     */
     @Override
     public Boolean delete(Sondas data) {
         String sql = "DELETE FROM sondas WHERE idsonda = ?";

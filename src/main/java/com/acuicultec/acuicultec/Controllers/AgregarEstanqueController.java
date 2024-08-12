@@ -1,6 +1,5 @@
 package com.acuicultec.acuicultec.Controllers;
 
-import com.acuicultec.acuicultec.Classes.ClasificacionTreeCell;
 import com.acuicultec.acuicultec.Classes.Constants;
 import com.acuicultec.acuicultec.Models.*;
 import io.github.palexdev.materialfx.controls.MFXButton;
@@ -12,12 +11,8 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Control;
-import javafx.scene.control.TextFormatter;
 import javafx.scene.control.TreeItem;
 import javafx.scene.control.TreeView;
-import javafx.scene.input.KeyCode;
-import javafx.scene.input.KeyEvent;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Region;
 import javafx.stage.Stage;
 import javafx.util.StringConverter;
@@ -27,9 +22,12 @@ import org.controlsfx.validation.Validator;
 
 import java.net.URL;
 import java.util.ArrayList;
-import java.util.NoSuchElementException;
 import java.util.ResourceBundle;
 
+/**
+ * Clase controladora para gestionar la adición de un nuevo estanque.
+ * Maneja la validación, la actualización de los tanques existentes, y la inserción de nuevos tanques.
+ */
 public class AgregarEstanqueController implements Initializable {
 
     ArrayList<ValidationSupport> listaValidacion = new ArrayList<>();
@@ -53,6 +51,11 @@ public class AgregarEstanqueController implements Initializable {
 
     Estanques updateEstanque;
 
+    /**
+     * Metodo recursivo que seleciona un <code>TreeItem</code> dependiendo de la informacion almacenada en <code>getUserData</code>
+     * @param cad cadena a comparar
+     * @param treeItem Hijo donde se inicia la busqueda
+     */
     private void selectClasificacion(String cad,TreeItem<Clasificacion> treeItem ){
         for (TreeItem<Clasificacion> c : treeItem.getChildren()){
             if (c.getGraphic().getUserData().toString().equals(cad)){
@@ -62,6 +65,10 @@ public class AgregarEstanqueController implements Initializable {
             selectClasificacion(cad, c);
         }
     }
+     /**
+     * Metodo que se encarga de actualiza un estanque existente.
+     * @param estanque estanque a actualizar
+     */
     public void setUpdateEstanque(Estanques estanque){
         this.updateEstanque = estanque;
         btnAgregarEstanque.setText("Actualizar");
@@ -73,6 +80,10 @@ public class AgregarEstanqueController implements Initializable {
         selectClasificacion(estanque.getClasificacion(), treeview.getRoot());
     }
 
+    /**
+     *  Metodo que se encarga de agregar/actualizar un nuevo estanque.
+     *  Si hay errores en la validación, no se agrega/actualiza el estanque.
+     */
     @FXML
     private void handleAddButton() {
 
@@ -113,7 +124,11 @@ public class AgregarEstanqueController implements Initializable {
 
     }
 
-
+    /**
+     * Crea el arbol de las clasificaciones
+     * @param root la clasificacion padre
+     * @param treeItem la rama padre
+     */
     private void hijo(Clasificacion root, TreeItem<Clasificacion> treeItem){
         for (Clasificacion c: root.getHijos()){
             treeItem.setExpanded(true);
@@ -126,6 +141,9 @@ public class AgregarEstanqueController implements Initializable {
 
     }
 
+    /**
+     * Inicializa el arbol
+     */
     private void loadTreeView(){
         treeview.setRoot(null);
         var cla = ClasificacionDAO.getInstance().getClasificacion(1);
@@ -142,6 +160,9 @@ public class AgregarEstanqueController implements Initializable {
     }
 
 
+    /**
+     * Inicializa el combobox Tipo
+     */
     private void loadCmbTipo(){
         ObservableList<Estanques.TipoEstanque> lista = FXCollections.observableArrayList();
         lista.add(Estanques.TipoEstanque.H);
@@ -161,6 +182,12 @@ public class AgregarEstanqueController implements Initializable {
         cmbTipoEstanque.selectFirst();
     }
 
+    /**
+     * Aplica validaciones y llama a los inicializadores.
+     * Aplica mascaras a los campos correspondientes
+     * @param url
+     * @param resourceBundle
+     */
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         ValidationSupport txtNombreEstanqueVS = new ValidationSupport();

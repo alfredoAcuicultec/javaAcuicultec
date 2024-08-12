@@ -2,8 +2,17 @@ package com.acuicultec.acuicultec.Models;
 
 import javafx.beans.property.*;
 
+/**
+ * La clase `Monitores` representa un monitor con varias propiedades observables.
+ * Utiliza propiedades de JavaFX para permitir la vinculación y la escucha de cambios en las propiedades.
+ */
 public class Monitores {
 
+    /**
+     * Enumeración que representa el estado del monitor.
+     * E - Encendido
+     * N - No responde
+     */
     public enum estadoMonitor{
         E, N
     }

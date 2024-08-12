@@ -9,6 +9,10 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 
 
+/**
+ * La clase `Clasificacion` representa una estructura jerárquica con propiedades observables.
+ * Utiliza propiedades de JavaFX para permitir la vinculación de datos y la observación de cambios.
+ */
 public class Clasificacion {
 
 
@@ -32,6 +36,17 @@ public class Clasificacion {
         hijos = new ArrayList<>();
     }
 
+    /**
+     * Constructor que inicializa todas las propiedades de la clase.
+     *
+     * @param idClasificacion Identificador de la clasificación.
+     * @param nombre Nombre de la clasificación.
+     * @param activo Estado de actividad de la clasificación.
+     * @param idPadre Identificador del padre de la clasificación.
+     * @param padre Objeto Clasificacion que representa al padre.
+     * @param hijos Lista de objetos Clasificacion que representan a los hijos.
+     * @param hermanos Lista de objetos Clasificacion que representan a los hermanos.
+     */
     public Clasificacion(int idClasificacion, String nombre, boolean activo, int idPadre, Clasificacion padre, ArrayList<Clasificacion> hijos, ArrayList<Clasificacion> hermanos) {
         setIdClasificacion(idClasificacion);
         setNombre(nombre);
@@ -43,6 +58,12 @@ public class Clasificacion {
 
     }
 
+    /**
+     * Crea una copia de la instancia actual de Clasificacion.
+     *
+     * @return Una nueva instancia de Clasificacion con los mismos valores.
+     * @deprecated Utiliza el constructor
+     */
     public Clasificacion copia(){
         return new Clasificacion(this.getIdClasificacion(), this.getNombre(), this.isActivo(), this.getIdPadre(), this.padre, this.hijos, this.hermanos);
     }

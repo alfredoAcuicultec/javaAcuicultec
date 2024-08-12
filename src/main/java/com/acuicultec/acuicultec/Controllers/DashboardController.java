@@ -11,6 +11,11 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
+/**
+ * Clase controladora para la vista del panel de control.
+ * Maneja la inicialización de la vista del tablero y las acciones desencadenadas por varios botones.
+ * Responsable de cargar diferentes archivos FXML en el panel de contenido principal en función de los clics en los botones.
+ */
 public class DashboardController implements Initializable {
     @FXML
     private BorderPane pnlContenido;
@@ -48,7 +53,10 @@ public class DashboardController implements Initializable {
 
     }
 
-
+    /**
+     * Cambiar de  panel de contenido principal a través de la carga de un archivo FXML.
+     * @param fxml nombre del archivo
+     */
     private void loadFXML(String fxml) {
         try {
             FXMLLoader loader = new FXMLLoader(MainApplication.class.getResource("fxml/" + fxml));

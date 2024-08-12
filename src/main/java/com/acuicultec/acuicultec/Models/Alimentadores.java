@@ -4,6 +4,12 @@ import java.sql.Timestamp;
 import javafx.beans.property.*;
 
 
+/**
+ * La clase `Alimentadores` representa un alimentador en el sistema.
+ * Esta clase contiene propiedades y métodos para gestionar la información
+ * relacionada con un alimentador, incluyendo su estado, tipo, rutina, y otros
+ * atributos específicos.
+ */
 public class Alimentadores {
 
     
@@ -46,10 +52,15 @@ public class Alimentadores {
     private StringProperty firmware_alimentador = new SimpleStringProperty();
     private IntegerProperty idHidrofono = new SimpleIntegerProperty();
     private IntegerProperty idRutina_hidrofono = new SimpleIntegerProperty();
-
     private Estanques estanqueObject;
     private Monitores monitorObject;
 
+    /**
+     * Obtiene el objeto `Estanques` asociado con este alimentador.
+     * Si el objeto aún no ha sido cargado, se obtiene de la base de datos.
+     *
+     * @return el objeto `Estanques` asociado.
+     */
     public Estanques getEstanqueObject() {
         if (estanqueObject == null){
             estanqueObject = EstanquesDAO.getInstance().getDataById(getIdEstanque());
@@ -57,6 +68,12 @@ public class Alimentadores {
         return estanqueObject;
     }
 
+    /**
+     * Obtiene el objeto `Monitores` asociado con este alimentador.
+     * Si el objeto aún no ha sido cargado, se obtiene de la base de datos.
+     *
+     * @return el objeto `Monitores` asociado.
+     */
     public Monitores getMonitorObject(){
         if (monitorObject == null){
             monitorObject = MonitoresDAO.getInstance().getDataById(getIdMonitor());

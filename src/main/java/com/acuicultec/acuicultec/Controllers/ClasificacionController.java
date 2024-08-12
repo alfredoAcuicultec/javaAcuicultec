@@ -8,15 +8,12 @@ import com.acuicultec.acuicultec.Models.ClasificacionDAO;
 import com.acuicultec.acuicultec.Models.Estanques;
 import com.acuicultec.acuicultec.Models.EstanquesDAO;
 import io.github.palexdev.materialfx.controls.MFXButton;
-import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
 import javafx.scene.control.*;
 import javafx.scene.input.KeyCode;
-import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseButton;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import org.controlsfx.control.PopOver;
@@ -26,6 +23,11 @@ import java.util.ArrayList;
 import java.util.ResourceBundle;
 import java.util.concurrent.atomic.AtomicReference;
 
+/**
+ * Clase controladora para manejar un TreeView de objetos Clasificacion con varias funcionalidades como agregar, borrar y actualizar items.
+ * Soporta acciones de menú contextual como añadir un nuevo elemento, añadir un elemento hijo, eliminar un elemento y actualizar el estado del elemento.
+ * Utiliza una implementación TreeCell personalizada para editar el nombre de los objetos de clasificación dentro del TreeView.
+ */
 public class ClasificacionController implements Initializable {
 
     @FXML private Label lblCantidad;

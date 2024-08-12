@@ -2,16 +2,18 @@ package com.acuicultec.acuicultec.Models;
 
 import com.acuicultec.acuicultec.Classes.ConnectionBD;
 import com.acuicultec.acuicultec.Classes.Constants;
-import javafx.beans.value.ObservableObjectValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Types;
 import java.util.ArrayList;
 
+/**
+ * La clase `EstanquesDAO` implementa la interfaz `CRUD` para realizar operaciones CRUD en la base de datos
+ * relacionadas con la entidad `Estanques`.
+ */
 public class EstanquesDAO implements CRUD<Estanques> {
 
     private EstanquesDAO(){
@@ -27,6 +29,12 @@ public class EstanquesDAO implements CRUD<Estanques> {
     }
 
 
+    /**
+     * Obtiene una lista observable de objetos `Estanques` basada en una cadena de consulta.
+     *
+     * @param cad la cadena de consulta para filtrar los datos.
+     * @return una lista observable de objetos `Estanques`.
+     */
     @Override
     public ObservableList<Estanques> getData(String cad) {
         try(ResultSet rs = ConnectionBD.Consulta("select * from estanques where nombre like '%"+cad+"%'")){
@@ -55,6 +63,12 @@ public class EstanquesDAO implements CRUD<Estanques> {
 
     }
 
+    /**
+     * Obtiene un objeto `Estanques` basado en su ID.
+     *
+     * @param id el ID del estanque.
+     * @return el objeto `Estanques` correspondiente al ID proporcionado.
+     */
     public Estanques getDataById(int id){
         try(ResultSet rs = ConnectionBD.Consulta("select * from estanques where idestanque = " + id)){
             Estanques estanque = new Estanques();
@@ -78,6 +92,14 @@ public class EstanquesDAO implements CRUD<Estanques> {
             return null;
         }
     }
+
+    /**
+     * Obtiene una lista de objetos `Estanques` basada en la clasificación.
+     *
+     * @param idTabla        el ID de la tabla de clasificación.
+     * @param idClasficacion el ID de la clasificación.
+     * @return una lista de objetos `Estanques` que coinciden con la clasificación.
+     */
     public ArrayList<Estanques> getEstanquesByClasficacion(int idTabla, int idClasficacion){
         try(ResultSet rs = ConnectionBD.Consulta("select * from estanques where idclasificacion" + idTabla +" = "+idClasficacion)){
             ArrayList<Estanques> lista = new ArrayList<>();
@@ -105,9 +127,12 @@ public class EstanquesDAO implements CRUD<Estanques> {
         }
     }
 
-
-
-
+    /**
+     * Inserta un nuevo objeto `Estanques` en la base de datos.
+     *
+     * @param data el objeto `Estanques` a insertar.
+     * @return true si la inserción fue exitosa, false en caso contrario.
+     */
     @Override
     public Boolean insert(Estanques data) {
         String sql = "INSERT INTO ESTANQUES(nombre, capacidad, estado, densidad, idclasificacion1," +
@@ -146,6 +171,12 @@ public class EstanquesDAO implements CRUD<Estanques> {
         }
     }
 
+    /**
+     * Actualiza un objeto `Estanques` existente en la base de datos.
+     *
+     * @param data el objeto `Estanques` a actualizar.
+     * @return true si la actualización fue exitosa, false en caso contrario.
+     */
     @Override
     public Boolean update(Estanques data) {
         String sql = "UPDATE ESTANQUES SET nombre = ?, capacidad = ?, estado = ?, densidad = ?, idclasificacion1 = ?," +
@@ -184,6 +215,12 @@ public class EstanquesDAO implements CRUD<Estanques> {
         }
     }
 
+    /**
+     * Elimina un objeto `Estanques` de la base de datos.
+     *
+     * @param data el objeto `Estanques` a eliminar.
+     * @return true si la eliminación fue exitosa, false en caso contrario.
+     */
     @Override
     public Boolean delete(Estanques data) {
         String sql = "DELETE FROM estanques where idEstanque = ?";

@@ -12,9 +12,18 @@ import java.nio.file.Paths;
 import java.util.Properties;
 import java.util.function.UnaryOperator;
 
+/**
+ * Esta clase proporciona métodos para gestionar las propiedades relacionadas con las credenciales de la base de datos y el formato de los campos de texto.
+ * Incluye métodos para recuperar, actualizar y borrar credenciales de base de datos almacenadas en un archivo de propiedades.
+ * También contiene métodos para convertir valores enum de cadenas, formatear direcciones MAC y restringir campos de texto para que sólo acepten números.
+ */
 public class Constants {
     public static boolean debug = true;
 
+    /**
+     * Obtiene la informacion del archivo <code>config.properties</code> que está relacionado a la conexion de la BD
+     * @return retorna la clase Properties con los valores almacenados
+     */
     public static Properties getProperties()  {
         Properties properties = new Properties();
         var path = Paths.get("config.properties");
@@ -38,6 +47,11 @@ public class Constants {
         return properties;
     }
 
+    /**
+     * actualiza las crendenciales almacenadas en el archivo <code>config.properties</code>
+     * @param username usuario de inicio de sesion
+     * @param password contraseña para el inicio de sesion
+     */
     public static void updateCredentials(String username, String password){
         Properties props = getProperties();
         props.setProperty("database.username", username);
@@ -51,6 +65,9 @@ public class Constants {
         }
     }
 
+    /**
+     * Elimina las credenciales almacenadas (al estar destildado la opcion <code>Recuerdame</code>)
+     */
     public static void deleteCredentials(){
         Properties props = getProperties();
         props.remove("database.username");
@@ -64,6 +81,13 @@ public class Constants {
         }
     }
 
+    /**
+     * Busca la clase enum dependiendo del texto proporcionado
+     * @param enumClass Clase super del enum
+     * @param name texto a buscar en la clase enum
+     * @return retona si se encuentra o nó
+     * @param <T> cualquier clase de tipo Enum
+     */
     public static <T extends Enum<T>> T fromString(Class<T> enumClass, String name) {
         try {
             return Enum.valueOf(enumClass, name);
@@ -72,6 +96,10 @@ public class Constants {
         }
     }
 
+    /**
+     * Mascara para solo permitir desde <code>[a-fA-F0-9]* </code>, util para MAC
+     * @param control
+     */
     public static void formatMAC(MFXTextField control){
 
         UnaryOperator<TextFormatter.Change> filter = change -> {
@@ -86,6 +114,10 @@ public class Constants {
         control.delegateSetTextFormatter(formatter);
     }
 
+    /**
+     * Solo permitir introducir números en <code>MFXTextField</code>
+     * @param texfield campo que quieres aplicar la mascara
+     */
     public static void formatOnlyNumber(MFXTextField texfield){
         TextFormatter<String> formatter = new TextFormatter<>(change -> {
             String newText = change.getControlNewText();

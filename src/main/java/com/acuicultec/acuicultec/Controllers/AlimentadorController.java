@@ -1,27 +1,21 @@
 package com.acuicultec.acuicultec.Controllers;
 
-import com.acuicultec.acuicultec.Classes.ConnectionBD;
-import com.acuicultec.acuicultec.Classes.Constants;
 import com.acuicultec.acuicultec.Classes.Dialog;
 import com.acuicultec.acuicultec.MainApplication;
 import com.acuicultec.acuicultec.Models.Alimentadores;
 import com.acuicultec.acuicultec.Models.AlimentadoresDAO;
-import com.acuicultec.acuicultec.Models.Estanques;
 import io.github.palexdev.materialfx.controls.*;
 import io.github.palexdev.materialfx.controls.cell.MFXTableRowCell;
-import io.github.palexdev.materialfx.dialogs.MFXDialogs;
 import io.github.palexdev.materialfx.dialogs.MFXGenericDialog;
 import io.github.palexdev.materialfx.dialogs.MFXGenericDialogBuilder;
 import io.github.palexdev.materialfx.dialogs.MFXStageDialog;
 import io.github.palexdev.materialfx.enums.ScrimPriority;
 import io.github.palexdev.materialfx.filter.BooleanFilter;
-import io.github.palexdev.materialfx.filter.EnumFilter;
 import io.github.palexdev.materialfx.filter.IntegerFilter;
 import io.github.palexdev.materialfx.filter.StringFilter;
 import io.github.palexdev.materialfx.utils.others.observables.When;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import javafx.event.EventType;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
@@ -32,20 +26,18 @@ import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.*;
-
 import javafx.stage.Modality;
-import javafx.stage.Window;
 import javafx.stage.WindowEvent;
-import javafx.util.Callback;
-
-
 import java.io.IOException;
 import java.net.URL;
-import java.util.List;
 import java.util.ResourceBundle;
 
+/**
+ * Inicializa el Controlador de Alimentadores configurando la vista de tabla con columnas para Monitor, Estanque, Suministro, Capacidad y Acciones.
+ * Maneja la adición o modificación de Alimentadores a través de una ventana de diálogo.
+ * Proporciona funcionalidad para cargar datos en la tabla, buscar entradas específicas, y realizar acciones como editar o borrar entradas.
+ */
 public class AlimentadorController implements Initializable {
 
     ObservableList<Alimentadores> obser = FXCollections.observableArrayList();
@@ -66,7 +58,11 @@ public class AlimentadorController implements Initializable {
     private MFXTableView<Alimentadores> tblAlimentador;
 
 
-
+    /**
+     * Metodo que abre la interfaz para agregar/actualizar un alimentador
+     * @param update Si se trata de actualizacion
+     * @return clase controladora  de la ventana de dialogo
+     */
     @FXML
     public AgregarAlimentadorController handlebtnAgregarAlimentador(boolean update)  {
         FXMLLoader loader = new FXMLLoader(MainApplication.class.getResource("fxml/agregar_alimentador.fxml"));
@@ -100,6 +96,10 @@ public class AlimentadorController implements Initializable {
         return loader.getController();
     }
 
+    /**
+     * Cargar registros en la tabla
+     * @param cad busqueda de registros por nombre, mac o identificador HEX
+     */
     private void loadDataTable(String cad){
         obser.clear();
         obser = AlimentadoresDAO.getInstance().getData(cad);
@@ -108,6 +108,10 @@ public class AlimentadorController implements Initializable {
 
     }
 
+    /**
+     * Inicializar la tabla con las columnas correspondientes
+     * Agregar accion al boton agregar y busqueda
+     */
     private void initTable(){
         MFXTableColumn<Alimentadores> monitorColumn = new MFXTableColumn<>("Monitor", false);
         MFXTableColumn<Alimentadores> estanqueColumn = new MFXTableColumn<>("Estanque", false);

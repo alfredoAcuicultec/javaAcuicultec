@@ -34,15 +34,28 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
+/**
+ * Controlador para gestionar la vista y las acciones relacionadas con los estanques.
+ * Implementa la interfaz `Initializable` para inicializar los componentes de la vista.
+ */
 public class EstanquesController implements Initializable {
 
     ObservableList<Estanques> obser = FXCollections.observableArrayList();
+
+    // Componentes de la vista definidos en el archivo FXML
     @FXML private BorderPane parentEstanques;
     @FXML private MFXPaginatedTableView<Estanques> tblEstanques;
     @FXML private MFXTextField txtBusqueda;
     @FXML private MFXButton btnAgregar;
     @FXML private Label lblCantidad;
 
+    /**
+     * Maneja el evento de agregar o modificar un estanque.
+     * Abre un diálogo modal para agregar o modificar un estanque.
+     *
+     * @param update Indica si se está actualizando un estanque existente (true) o agregando uno nuevo (false).
+     * @return El controlador de la vista de agregar estanque.
+     */
     public AgregarEstanqueController handlebtnAgregarEstanque(boolean update) {
         FXMLLoader loader = new FXMLLoader(MainApplication.class.getResource("fxml/agregar_estanque.fxml"));
         Node newPane = null;
@@ -75,6 +88,9 @@ public class EstanquesController implements Initializable {
         return loader.getController();
     }
 
+    /**
+     * Inicializa la tabla de estanques con las columnas y sus respectivas celdas.
+     */
     private void initTable(){
 
         MFXTableColumn<Estanques> estadoColumn = new MFXTableColumn<>("Estado", false);
@@ -158,6 +174,12 @@ public class EstanquesController implements Initializable {
             return row;
         });
     }
+
+    /**
+     * Carga los datos de la tabla de estanques según el criterio de búsqueda.
+     *
+     * @param cad El criterio de búsqueda.
+     */
     private void loadTableData(String cad){
         obser.clear();
         obser = EstanquesDAO.getInstance().getData(cad);
@@ -165,6 +187,12 @@ public class EstanquesController implements Initializable {
         tblEstanques.setItems(obser);
     }
 
+    /**
+     * Inicializa los componentes de la vista y configura los eventos.
+     *
+     * @param url La URL utilizada para resolver la ruta del archivo FXML.
+     * @param resourceBundle El conjunto de recursos utilizado para localizar el archivo FXML.
+     */
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         btnAgregar.setOnMouseClicked(x -> {

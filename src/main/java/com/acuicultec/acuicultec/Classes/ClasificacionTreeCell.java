@@ -1,14 +1,13 @@
 package com.acuicultec.acuicultec.Classes;
 
 import com.acuicultec.acuicultec.Models.Clasificacion;
-import javafx.geometry.Point2D;
-import javafx.scene.Node;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.TextFieldTreeCell;
-import javafx.scene.input.KeyCode;
-import javafx.scene.layout.Pane;
-import javafx.util.StringConverter;
 
+/**
+ * Implementación personalizada de TreeCell para objetos de Clasificación que permite editar el nombre del objeto en un TextField dentro del TreeCell.
+ * Sobrescribe los métodos startEdit, cancelEdit y commitEdit para manejar la funcionalidad de edición.
+ */
 public class ClasificacionTreeCell extends TextFieldTreeCell<Clasificacion> {
 
     public ClasificacionTreeCell() {

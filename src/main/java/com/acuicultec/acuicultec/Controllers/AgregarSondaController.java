@@ -25,6 +25,10 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
 
+/**
+ * Clase controladora para gestionar la adición de un nuevo sensor.
+ * Inicializa los componentes necesarios y gestiona la adición/actualización de los datos del sensor.
+ */
 public class AgregarSondaController implements Initializable {
 
 
@@ -53,6 +57,10 @@ public class AgregarSondaController implements Initializable {
 
     Sondas updateSonda;
 
+    /**
+     *  Inserta la informacion de la sonda en el formulario para su actualizacion
+     * @param sonda Sonda a actualizar
+     */
     public void setUpdateSonda(Sondas sonda){
         this.updateSonda = sonda;
         txtIDSonda.setText(sonda.getIdsonda_disp());
@@ -75,6 +83,10 @@ public class AgregarSondaController implements Initializable {
         btnAgregarSonda.setText("Actualizar");
     }
 
+    /**
+     * Valida que todos los campos esten llenos
+     * Metodo que se encarga de agregar/actualizar una sonda
+     */
     @FXML
     private void handleAddButton() {
 
@@ -121,6 +133,11 @@ public class AgregarSondaController implements Initializable {
 
     }
 
+    /**
+     * Inicializa el combobox Estanque
+     * Agregar filtro/autocompletado
+     * Agregar validacion para evitar que quede vacio
+     */
     private void initCmbEstanque() {
         ObservableList<Estanques> lista = EstanquesDAO.getInstance().getData("");
         cmbEstanque.setItems(lista);
@@ -233,6 +250,13 @@ public class AgregarSondaController implements Initializable {
         });
     }
 
+    /**
+     * Inicializar la clase
+     * Agregar validaciones de campos
+     * Aplicar mascaras a los campos
+     * @param url
+     * @param resourceBundle
+     */
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
 

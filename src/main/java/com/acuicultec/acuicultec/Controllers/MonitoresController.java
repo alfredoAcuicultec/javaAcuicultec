@@ -32,6 +32,11 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
+/**
+ * Inicializa la clase MonitoresController, configura las columnas de la tabla, maneja la adición y actualización de monitores,
+ * carga datos en la tabla, y configura la funcionalidad de búsqueda. Además, gestiona las ventanas emergentes de diálogo para añadir, actualizar
+ * y eliminar monitores con acciones asociadas. Implementa la interfaz Initializable para la inicialización de JavaFX.
+ */
 public class MonitoresController implements Initializable {
 
     ObservableList<Monitores> obser = FXCollections.observableArrayList();
@@ -43,6 +48,11 @@ public class MonitoresController implements Initializable {
     @FXML private MFXPaginatedTableView<Monitores> tblMonitores;
 
 
+    /**
+     * Abrir ventana para agregar y/o actualizar la informacion
+     * @param update Si quieres actualizar un registro de la tabla
+     * @return controlador de la vista creada
+     */
     @FXML
     public AgregarMonitorController handlebtnAgregarMonitor(boolean update) {
         FXMLLoader loader = new FXMLLoader(MainApplication.class.getResource("fxml/agregar_monitor.fxml"));
@@ -76,6 +86,9 @@ public class MonitoresController implements Initializable {
         return loader.getController();
     }
 
+    /**
+     * Inicializa la tabla con las columnas requeridas
+     */
     private void initTable(){
         MFXTableColumn<Monitores> idhex = new MFXTableColumn<>("ID HEX", false);
         MFXTableColumn<Monitores> macColumn = new MFXTableColumn<>("MAC ADDRESS", true);
@@ -88,6 +101,7 @@ public class MonitoresController implements Initializable {
         macColumn.setRowCellFactory(x -> new MFXTableRowCell<>(Monitores::getMAC));
         panelColumn.setRowCellFactory(x -> new MFXTableRowCell<>(Monitores::getPanel));
         bateriaColumn.setRowCellFactory(x -> new MFXTableRowCell<>(Monitores::getBateria));
+        //Mostrar cadenas alternativas y un estilo dependiendo del estado
         estadoColumn.setRowCellFactory(x -> new MFXTableRowCell<>(Monitores::getEstado){
             @Override
             public void update(Monitores item) {
@@ -102,6 +116,7 @@ public class MonitoresController implements Initializable {
             }
         });
 
+        //Agregar la vista de acciones
         accionesColumn.setRowCellFactory(x -> {
             MFXTableRowCell<Monitores, String> cell;
             try {
@@ -166,6 +181,10 @@ public class MonitoresController implements Initializable {
         });
     }
 
+    /**
+     * Re/cargar la informacion en la tabla
+     * @param cad cadena de busqueda, puede ser <code>ID_DIS</code> o tambien por <code>MAC</code>
+     */
     private void loadTableData(String cad){
         obser.clear();
         obser = MonitoresDAO.getInstance().getData(cad);
@@ -173,6 +192,11 @@ public class MonitoresController implements Initializable {
         tblMonitores.setItems(obser);
     }
 
+    /**
+     * Aplicar estilo al campo busqueda y darle funcionalidad.
+     * @param url
+     * @param resourceBundle
+     */
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         initTable();

@@ -15,6 +15,11 @@ import javafx.stage.Window;
 import java.io.IOException;
 import java.sql.SQLException;
 
+/**
+ * Clase principal que representa la aplicación de Acuicultec.
+ * Esta clase maneja la inicialización de la aplicación, incluyendo la configuración de la escena raíz y el cambio de escenas.
+ * También gestiona el arrastre de la ventana.
+ */
 public class MainApplication extends Application {
 
     public static Stage stage;

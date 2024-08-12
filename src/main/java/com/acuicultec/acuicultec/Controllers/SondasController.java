@@ -1,6 +1,6 @@
 package com.acuicultec.acuicultec.Controllers;
 
-import com.acuicultec.acuicultec.Classes.Constants;
+
 import com.acuicultec.acuicultec.Classes.Dialog;
 import com.acuicultec.acuicultec.MainApplication;
 import com.acuicultec.acuicultec.Models.*;
@@ -33,6 +33,10 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
+/**
+ * Controlador para la gestión de sondas, inicializa la tabla de sondas y carga los datos.
+ * Permite agregar o modificar una sonda a través de un diálogo personalizado.
+ */
 public class SondasController implements Initializable {
 
     ObservableList<Sondas> obser = FXCollections.observableArrayList();
@@ -45,6 +49,11 @@ public class SondasController implements Initializable {
     @FXML private Label lblCantidad;
     @FXML private MFXButton btnAgregarSonda;
 
+    /**
+     * Maneja el evento del botón para agregar o modificar una sonda.
+     * @param update Indica si se está actualizando una sonda existente.
+     * @return El controlador de la vista de agregar/modificar sonda.
+     */
     @FXML
     public AgregarSondaController handlebtnAgregarSonda(boolean update) {
         FXMLLoader loader = new FXMLLoader(MainApplication.class.getResource("fxml/agregar_sonda.fxml"));
@@ -78,6 +87,10 @@ public class SondasController implements Initializable {
         return loader.getController();
     }
 
+
+    /**
+     * Inicializa la tabla de sondas con las columnas y sus respectivas celdas.
+     */
     private void initTable(){
         MFXTableColumn<Sondas> identificadorColumn = new MFXTableColumn<>("ID Sonda", false);
         MFXTableColumn<Sondas> macColumn = new MFXTableColumn<>("MAC", false);
@@ -286,12 +299,23 @@ public class SondasController implements Initializable {
             return row;
         });
     }
+
+    /**
+     * Carga los datos de la tabla según el criterio de búsqueda.
+     * @param cad Cadena de búsqueda.
+     */
     private void loadTableData(String cad){
         obser.clear();
         obser = SondasDAO.getInstance().getData(cad);
         lblCantidad.setText(obser.size() + " registros obtenidos.");
         tblSondas.setItems(obser);
     }
+
+    /**
+     * Inicializa el controlador, configurando la tabla y cargando los datos iniciales.
+     * @param url URL de inicialización.
+     * @param resourceBundle ResourceBundle de inicialización.
+     */
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         initTable();

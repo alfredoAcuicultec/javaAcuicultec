@@ -11,6 +11,12 @@ import com.acuicultec.acuicultec.Classes.Constants;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
+/**
+ * La clase `AlimentadoresDAO` implementa la interfaz `CRUD` para gestionar
+ * las operaciones de base de datos relacionadas con la entidad `Alimentadores`.
+ * Esta clase sigue el patrón Singleton para asegurar que solo exista una instancia
+ * de `AlimentadoresDAO` en todo el sistema.
+ */
 public class AlimentadoresDAO implements CRUD<Alimentadores> {
     
     private AlimentadoresDAO(){
@@ -26,6 +32,13 @@ public class AlimentadoresDAO implements CRUD<Alimentadores> {
     }
 
 
+    /**
+     * Obtiene una lista observable de objetos `Alimentadores` que coinciden con
+     * el criterio de búsqueda proporcionado.
+     *
+     * @param cad el criterio de búsqueda.
+     * @return una lista observable de objetos `Alimentadores`.
+     */
     @Override
     public ObservableList<Alimentadores> getData(String cad) {
         try (ResultSet rs = ConnectionBD.Consulta("SELECT * FROM alimentadores WHERE nombre LIKE '%" + cad + "%' OR mac LIKE '%" + cad + "%' or idalimentador_disp LIKE '%" + cad + "%'") ) {
@@ -64,6 +77,14 @@ public class AlimentadoresDAO implements CRUD<Alimentadores> {
         }
         return null;
     }
+
+    /**
+     * Obtiene una lista de objetos `Alimentadores` que están asociados con un
+     * monitor específico.
+     *
+     * @param id el ID del monitor.
+     * @return una lista de objetos `Alimentadores` asociados con el monitor.
+     */
     public ArrayList<Alimentadores> getAlimentadoresByIdMonitor(int id) {
         try (ResultSet rs = ConnectionBD.Consulta("SELECT * FROM alimentadores WHERE idmonitor=" + id) ) {
             ArrayList<Alimentadores> temp = new ArrayList<>();
@@ -102,6 +123,12 @@ public class AlimentadoresDAO implements CRUD<Alimentadores> {
         return null;
     }
 
+    /**
+     * Inserta un nuevo objeto `Alimentadores` en la base de datos.
+     *
+     * @param data el objeto `Alimentadores` a insertar.
+     * @return `true` si la inserción fue exitosa, `false` en caso contrario.
+     */
     @Override
     public Boolean insert(Alimentadores data) {
 
@@ -148,6 +175,12 @@ public class AlimentadoresDAO implements CRUD<Alimentadores> {
 
     }
 
+    /**
+     * Actualiza un objeto `Alimentadores` existente en la base de datos.
+     *
+     * @param data el objeto `Alimentadores` a actualizar.
+     * @return `true` si la actualización fue exitosa, `false` en caso contrario.
+     */
     @Override
     public Boolean update(Alimentadores data) {
         String sql = "UPDATE alimentadores  set `idestanque` = ?, `idalimento` = ?, `idalimentador_disp` = ?," +
@@ -197,6 +230,12 @@ public class AlimentadoresDAO implements CRUD<Alimentadores> {
         }
     }
 
+    /**
+     * Elimina un objeto `Alimentadores` de la base de datos.
+     *
+     * @param data el objeto `Alimentadores` a eliminar.
+     * @return `true` si la eliminación fue exitosa, `false` en caso contrario.
+     */
     @Override
     public Boolean delete(Alimentadores data) {
         String sql = "DELETE FROM alimentadores where idAlimentador = ?";

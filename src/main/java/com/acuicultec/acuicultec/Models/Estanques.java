@@ -4,11 +4,24 @@ import javafx.beans.property.*;
 
 import java.util.Arrays;
 
+/**
+ * La clase Estanques representa un estanque con varias propiedades y clasificaciones.
+ */
 public class Estanques {
 
+    /**
+     * Enumeración que representa el estado del estanque.
+     * I - Inactivo
+     * A - Activo
+     */
     public enum EstadoEstanque {
         I, A
     }
+    /**
+     * Enumeración que representa el tipo de estanque.
+     * T - Estanque de Tierr
+     * H - Hiper Intersivo
+     */
     public enum TipoEstanque {
         T, H
     }
@@ -40,6 +53,11 @@ public class Estanques {
         return clasificacion.get();
     }
 
+    /**
+     * Establece la clasificación del estanque a partir de una cadena.
+     *
+     * @param cad la cadena que representa la clasificación.
+     */
     public void setClasificacion(String cad) {
         if (cad.isBlank()) {
          return;
