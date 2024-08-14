@@ -100,7 +100,7 @@ public class AgregarAlimentadorController implements Initializable {
 //        alimentadores.setIdRutina(91);
 //        alimentadores.setIdHidrofono(1);
 //        alimentadores.setIdRutina_hidrofono(1);
-        alimentadores.setCapacidad(txtCapacidad.getText());
+        alimentadores.setCapacidad(!txtCapacidad.getText().isBlank() ? txtCapacidad.getText() : txtCapacidad.getPromptText());
 
         if (updateAlimentador != null){
             alimentadores.setIdAlimentador(updateAlimentador.getIdAlimentador());
@@ -307,8 +307,8 @@ public class AgregarAlimentadorController implements Initializable {
                 if (!filteredItems.isEmpty()){
                     cmbSuministro.selectItem(filteredItems.getFirst());
                     cmbSuministro.setText(filteredItems.getFirst().name());
-                } else if (cmbSuministro.getSelectedItem() != null) {
-                    cmbSuministro.clearSelection();
+                } else{
+                    cmbSuministro.selectFirst();
                 }
                 cmbSuministro.setMeasureUnit("");
             }
