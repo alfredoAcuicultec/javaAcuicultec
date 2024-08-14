@@ -30,7 +30,6 @@ public class MainApplication extends Application {
         MainApplication.stage = stage;
         stage.initStyle(StageStyle.UNDECORATED);
         changeScene("login.fxml");
-
     }
     
     public static void main(String[] args) {
@@ -41,7 +40,6 @@ public class MainApplication extends Application {
         try {
             Parent root = FXMLLoader.load(MainApplication.class.getResource("fxml/" + fxml));
             rootScene = new Scene(root);
-
             rootScene.getStylesheets().add(MainApplication.class.getResource("css/stylesheet.css").toExternalForm());
             handleWindowDragging(rootScene);
             stage.setScene(rootScene);
@@ -55,6 +53,8 @@ public class MainApplication extends Application {
                     .setResolveAssets(true) // Whether to try resolving @import statements and resources urls
                     .build() // Assembles all the added themes into a single CSSFragment (very powerful class check its documentation)
                     .setGlobal(); // Finally, sets the produced stylesheet as the global User-Agent stylesheet
+            if (!fxml.equals("login.fxml"))
+                stage.setMaximized(true);
         } catch (IOException e) {
             e.printStackTrace();
             System.out.println("ERROR" + e.getMessage());

@@ -1,10 +1,12 @@
 package com.acuicultec.acuicultec.Controllers;
 
 import com.acuicultec.acuicultec.MainApplication;
+import com.sun.tools.javac.Main;
 import io.github.palexdev.materialfx.controls.MFXRectangleToggleNode;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 
 import java.io.IOException;
@@ -20,6 +22,10 @@ public class DashboardController implements Initializable {
     @FXML
     private BorderPane pnlContenido;
 
+    @FXML
+    private void handleButtonMaximize(){
+        MainApplication.stage.setMaximized(!MainApplication.stage.isMaximized());
+    }
 
     @FXML
     private void handleExit(){
