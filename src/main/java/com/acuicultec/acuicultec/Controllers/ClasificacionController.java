@@ -13,6 +13,7 @@ import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
 import javafx.scene.control.*;
 import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseButton;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
@@ -239,12 +240,17 @@ public class ClasificacionController implements Initializable {
 
         });
         loadTreeView();
-        treeview.setOnKeyPressed(event -> {
+        treeview.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
             switch (event.getCode()){
                 case KeyCode.DELETE -> deleteClasificacion();
                 case KeyCode.INSERT -> insertClasificacion(false);
+                case KeyCode.END -> {
+                    event.consume();
+                    insertClasificacion(true);
+                }
             }
         });
+
     }
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
