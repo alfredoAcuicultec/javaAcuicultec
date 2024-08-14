@@ -254,6 +254,8 @@ public class AlimentadorController implements Initializable {
         vbox.setOnMouseClicked(e -> loadDataTable(txtBusqueda.getText()));
         txtBusqueda.setTrailingIcon(vbox);
         txtBusqueda.setOnKeyReleased(keyEvent -> {
+            if (txtBusqueda.getText().isBlank())
+                loadDataTable("");
             if (keyEvent.getCode() == KeyCode.ENTER) loadDataTable(txtBusqueda.getText());
         });
         loadDataTable("");

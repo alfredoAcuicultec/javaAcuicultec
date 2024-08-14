@@ -385,6 +385,8 @@ public class SondasController implements Initializable {
         vbox.setOnMouseClicked(e -> loadTableData(txtBusqueda.getText()));
         txtBusqueda.setTrailingIcon(vbox);
         txtBusqueda.setOnKeyReleased(keyEvent -> {
+            if (txtBusqueda.getText().isBlank())
+                loadTableData("");
             if (keyEvent.getCode() == KeyCode.ENTER) loadTableData(txtBusqueda.getText());
         });
         btnAgregarSonda.setOnMouseClicked(event -> {
