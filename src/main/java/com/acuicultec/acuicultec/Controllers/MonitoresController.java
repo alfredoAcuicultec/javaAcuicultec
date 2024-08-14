@@ -168,10 +168,7 @@ public class MonitoresController implements Initializable {
             return cell;
         });
 
-        tblMonitores.autosizeColumnsOnInitialization();
-        When.onChanged(tblMonitores.itemsProperty())
-                .then((oldValue, newValue) -> tblMonitores.autosizeColumns())
-                .listen();
+
 
         tblMonitores.getTableColumns().addAll(idhex, macColumn, panelColumn, bateriaColumn, estadoColumn, accionesColumn);
         tblMonitores.setTableRowFactory(tv -> {
@@ -179,6 +176,16 @@ public class MonitoresController implements Initializable {
             row.setPrefHeight(35);
             return row;
         });
+
+        tblMonitores.widthProperty().addListener((obs, oldWidth, newWidth) -> {
+            double totalWidth = tblMonitores.getWidth();
+            for(var x : tblMonitores.getTableColumns())
+                x.setPrefWidth(totalWidth * 0.16);
+        });
+        When.onChanged(tblMonitores.itemsProperty())
+                .then((oldValue, newValue) -> tblMonitores.autosizeColumns())
+                .listen();
+
     }
 
     /**

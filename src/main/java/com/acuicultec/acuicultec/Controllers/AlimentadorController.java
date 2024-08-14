@@ -217,10 +217,17 @@ public class AlimentadorController implements Initializable {
                 new BooleanFilter<>("Activo", x -> x.getSenal() == 1)
         );
 
-        tblAlimentador.autosizeColumnsOnInitialization();
+//       tblAlimentador.autosizeColumnsOnInitialization();
         When.onChanged(tblAlimentador.itemsProperty())
                 .then((oldValue, newValue) -> tblAlimentador.autosizeColumns())
                 .listen();
+
+
+        tblAlimentador.widthProperty().addListener((obs, oldWidth, newWidth) -> {
+            double totalWidth = tblAlimentador.getWidth();
+            for(var x : tblAlimentador.getTableColumns())
+                x.setPrefWidth(totalWidth * 0.14);
+        });
 
         tblAlimentador.setTableRowFactory(tv -> {
             MFXTableRow<Alimentadores> row = new MFXTableRow<>(tblAlimentador, tv);

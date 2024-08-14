@@ -44,7 +44,7 @@ public class EstanquesController implements Initializable {
 
     // Componentes de la vista definidos en el archivo FXML
     @FXML private BorderPane parentEstanques;
-    @FXML private MFXPaginatedTableView<Estanques> tblEstanques;
+    @FXML private MFXTableView<Estanques> tblEstanques;
     @FXML private MFXTextField txtBusqueda;
     @FXML private MFXButton btnAgregar;
     @FXML private Label lblCantidad;
@@ -158,6 +158,13 @@ public class EstanquesController implements Initializable {
             return cell;
         });
 
+
+//
+        tblEstanques.widthProperty().addListener((obs, oldWidth, newWidth) -> {
+            double totalWidth = tblEstanques.getWidth();
+            for (var x : tblEstanques.getTableColumns())
+                x.setPrefWidth(totalWidth * 0.16);
+        });
 
 
         estadoColumn.setRowCellFactory(x -> new MFXTableRowCell<>(estanq -> estanq.getEstado() != null ? estanq.getEstado().name().equals("I") ? "Inactivo" : "Activo" : ""));
