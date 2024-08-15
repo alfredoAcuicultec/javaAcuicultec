@@ -1,12 +1,17 @@
 package com.acuicultec.acuicultec.Controllers;
 
+import com.acuicultec.acuicultec.Classes.Shorcut;
 import com.acuicultec.acuicultec.MainApplication;
 import com.sun.tools.javac.Main;
 import io.github.palexdev.materialfx.controls.MFXRectangleToggleNode;
+import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Scene;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.BorderPane;
 
 import java.io.IOException;
@@ -57,7 +62,18 @@ public class DashboardController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
+        MainApplication.stage.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
+            if (!event.isControlDown()) return;
+            switch (event.getCode()){
+                case DIGIT1 -> handleButtonAlimentadoresClick();
+                case DIGIT2 -> handleButtonEstanquesClick();
+                case DIGIT3 -> handleButtonSondasClick();
+                case DIGIT4 -> handleButtonMonitoresClick();
+                case DIGIT5 -> handleButtonClasificacionClick();
+            }
+        });
     }
+
 
     /**
      * Cambiar de  panel de contenido principal a través de la carga de un archivo FXML.
@@ -67,8 +83,17 @@ public class DashboardController implements Initializable {
         try {
             FXMLLoader loader = new FXMLLoader(MainApplication.class.getResource("fxml/" + fxml));
             BorderPane newPane = loader.load();
+            Scene scene = pnlContenido.getScene();
+            if (scene != null) {
+                scene.getAccelerators().clear();
+            }
             pnlContenido.getChildren().clear();
             pnlContenido.setCenter(newPane);
+            Object controller = loader.getController();
+
+            if (controller instanceof Shorcut) {
+                ((Shorcut) controller).setupShortcuts(pnlContenido.getScene());
+            }
         } catch (IOException e) {
             System.out.println(e.getMessage());
             e.printStackTrace();

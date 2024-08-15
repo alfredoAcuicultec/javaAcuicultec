@@ -1,6 +1,7 @@
 package com.acuicultec.acuicultec.Classes;
 
 
+import io.github.palexdev.materialfx.controls.MFXTableView;
 import io.github.palexdev.materialfx.controls.MFXTextField;
 import javafx.scene.control.TextFormatter;
 import javafx.util.converter.DefaultStringConverter;
@@ -127,6 +128,20 @@ public class Constants {
             return null;
         });
         texfield.delegateSetTextFormatter(formatter);
+    }
+
+
+    public static void moveSelectecion(MFXTableView<?> tabla, boolean next){
+        var selection = tabla.getSelectionModel().getSelection();
+        if (selection == null) return;
+
+        int actualIndex = selection.keySet().iterator().next();
+        if (next) actualIndex+=1;
+        else actualIndex-=1;
+        if (actualIndex < 0 || actualIndex >= tabla.getItems().size()) return;
+        tabla.getSelectionModel().selectIndex(actualIndex);
+        tabla.scrollTo(actualIndex);
+        tabla.requestFocus();
     }
 }
 

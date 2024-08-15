@@ -1,6 +1,8 @@
 package com.acuicultec.acuicultec.Controllers;
 
+import com.acuicultec.acuicultec.Classes.Constants;
 import com.acuicultec.acuicultec.Classes.Dialog;
+import com.acuicultec.acuicultec.Classes.Shorcut;
 import com.acuicultec.acuicultec.MainApplication;
 import com.acuicultec.acuicultec.Models.*;
 import io.github.palexdev.materialfx.controls.*;
@@ -18,11 +20,15 @@ import javafx.fxml.Initializable;
 import javafx.geometry.Pos;
 import javafx.scene.Cursor;
 import javafx.scene.Node;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyCodeCombination;
+import javafx.scene.input.KeyCombination;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
@@ -37,7 +43,7 @@ import java.util.ResourceBundle;
  * carga datos en la tabla, y configura la funcionalidad de búsqueda. Además, gestiona las ventanas emergentes de diálogo para añadir, actualizar
  * y eliminar monitores con acciones asociadas. Implementa la interfaz Initializable para la inicialización de JavaFX.
  */
-public class MonitoresController implements Initializable {
+public class MonitoresController implements Initializable, Shorcut {
 
     ObservableList<Monitores> obser = FXCollections.observableArrayList();
 
@@ -48,6 +54,36 @@ public class MonitoresController implements Initializable {
     @FXML private MFXPaginatedTableView<Monitores> tblMonitores;
 
 
+
+    private void deleteSelected(Monitores monitor){
+        Dialog.generateDialog(MainApplication.stage, parentMonitores,
+                Dialog.TypeDialog.WARNING, "¿Estas seguro que desea eliminar el alimentador?\n\n"
+                        + "Nombre: " + monitor.getIdMonitor_disp(), "Confirmar eliminación",
+                () -> {
+                    Boolean isOk = MonitoresDAO.getInstance().delete(monitor);
+                    if (!isOk) {
+                        StringBuilder nombreAlimentadores = new StringBuilder();
+                        for(Alimentadores e : AlimentadoresDAO.getInstance().getAlimentadoresByIdMonitor(monitor.getIdMonitor())){
+                            nombreAlimentadores.append(e.getNombre()).append(", ");
+                        }
+                        StringBuilder nombreSondas = new StringBuilder();
+                        for(Sondas e : SondasDAO.getInstance().getSondasByIdMonitor(monitor.getIdMonitor())){
+                            nombreSondas.append(e.getIdsonda_disp()).append(", ");
+                        }
+
+                        String texto = """
+                        El monitor <b>%s</b> no se puede eliminar debido a que está asignado
+                        al alimentador <span style="color: red;">%s</span>. %s <span style="color: red;">%s</span>
+                        """.formatted(monitor.getIdMonitor_disp(), nombreAlimentadores, "Y a las sondas ",nombreSondas);
+                        Dialog.generateDialogDelete(MainApplication.stage, parentMonitores, Dialog.TypeDialog.WARNING
+                                , texto, "Error al eliminar", false, () -> {
+                                    System.out.println("hola");
+                                });
+                    }else
+                        loadTableData(txtBusqueda.getText());
+                }
+        );
+    }
     /**
      * Abrir ventana para agregar y/o actualizar la informacion
      * @param update Si quieres actualizar un registro de la tabla
@@ -130,33 +166,7 @@ public class MonitoresController implements Initializable {
                         controlador.setUpdateMonitor(monitor);
                     });
                     btnEliminar.setOnMouseClicked(event -> {
-                        Dialog.generateDialog(MainApplication.stage, parentMonitores,
-                                Dialog.TypeDialog.WARNING, "¿Estas seguro que desea eliminar el alimentador?\n\n"
-                                        + "Nombre: " + monitor.getIdMonitor_disp(), "Confirmar eliminación",
-                                () -> {
-                                    Boolean isOk = MonitoresDAO.getInstance().delete(monitor);
-                                    if (!isOk) {
-                                        StringBuilder nombreAlimentadores = new StringBuilder();
-                                        for(Alimentadores e : AlimentadoresDAO.getInstance().getAlimentadoresByIdMonitor(monitor.getIdMonitor())){
-                                            nombreAlimentadores.append(e.getNombre()).append(", ");
-                                        }
-                                        StringBuilder nombreSondas = new StringBuilder();
-                                        for(Sondas e : SondasDAO.getInstance().getSondasByIdMonitor(monitor.getIdMonitor())){
-                                            nombreSondas.append(e.getIdsonda_disp()).append(", ");
-                                        }
-
-                                        String texto = """
-                        El monitor <b>%s</b> no se puede eliminar debido a que está asignado
-                        al alimentador <span style="color: red;">%s</span>. %s <span style="color: red;">%s</span>
-                        """.formatted(monitor.getIdMonitor_disp(), nombreAlimentadores, "Y a las sondas ",nombreSondas);
-                                        Dialog.generateDialogDelete(MainApplication.stage, parentMonitores, Dialog.TypeDialog.WARNING
-                                                , texto, "Error al eliminar", false, () -> {
-                                                    System.out.println("hola");
-                                                });
-                                    }else
-                                        loadTableData(txtBusqueda.getText());
-                                }
-                        );
+                     deleteSelected(monitor);
                     });
                     return "";
                 });
@@ -230,4 +240,50 @@ public class MonitoresController implements Initializable {
 
     }
 
+    @Override
+    public void setupShortcuts(Scene scene) {
+        tblMonitores.getSelectionModel().setAllowsMultipleSelection(false);
+        tblMonitores.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
+            switch (event.getCode()){
+                case DOWN -> {
+                    Constants.moveSelectecion(tblMonitores, true);
+                    event.consume();
+                }
+                case UP -> {
+                    Constants.moveSelectecion(tblMonitores, false);
+                    event.consume();
+                }
+            }
+        });
+
+        scene.getAccelerators().put(new KeyCodeCombination(KeyCode.F, KeyCombination.CONTROL_DOWN), () -> txtBusqueda.requestFocus());
+        scene.getAccelerators().put(new KeyCodeCombination(KeyCode.INSERT), () -> handlebtnAgregarMonitor(false));
+        scene.getAccelerators().put(new KeyCodeCombination(KeyCode.T, KeyCombination.CONTROL_DOWN), () -> {
+            if (tblMonitores.getItems().isEmpty()) return;
+            tblMonitores.getSelectionModel().selectIndex(0);
+            tblMonitores.scrollTo(0);
+            tblMonitores.requestFocus();
+        });
+
+        scene.getAccelerators().put(new KeyCodeCombination(KeyCode.E, KeyCombination.CONTROL_DOWN), () -> {
+            Monitores selected = tblMonitores.getSelectionModel().getSelectedValue();
+            if (selected == null) {
+                new Alert(Alert.AlertType.ERROR, "Seleccione un monitor!").showAndWait();
+                return;
+            }
+            AgregarMonitorController controlador = handlebtnAgregarMonitor(true);
+            controlador.setUpdateMonitor(selected);
+
+        });
+
+        scene.getAccelerators().put(new KeyCodeCombination(KeyCode.DELETE), () -> {
+            Monitores selected = tblMonitores.getSelectionModel().getSelectedValue();
+            if (selected == null) {
+                new Alert(Alert.AlertType.ERROR, "Seleccione un monitor!").showAndWait();
+                return;
+            }
+            deleteSelected(selected);
+
+        });
+    }
 }

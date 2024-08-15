@@ -1,7 +1,9 @@
 package com.acuicultec.acuicultec.Controllers;
 
 
+import com.acuicultec.acuicultec.Classes.Constants;
 import com.acuicultec.acuicultec.Classes.Dialog;
+import com.acuicultec.acuicultec.Classes.Shorcut;
 import com.acuicultec.acuicultec.MainApplication;
 import com.acuicultec.acuicultec.Models.*;
 import io.github.palexdev.materialfx.controls.*;
@@ -19,12 +21,16 @@ import javafx.fxml.Initializable;
 import javafx.geometry.Pos;
 import javafx.scene.Cursor;
 import javafx.scene.Node;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.control.Tooltip;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyCodeCombination;
+import javafx.scene.input.KeyCombination;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
@@ -39,7 +45,7 @@ import java.util.ResourceBundle;
  * Controlador para la gestión de sondas, inicializa la tabla de sondas y carga los datos.
  * Permite agregar o modificar una sonda a través de un diálogo personalizado.
  */
-public class SondasController implements Initializable {
+public class SondasController implements Initializable, Shorcut {
 
     ObservableList<Sondas> obser = FXCollections.observableArrayList();
     @FXML
@@ -90,6 +96,19 @@ public class SondasController implements Initializable {
     }
 
 
+    private void deleteSelected(Sondas sonda){
+        Dialog.generateDialog(MainApplication.stage, parentSondas,
+                Dialog.TypeDialog.WARNING, "¿Estas seguro que desea eliminar el alimentador?\n\n"
+                        + "Nombre: " + sonda.getIdsonda_disp(), "Confirmar eliminación",
+                () -> {
+                    Boolean isOk = SondasDAO.getInstance().delete(sonda);
+                    if (!isOk)
+                        new Alert(Alert.AlertType.ERROR, "Error al eliminar!").showAndWait();
+                    else
+                        loadTableData(txtBusqueda.getText());
+                }
+        );
+    }
     /**
      * Inicializa la tabla de sondas con las columnas y sus respectivas celdas.
      */
@@ -307,17 +326,7 @@ public class SondasController implements Initializable {
                         controlador.setUpdateSonda(sonda);
                     });
                     btnEliminar.setOnMouseClicked(event -> {
-                        Dialog.generateDialog(MainApplication.stage, parentSondas,
-                                Dialog.TypeDialog.WARNING, "¿Estas seguro que desea eliminar el alimentador?\n\n"
-                                        + "Nombre: " + sonda.getIdsonda_disp(), "Confirmar eliminación",
-                                () -> {
-                                    Boolean isOk = SondasDAO.getInstance().delete(sonda);
-                                    if (!isOk)
-                                        new Alert(Alert.AlertType.ERROR, "Error al eliminar!").showAndWait();
-                                    else
-                                        loadTableData(txtBusqueda.getText());
-                                }
-                        );
+                       deleteSelected(sonda);
                     });
                     return "";
                 });
@@ -394,5 +403,52 @@ public class SondasController implements Initializable {
         });
 
 
+    }
+
+    @Override
+    public void setupShortcuts(Scene scene) {
+        tblSondas.getSelectionModel().setAllowsMultipleSelection(false);
+        tblSondas.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
+            switch (event.getCode()){
+                case DOWN -> {
+                    Constants.moveSelectecion(tblSondas, true);
+                    event.consume();
+                }
+                case UP -> {
+                    Constants.moveSelectecion(tblSondas, false);
+                    event.consume();
+                }
+            }
+        });
+
+        scene.getAccelerators().put(new KeyCodeCombination(KeyCode.F, KeyCombination.CONTROL_DOWN), () -> txtBusqueda.requestFocus());
+        scene.getAccelerators().put(new KeyCodeCombination(KeyCode.INSERT), () -> handlebtnAgregarSonda(false));
+        scene.getAccelerators().put(new KeyCodeCombination(KeyCode.T, KeyCombination.CONTROL_DOWN), () -> {
+            if (tblSondas.getItems().isEmpty()) return;
+            tblSondas.getSelectionModel().selectIndex(0);
+            tblSondas.scrollTo(0);
+            tblSondas.requestFocus();
+        });
+
+        scene.getAccelerators().put(new KeyCodeCombination(KeyCode.E, KeyCombination.CONTROL_DOWN), () -> {
+            Sondas selected = tblSondas.getSelectionModel().getSelectedValue();
+            if (selected == null) {
+                new Alert(Alert.AlertType.ERROR, "Seleccione una sonda!").showAndWait();
+                return;
+            }
+            AgregarSondaController controlador = handlebtnAgregarSonda(true);
+            controlador.setUpdateSonda(selected);
+
+        });
+
+        scene.getAccelerators().put(new KeyCodeCombination(KeyCode.DELETE), () -> {
+            Sondas selected = tblSondas.getSelectionModel().getSelectedValue();
+            if (selected == null) {
+                new Alert(Alert.AlertType.ERROR, "Seleccione una sonda!").showAndWait();
+                return;
+            }
+            deleteSelected(selected);
+
+        });
     }
 }

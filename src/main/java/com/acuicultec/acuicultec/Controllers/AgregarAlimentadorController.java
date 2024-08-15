@@ -12,6 +12,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Control;
 import javafx.scene.control.TextFormatter;
 import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyCodeCombination;
 import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
 import javafx.util.StringConverter;
@@ -366,7 +367,6 @@ public class AgregarAlimentadorController implements Initializable {
         initCmbEstanque();
         listaValidacion.add(txtAlimentadorVS);
 
-        //Nombre alimentador validaciom
 
 
         listaValidacion.add(txtMACVS);

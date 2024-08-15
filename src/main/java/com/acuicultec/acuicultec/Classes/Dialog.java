@@ -6,6 +6,9 @@ import io.github.palexdev.materialfx.dialogs.MFXGenericDialogBuilder;
 import io.github.palexdev.materialfx.dialogs.MFXStageDialog;
 import io.github.palexdev.materialfx.enums.ScrimPriority;
 import io.github.palexdev.mfxresources.fonts.MFXFontIcon;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyCodeCombination;
+import javafx.scene.input.KeyCombination;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Modality;
@@ -88,8 +91,6 @@ public class Dialog {
         dialogContent.setHeaderIcon(null);
         dialogContent.setHeaderText(title.isEmpty() ? "" : title);
         convertDialogTo(null, dialogContent);
-
-
     }
 
     /**
@@ -107,13 +108,17 @@ public class Dialog {
     public static void generateDialog(Stage stage, Pane owner, TypeDialog tipo, String text, String title, Runnable callback){
 
         WebView webView = new WebView();
-//        String htmlContent = """
-//            Texto <b>en negritas</b>, <i>en cursiva</i>, <u>subrayado</u>,
-//            y en <span style="color: red;">rojo</span>.
-//            """;
-
+        String contenidoTexto = """
+                  <style>
+                    body {
+                        font-family: 'Segoe UI', sans-serif;
+                                    font-size: 15px;
+                                }
+                            </style>
+                """ + text;
+        webView.getEngine().loadContent(contenidoTexto);
         // Cargar el contenido HTML en el WebView
-        webView.getEngine().loadContent(text);
+        webView.getEngine().loadContent(contenidoTexto);
         StackPane root = new StackPane();
         root.getChildren().add(webView);
 
@@ -133,6 +138,7 @@ public class Dialog {
                 .setScrimOwner(true)
                 .get();
 
+
         dialogContent.addActions(
                 Map.entry(new MFXButton("Confirmar"), event -> {
                     callback.run();
@@ -141,17 +147,14 @@ public class Dialog {
                 Map.entry(new MFXButton("Cancelar"), event -> dialog.close())
         );
 
+        dialog.getScene().getAccelerators().put(new KeyCodeCombination(KeyCode.ENTER), () ->  {
+            callback.run();
+            dialog.close();
+        });
+        dialog.getScene().getAccelerators().put(new KeyCodeCombination(KeyCode.ESCAPE), dialog::close);
         dialogContent.setHeaderText(title);
         dialogContent.getContent().setStyle("-fx-font-size: 14");
-        switch (tipo){
-            case TypeDialog.WARNING -> openWarning(dialogContent, title);
-            case TypeDialog.GENERIC -> openGeneric(dialogContent, title);
-            case TypeDialog.ERROR -> openError(dialogContent, title);
-            case TypeDialog.INFORMATION -> openInfo(dialogContent, title);
-        }
-
-        dialogContent.setMaxSize(300, 200);
-        dialog.showDialog();
+        checkType(tipo, title, dialogContent, dialog);
     }
 
     /**
@@ -211,9 +214,18 @@ public class Dialog {
                     dialog.close();
                 })
         );
+        dialog.getScene().getAccelerators().put(new KeyCodeCombination(KeyCode.ENTER), () ->  {
+            callback.run();
+            dialog.close();
+        });
+        dialog.getScene().getAccelerators().put(new KeyCodeCombination(KeyCode.ESCAPE), dialog::close);
+
 
         dialogContent.setHeaderText(title);
-        dialogContent.getContent().setStyle("-fx-font-size: 14");
+        checkType(tipo, title, dialogContent, dialog);
+    }
+
+    private static void checkType(TypeDialog tipo, String title, MFXGenericDialog dialogContent, MFXStageDialog dialog) {
         switch (tipo){
             case TypeDialog.WARNING -> openWarning(dialogContent, title);
             case TypeDialog.GENERIC -> openGeneric(dialogContent, title);
@@ -222,7 +234,9 @@ public class Dialog {
         }
 
         dialogContent.setMaxSize(300, 200);
+
         dialog.showDialog();
+        dialogContent.requestFocus();
     }
 
 }

@@ -51,7 +51,7 @@
             <Insets left="10.0" right="10.0" />
          </GridPane.margin>
       </MFXComboBox>
-      <MFXButton fx:id="btnAgregarMonitor" onMouseClicked="#handleAddButton" alignment="CENTER" buttonType="RAISED" contentDisplay="CENTER" defaultButton="true" maxWidth="1.7976931348623157E308" minHeight="50.0" prefWidth="200.0" rippleColor="#948b8b" style="-fx-background-color: #0D6EFD;" text="Agregar" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="2">
+      <MFXButton fx:id="btnAgregarMonitor" onAction="#handleAddButton" alignment="CENTER" buttonType="RAISED" contentDisplay="CENTER" defaultButton="true" maxWidth="1.7976931348623157E308" minHeight="50.0" prefWidth="200.0" rippleColor="#948b8b" style="-fx-background-color: #0D6EFD;" text="Agregar" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="2">
          <font>
             <Font name="Calibri Bold" size="14.0" />
          </font>

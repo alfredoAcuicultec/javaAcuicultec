@@ -1,6 +1,8 @@
 package com.acuicultec.acuicultec.Controllers;
 
+import com.acuicultec.acuicultec.Classes.Constants;
 import com.acuicultec.acuicultec.Classes.Dialog;
+import com.acuicultec.acuicultec.Classes.Shorcut;
 import com.acuicultec.acuicultec.MainApplication;
 import com.acuicultec.acuicultec.Models.Alimentadores;
 import com.acuicultec.acuicultec.Models.AlimentadoresDAO;
@@ -20,11 +22,15 @@ import javafx.fxml.Initializable;
 import javafx.geometry.Pos;
 import javafx.scene.Cursor;
 import javafx.scene.Node;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyCodeCombination;
+import javafx.scene.input.KeyCombination;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
@@ -38,7 +44,7 @@ import java.util.ResourceBundle;
  * Controlador para gestionar la vista y las acciones relacionadas con los estanques.
  * Implementa la interfaz `Initializable` para inicializar los componentes de la vista.
  */
-public class EstanquesController implements Initializable {
+public class EstanquesController implements Initializable, Shorcut {
 
     ObservableList<Estanques> obser = FXCollections.observableArrayList();
 
@@ -89,6 +95,24 @@ public class EstanquesController implements Initializable {
     }
 
     /**
+     * Elimina el estanque seleccionado después de confirmar la acción a través de un diálogo.
+     *
+     * @param estanque El objeto `Estanques` que se desea eliminar.
+     */
+    private void deleteSelected(Estanques estanque){
+        Dialog.generateDialog(MainApplication.stage, parentEstanques,
+                Dialog.TypeDialog.WARNING, "¿Estas seguro que desea eliminar el alimentador?\n\n"
+                        + "Nombre: " + estanque.getNombre(), "Confirmar eliminación",
+                () -> {
+                    Boolean isOk = EstanquesDAO.getInstance().delete(estanque);
+                    if (!isOk)
+                        new Alert(Alert.AlertType.ERROR, "Error al eliminar!").showAndWait();
+                    else
+                        loadTableData(txtBusqueda.getText());
+                }
+        );
+    }
+    /**
      * Inicializa la tabla de estanques con las columnas y sus respectivas celdas.
      */
     private void initTable(){
@@ -136,17 +160,7 @@ public class EstanquesController implements Initializable {
 
                     });
                     btnEliminar.setOnMouseClicked(event -> {
-                        Dialog.generateDialog(MainApplication.stage, parentEstanques,
-                                Dialog.TypeDialog.WARNING, "¿Estas seguro que desea eliminar el alimentador?\n\n"
-                                        + "Nombre: " + estanque.getNombre(), "Confirmar eliminación",
-                                () -> {
-                                    Boolean isOk = EstanquesDAO.getInstance().delete(estanque);
-                                    if (!isOk)
-                                        new Alert(Alert.AlertType.ERROR, "Error al eliminar!").showAndWait();
-                                    else
-                                        loadTableData(txtBusqueda.getText());
-                                }
-                        );
+                       deleteSelected(estanque);
                     });
                     return "";
                 });
@@ -224,6 +238,52 @@ public class EstanquesController implements Initializable {
             if (txtBusqueda.getText().isBlank())
                 loadTableData("");
             if (keyEvent.getCode() == KeyCode.ENTER) loadTableData(txtBusqueda.getText());
+        });
+    }
+
+    @Override
+    public void setupShortcuts(Scene scene) {
+        tblEstanques.getSelectionModel().setAllowsMultipleSelection(false);
+        tblEstanques.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
+            switch (event.getCode()){
+                case DOWN -> {
+                    Constants.moveSelectecion(tblEstanques, true);
+                    event.consume();
+                }
+                case UP -> {
+                    Constants.moveSelectecion(tblEstanques, false);
+                    event.consume();
+                }
+            }
+        });
+
+        scene.getAccelerators().put(new KeyCodeCombination(KeyCode.F, KeyCombination.CONTROL_DOWN), () -> txtBusqueda.requestFocus());
+        scene.getAccelerators().put(new KeyCodeCombination(KeyCode.INSERT), () -> handlebtnAgregarEstanque(false));
+        scene.getAccelerators().put(new KeyCodeCombination(KeyCode.T, KeyCombination.CONTROL_DOWN), () -> {
+            if (tblEstanques.getItems().isEmpty()) return;
+            tblEstanques.getSelectionModel().selectIndex(0);
+            tblEstanques.scrollTo(0);
+            tblEstanques.requestFocus();
+        });
+
+        scene.getAccelerators().put(new KeyCodeCombination(KeyCode.E, KeyCombination.CONTROL_DOWN), () -> {
+            Estanques selected = tblEstanques.getSelectionModel().getSelectedValue();
+            if (selected == null) {
+                new Alert(Alert.AlertType.ERROR, "Seleccione un estanque!").showAndWait();
+                return;
+            }
+            AgregarEstanqueController controlador = handlebtnAgregarEstanque(true);
+            controlador.setUpdateEstanque(selected);
+
+        });
+
+        scene.getAccelerators().put(new KeyCodeCombination(KeyCode.DELETE), () -> {
+            Estanques selected = tblEstanques.getSelectionModel().getSelectedValue();
+            if (selected == null) {
+                new Alert(Alert.AlertType.ERROR, "Seleccione un estanque!").showAndWait();
+                return;
+            }
+            deleteSelected(selected);
         });
     }
 }

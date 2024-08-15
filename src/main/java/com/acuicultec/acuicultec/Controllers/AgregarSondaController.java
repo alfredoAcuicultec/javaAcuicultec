@@ -260,10 +260,6 @@ public class AgregarSondaController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
-        btnAgregarSonda.setOnMouseClicked(e -> {
-            handleAddButton();
-        });
-
         ValidationSupport txtMACVS = new ValidationSupport();
         ValidationSupport txtNum = new ValidationSupport();
         txtMACVS.registerValidator(txtMAC, (Validator<String>) (c, value) -> {

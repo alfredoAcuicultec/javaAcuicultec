@@ -1,6 +1,8 @@
 package com.acuicultec.acuicultec.Controllers;
 
+import com.acuicultec.acuicultec.Classes.Constants;
 import com.acuicultec.acuicultec.Classes.Dialog;
+import com.acuicultec.acuicultec.Classes.Shorcut;
 import com.acuicultec.acuicultec.MainApplication;
 import com.acuicultec.acuicultec.Models.Alimentadores;
 import com.acuicultec.acuicultec.Models.AlimentadoresDAO;
@@ -22,10 +24,14 @@ import javafx.fxml.Initializable;
 import javafx.geometry.Pos;
 import javafx.scene.Cursor;
 import javafx.scene.Node;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyCodeCombination;
+import javafx.scene.input.KeyCombination;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.*;
 import javafx.stage.Modality;
 import javafx.stage.WindowEvent;
@@ -38,7 +44,7 @@ import java.util.ResourceBundle;
  * Maneja la adición o modificación de Alimentadores a través de una ventana de diálogo.
  * Proporciona funcionalidad para cargar datos en la tabla, buscar entradas específicas, y realizar acciones como editar o borrar entradas.
  */
-public class AlimentadorController implements Initializable {
+public class AlimentadorController implements Initializable, Shorcut {
 
     ObservableList<Alimentadores> obser = FXCollections.observableArrayList();
 
@@ -91,6 +97,10 @@ public class AlimentadorController implements Initializable {
             loadDataTable(txtBusqueda.getText());
         });
 
+
+        dialog.getScene().getAccelerators().put(new KeyCodeCombination(KeyCode.ESCAPE), dialog::close);
+
+
         dialog.showDialog();
 
         return loader.getController();
@@ -106,6 +116,22 @@ public class AlimentadorController implements Initializable {
         tblAlimentador.setItems(obser);
         lblCantidad.setText(obser.size() + " alimentadores registrados");
 
+    }
+
+
+    private void deleteSelected(Alimentadores alimentador) {
+        Dialog.generateDialog(MainApplication.stage, parentAlimentador,
+                Dialog.TypeDialog.WARNING, "¿Estas seguro que desea eliminar el alimentador?\n\n"
+                        + "Nombre: " + alimentador.getNombre() + "\nMAC: " + alimentador.getMAC(), "Confirmar eliminación",
+                () -> {
+                    Boolean isOk = AlimentadoresDAO.getInstance().delete(alimentador);
+                    if (!isOk)
+                        new Alert(Alert.AlertType.ERROR, "Error al eliminar!").showAndWait();
+                    else
+                        loadDataTable(txtBusqueda.getText());
+
+                }
+        );
     }
 
     /**
@@ -134,18 +160,7 @@ public class AlimentadorController implements Initializable {
 
                     });
                     btnEliminar.setOnMouseClicked(event -> {
-                        Dialog.generateDialog(MainApplication.stage, parentAlimentador,
-                                Dialog.TypeDialog.WARNING, "¿Estas seguro que desea eliminar el alimentador?\n\n"
-                                + "Nombre: " + alimentador.getNombre() + "\nMAC: " + alimentador.getMAC(), "Confirmar eliminación",
-                                () -> {
-                                    Boolean isOk = AlimentadoresDAO.getInstance().delete(alimentador);
-                                    if (!isOk)
-                                        new Alert(Alert.AlertType.ERROR, "Error al eliminar!").showAndWait();
-                                    else
-                                        loadDataTable(txtBusqueda.getText());
-
-                                }
-                        );
+                      deleteSelected(alimentador);
                     });
                     return alimentador.getEmpty();
                 });
@@ -263,6 +278,54 @@ public class AlimentadorController implements Initializable {
     }
 
 
+
+    @Override
+    public void setupShortcuts(Scene scene) {
+        tblAlimentador.getSelectionModel().setAllowsMultipleSelection(false);
+        tblAlimentador.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
+            switch (event.getCode()){
+                case DOWN -> {
+                    Constants.moveSelectecion(tblAlimentador, true);
+                    event.consume();
+                }
+                case UP -> {
+                    Constants.moveSelectecion(tblAlimentador, false);
+                    event.consume();
+                }
+            }
+        });
+
+        scene.getAccelerators().put(new KeyCodeCombination(KeyCode.F, KeyCombination.CONTROL_DOWN), () -> txtBusqueda.requestFocus());
+        scene.getAccelerators().put(new KeyCodeCombination(KeyCode.INSERT), () -> handlebtnAgregarAlimentador(false));
+        scene.getAccelerators().put(new KeyCodeCombination(KeyCode.T, KeyCombination.CONTROL_DOWN), () -> {
+            if (tblAlimentador.getItems().isEmpty()) return;
+            tblAlimentador.getSelectionModel().selectIndex(0);
+            tblAlimentador.scrollTo(0);
+            tblAlimentador.requestFocus();
+        });
+
+        scene.getAccelerators().put(new KeyCodeCombination(KeyCode.E, KeyCombination.CONTROL_DOWN), () -> {
+            Alimentadores selected = tblAlimentador.getSelectionModel().getSelectedValue();
+            if (selected == null) {
+                new Alert(Alert.AlertType.ERROR, "Seleccione un alimentador!").showAndWait();
+                return;
+            }
+            AgregarAlimentadorController controlador = handlebtnAgregarAlimentador(true);
+            controlador.setUpdateAlimentador(selected);
+
+        });
+
+        scene.getAccelerators().put(new KeyCodeCombination(KeyCode.DELETE), () -> {
+            Alimentadores selected = tblAlimentador.getSelectionModel().getSelectedValue();
+            if (selected == null) {
+                new Alert(Alert.AlertType.ERROR, "Seleccione un alimentador!").showAndWait();
+                return;
+            }
+                deleteSelected(selected);
+
+        });
+
+    }
 }
 
 
