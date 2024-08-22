@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane fx:id="parentDashboard" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="1280.0" style="-fx-background-color: #212252;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.acuicultec.acuicultec.Controllers.DashboardController">
+<BorderPane fx:id="parentDashboard" maxHeight="720.0" maxWidth="1280.0" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="1280.0" style="-fx-background-color: #212252;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.acuicultec.acuicultec.Controllers.DashboardController">
    <left>
       <VBox prefHeight="200.0" prefWidth="200.0" spacing="5.0" style="-fx-background-color: #212252;" BorderPane.alignment="CENTER">
          <children>
@@ -123,7 +123,7 @@
       </VBox>
    </left>
    <center>
-      <BorderPane fx:id="pnlContenido" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #fff;" styleClass="rounded-border-pane" stylesheets="@../css/stylesheet.css" BorderPane.alignment="CENTER">
+      <BorderPane fx:id="pnlContenido" maxWidth="1104.0" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #fff;" styleClass="rounded-border-pane" stylesheets="@../css/stylesheet.css" BorderPane.alignment="CENTER">
          <BorderPane.margin>
             <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
          </BorderPane.margin>

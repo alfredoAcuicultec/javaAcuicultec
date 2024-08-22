@@ -36,6 +36,7 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.WindowEvent;
+import javafx.util.Duration;
 
 import java.io.IOException;
 import java.net.URL;
@@ -131,9 +132,9 @@ public class SondasController implements Initializable, Shorcut {
 
         Label s1ColumnHeader = new Label("t");
         Tooltip tooltip = new Tooltip("Temperatura");
+        tooltip.setShowDelay(Duration.millis(1));
         Tooltip.install(s1ColumnHeader, tooltip);
         s1Column.setGraphic(s1ColumnHeader);
-
         s1Column.setRowCellFactory(x -> new MFXTableRowCell<>(Sondas::getS1) {
             @Override
             public void update(Sondas item) {
@@ -150,6 +151,7 @@ public class SondasController implements Initializable, Shorcut {
 
         Label s2ColumnHeader = new Label("O₂D");
         Tooltip tooltips2 = new Tooltip("Oxígeno disuelto");
+        tooltips2.setShowDelay(Duration.millis(1));
         Tooltip.install(s2ColumnHeader, tooltips2);
         s2Column.setGraphic(s2ColumnHeader);
         s2Column.setRowCellFactory(x -> new MFXTableRowCell<>(Sondas::getS2) {
@@ -168,6 +170,7 @@ public class SondasController implements Initializable, Shorcut {
 
         Label s3ColumnHeader = new Label("SO₂");
         Tooltip tooltips3 = new Tooltip("Saturación de oxígeno");
+        tooltips3.setShowDelay(Duration.millis(1));
         Tooltip.install(s3ColumnHeader, tooltips3);
         s3Column.setGraphic(s3ColumnHeader);
         s3Column.setRowCellFactory(x -> new MFXTableRowCell<>(Sondas::getS3) {
@@ -186,6 +189,7 @@ public class SondasController implements Initializable, Shorcut {
 
         Label s4ColumnHeader = new Label("S(‰)");
         Tooltip tooltips4 = new Tooltip("Salinidad");
+        tooltips4.setShowDelay(Duration.millis(1));
         Tooltip.install(s4ColumnHeader, tooltips4);
         s4Column.setGraphic(s4ColumnHeader);
         s4Column.setRowCellFactory(x -> new MFXTableRowCell<>(Sondas::getS4) {
@@ -204,6 +208,7 @@ public class SondasController implements Initializable, Shorcut {
 
         Label s5ColumnHeader = new Label("C");
         Tooltip tooltips5 = new Tooltip("Conductividad");
+        tooltips5.setShowDelay(Duration.millis(1));
         Tooltip.install(s5ColumnHeader, tooltips5);
         s5Column.setGraphic(s5ColumnHeader);
         s5Column.setRowCellFactory(x -> new MFXTableRowCell<>(Sondas::getS5) {
@@ -222,6 +227,7 @@ public class SondasController implements Initializable, Shorcut {
 
         Label s6ColumnHeader = new Label("pH");
         Tooltip tooltips6 = new Tooltip("PH");
+        tooltips6.setShowDelay(Duration.millis(1));
         Tooltip.install(s6ColumnHeader, tooltips6);
         s6Column.setGraphic(s6ColumnHeader);
         s6Column.setRowCellFactory(x -> new MFXTableRowCell<>(Sondas::getS6) {
@@ -240,6 +246,7 @@ public class SondasController implements Initializable, Shorcut {
 
         Label s7ColumnHeader = new Label("OR");
         Tooltip tooltips7 = new Tooltip("ORP");
+        tooltips7.setShowDelay(Duration.millis(1));
         Tooltip.install(s7ColumnHeader, tooltips7);
         s7Column.setGraphic(s7ColumnHeader);
         s7Column.setRowCellFactory(x -> new MFXTableRowCell<>(Sondas::getS7) {
@@ -258,6 +265,7 @@ public class SondasController implements Initializable, Shorcut {
 
         Label s8ColumnHeader = new Label("NH₄⁺");
         Tooltip tooltips8 = new Tooltip("Amonio");
+        tooltips8.setShowDelay(Duration.millis(1));
         Tooltip.install(s8ColumnHeader, tooltips8);
         s8Column.setGraphic(s8ColumnHeader);
         s8Column.setRowCellFactory(x -> new MFXTableRowCell<>(Sondas::getS8) {
@@ -276,6 +284,7 @@ public class SondasController implements Initializable, Shorcut {
 
         Label s9ColumnHeader = new Label("NH₃⁺");
         Tooltip tooltips9 = new Tooltip("Amoniaco");
+        tooltips9.setShowDelay(Duration.millis(1));
         Tooltip.install(s9ColumnHeader, tooltips9);
         s9Column.setGraphic(s9ColumnHeader);
         s9Column.setRowCellFactory(x -> new MFXTableRowCell<>(Sondas::getS9) {
@@ -294,6 +303,7 @@ public class SondasController implements Initializable, Shorcut {
 
         Label s10ColumnHeader = new Label("K⁺");
         Tooltip tooltips10 = new Tooltip("Potasio");
+        tooltips10.setShowDelay(Duration.millis(1));
         Tooltip.install(s10ColumnHeader, tooltips10);
         s10Column.setGraphic(s10ColumnHeader);
         s10Column.setRowCellFactory(x -> new MFXTableRowCell<>(Sondas::getS10) {
@@ -338,28 +348,36 @@ public class SondasController implements Initializable, Shorcut {
             return cell;
         });
 
+        tblSondas.widthProperty().addListener((obs, oldWidth, newWidth) -> {
+            if (parentSondas.getWidth() > 1250){
+                parentSondas.setMinWidth(1104);
+                tblSondas.setMinWidth(1104);
+                var tableColumns = tblSondas.getTableColumns();
+                for (int i = 0; i < tableColumns.size(); i++){
+                    if (i == 1 || i == 3 || i == 14){
+                        tableColumns.get(i).setMinWidth(100);
+                    }else{
+                        tableColumns.get(i).setMinWidth(65);
+                    }
+                }
+
+            }
+        });
 
 
-
-
-//        tblSondas.widthProperty().addListener((obs, oldWidth, newWidth) -> {
-//            double totalWidth = tblSondas.getWidth();
-//            for (var a : tblSondas.getTableColumns()){
-//                a.setPrefWidth(totalWidth * 0.6);
-//            }
-//            accionesColumn.setPrefWidth(totalWidth * 0.7);
-//
-//        });
         tblSondas.getTableColumns().addAll(identificadorColumn, macColumn, numeroColumn, identificaColumn, s1Column, s2Column, s3Column,s4Column, s5Column,s6Column,s7Column,s8Column,s9Column,s10Column, accionesColumn);
         tblSondas.setTableRowFactory(tv -> {
             MFXTableRow<Sondas> row = new MFXTableRow<>(tblSondas, tv);
             row.setPrefHeight(35);
             return row;
         });
+
         tblSondas.autosizeColumnsOnInitialization();
         When.onChanged(tblSondas.itemsProperty())
                 .then((oldValue, newValue) -> tblSondas.autosizeColumns())
                 .listen();
+
+
     }
 
     /**
@@ -371,6 +389,7 @@ public class SondasController implements Initializable, Shorcut {
         obser = SondasDAO.getInstance().getData(cad);
         lblCantidad.setText(obser.size() + " registros obtenidos.");
         tblSondas.setItems(obser);
+
     }
 
     /**
