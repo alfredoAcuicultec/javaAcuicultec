@@ -103,21 +103,22 @@ public class AgregarAlimentadorController implements Initializable {
 //        alimentadores.setIdRutina_hidrofono(1);
         alimentadores.setCapacidad(!txtCapacidad.getText().isBlank() ? txtCapacidad.getText() : txtCapacidad.getPromptText());
 
+        boolean failed = false;
         if (updateAlimentador != null){
             alimentadores.setIdAlimentador(updateAlimentador.getIdAlimentador());
-            if (AlimentadoresDAO.getInstance().update(alimentadores))
+            alimentadores.setIdAlimentador_disp(updateAlimentador.getIdAlimentador_disp());
+            if (AlimentadoresDAO.getInstance().update(alimentadores, txtIdAlimentador.getText().toUpperCase()))
                 System.out.println("Actualizado correctamente");
             else
-                System.out.println("Error al actualizar");
+                failed = true;
         }else{
             if (AlimentadoresDAO.getInstance().insert(alimentadores))
                 System.out.println("Registrado correctamente");
             else
-                System.out.println("Error al registrar");
+                failed = true;
         }
-        Stage stage = (Stage) cmbSuministro.getScene().getWindow();
-
-        stage.close();
+        if(!failed)
+            ((Stage) cmbSuministro.getScene().getWindow()).close();
 
     }
 

@@ -1,16 +1,25 @@
 package com.acuicultec.acuicultec.Classes;
 
 
+import com.acuicultec.acuicultec.Controllers.DashboardController;
+import com.acuicultec.acuicultec.MainApplication;
 import io.github.palexdev.materialfx.controls.MFXTableView;
 import io.github.palexdev.materialfx.controls.MFXTextField;
+import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.control.TextFormatter;
+import javafx.util.Duration;
 import javafx.util.converter.DefaultStringConverter;
+import lombok.Getter;
+import lombok.Setter;
+import org.controlsfx.control.Notifications;
 
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.Properties;
+import java.util.function.Consumer;
 import java.util.function.UnaryOperator;
 
 /**
@@ -20,12 +29,19 @@ import java.util.function.UnaryOperator;
  */
 public class Constants {
     public static boolean debug = true;
+    @Getter
+    private static boolean onlyLocal = false;
 
+    public static void setOnlyLocal(boolean data){
+        onlyLocal = data;
+        DashboardController.cbOnlyLocalStatic.setSelected(data);
+        generarNotificacion("Cambios en WEB", !data ? "Los cambios se realizarán tambien en la nube" : "Los cambios solo se haran en local\nSe generará un log de las transacciones", 5).showInformation();
+    }
     /**
      * Obtiene la informacion del archivo <code>config.properties</code> que está relacionado a la conexion de la BD
      * @return retorna la clase Properties con los valores almacenados
      */
-    public static Properties getProperties()  {
+    public static Properties getProperties() {
         Properties properties = new Properties();
         var path = Paths.get("config.properties");
         try {
@@ -53,7 +69,7 @@ public class Constants {
      * @param username usuario de inicio de sesion
      * @param password contraseña para el inicio de sesion
      */
-    public static void updateCredentials(String username, String password){
+    public static void updateCredentials(String username, String password) {
         Properties props = getProperties();
         props.setProperty("database.username", username);
         props.setProperty("database.password", password);
@@ -69,7 +85,7 @@ public class Constants {
     /**
      * Elimina las credenciales almacenadas (al estar destildado la opcion <code>Recuerdame</code>)
      */
-    public static void deleteCredentials(){
+    public static void deleteCredentials() {
         Properties props = getProperties();
         props.remove("database.username");
         props.remove("database.password");
@@ -85,9 +101,9 @@ public class Constants {
     /**
      * Busca la clase enum dependiendo del texto proporcionado
      * @param enumClass Clase super del enum
-     * @param name texto a buscar en la clase enum
+     * @param name      texto a buscar en la clase enum
+     * @param <T>       cualquier clase de tipo Enum
      * @return retona si se encuentra o nó
-     * @param <T> cualquier clase de tipo Enum
      */
     public static <T extends Enum<T>> T fromString(Class<T> enumClass, String name) {
         try {
@@ -101,7 +117,7 @@ public class Constants {
      * Mascara para solo permitir desde <code>[a-fA-F0-9]* </code>, util para MAC
      * @param control
      */
-    public static void formatMAC(MFXTextField control){
+    public static void formatMAC(MFXTextField control) {
 
         UnaryOperator<TextFormatter.Change> filter = change -> {
             String newText = change.getControlNewText();
@@ -119,7 +135,7 @@ public class Constants {
      * Solo permitir introducir números en <code>MFXTextField</code>
      * @param texfield campo que quieres aplicar la mascara
      */
-    public static void formatOnlyNumber(MFXTextField texfield){
+    public static void formatOnlyNumber(MFXTextField texfield) {
         TextFormatter<String> formatter = new TextFormatter<>(change -> {
             String newText = change.getControlNewText();
             if (newText.matches("\\d*")) {
@@ -131,18 +147,56 @@ public class Constants {
     }
 
 
-    public static void moveSelectecion(MFXTableView<?> tabla, boolean next){
+    public static void moveSelectecion(MFXTableView<?> tabla, boolean next) {
         var selection = tabla.getSelectionModel().getSelection();
         if (selection == null) return;
 
         int actualIndex = selection.keySet().iterator().next();
-        if (next) actualIndex+=1;
-        else actualIndex-=1;
+        if (next) actualIndex += 1;
+        else actualIndex -= 1;
         if (actualIndex < 0 || actualIndex >= tabla.getItems().size()) return;
         tabla.getSelectionModel().selectIndex(actualIndex);
         tabla.scrollTo(actualIndex);
         tabla.requestFocus();
     }
+
+    public static Notifications generarNotificacion(String title, String text, Node graphic, int duration, Pos position, Consumer<String> onAction){
+        return Notifications.create()
+                .title(title)
+                .text(text)
+                .graphic(graphic)
+                .hideAfter(Duration.seconds(duration))
+                .owner(MainApplication.stage)
+                .position(position)
+                .onAction(e -> onAction.accept("hola"))
+                .threshold(5,
+                        Notifications.create().title("Threshold Notification"));
+    }
+    public static Notifications generarNotificacion(String title, String text, int duration){
+        return Notifications.create()
+                .title(title)
+                .text(text)
+                .graphic(null)
+                .hideAfter(Duration.seconds(duration))
+                .owner(MainApplication.stage)
+                .position(Pos.BOTTOM_RIGHT)
+                .threshold(5,
+                        Notifications.create().title("Threshold Notification"));
+    }
+
+    public static Notifications generarNotificacion(String title, String text, int duration,  Consumer<String> onAction){
+        return Notifications.create()
+                .title(title)
+                .text(text)
+                .graphic(null)
+                .hideAfter(Duration.seconds(duration))
+                .owner(MainApplication.stage)
+                .position(Pos.BOTTOM_RIGHT)
+                .onAction(e -> onAction.accept("OK"))
+                .threshold(5,
+                        Notifications.create().title("Threshold Notification"));
+    }
+
 }
 
 

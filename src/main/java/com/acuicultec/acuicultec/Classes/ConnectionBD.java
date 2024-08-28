@@ -1,8 +1,12 @@
 package com.acuicultec.acuicultec.Classes;
+import com.acuicultec.acuicultec.Controllers.DashboardController;
+import javafx.geometry.Pos;
 import lombok.Getter;
+import org.controlsfx.control.Notifications;
 
+import java.math.BigDecimal;
 import java.sql.*;
-import java.util.Properties;
+import java.util.*;
 
 import static javax.swing.JOptionPane.showMessageDialog;
 /**
@@ -11,8 +15,10 @@ import static javax.swing.JOptionPane.showMessageDialog;
  */
 public class ConnectionBD {
 
-    @Getter
+
     private static Connection conexion;
+
+    private static Connection conexionCloud;
 
     public static Connection getConexion(String user, String passwd){
         if (conexion == null){
@@ -20,7 +26,28 @@ public class ConnectionBD {
         }
         return conexion;
     }
+    public static Connection getConexion(){
+        if (conexion == null){
+            conexion = getConnection("", "");
+        }
+        return conexion;
+    }
 
+    public static Connection getConexionCloud() {
+        try {
+            if (conexionCloud == null || !conexionCloud.isValid(2)){
+                conexionCloud = getConnectionCloud();
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        if (conexionCloud == null)
+            Constants.generarNotificacion("Problema con conexion remota",
+                    "No se pudo establecer conexion al servidor remoto\nPresioname si deseas hacer solo cambios en local", 5, event -> {
+                        Constants.setOnlyLocal(true);
+                    }).showError();
+        return conexionCloud;
+    }
 
     /**
      * Obtener la conexion a la BD con usuario y password personalizados
@@ -33,12 +60,37 @@ public class ConnectionBD {
             Properties props = Constants.getProperties();
             var host = props.getProperty("database.host", "localhost");
             var port = props.getProperty("database.port", "3306");
+            user = user.isBlank() ? props.getProperty("database.username", "root") : user;
+            passwd = passwd.isBlank() ? props.getProperty("database.password", "1234") : passwd;
             Class.forName("com.mysql.cj.jdbc.Driver");
-            return DriverManager.getConnection("jdbc:mysql://" + host + ":" + port + "/katanabd" , user, passwd);
+            Connection conexion = DriverManager.getConnection("jdbc:mysql://" + host + ":" + port + "/katanabd" , user, passwd);
+
+            conexion.setAutoCommit(false);
+            return conexion;
         } catch (ClassNotFoundException e) {
             System.out.println("No se pudo cargar el driver de MySQL");
         } catch (SQLException e) {
             System.out.println("Error al conectar con la base de datos");
+        }
+        return null;
+    }
+
+    private static Connection getConnectionCloud(){
+        try(ResultSet rs = Consulta("SELECT * from acceso where codigobd is not null")) {
+            if(!rs.next()){
+                Constants.generarNotificacion("Advertencia", "Base de datos web no registrada", null,
+                        5, Pos.BOTTOM_RIGHT, cadena -> System.out.println("OK")).showWarning();
+                return null;
+            }
+            String nombre = rs.getString("codigobd");
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            Connection conexion = DriverManager.getConnection("jdbc:mysql://40.76.137.147:3306/acuicul1_sqbd_ktn_" + nombre , "SAC-ACUICULTEC", "Acuicultec03.");
+            conexion.setAutoCommit(false);
+            return conexion;
+        } catch (ClassNotFoundException e) {
+            System.out.println("No se pudo cargar el driver de MySQL");
+        } catch (SQLException e) {
+            System.out.println("Error al conectar con la base de datos, " + e.getMessage());
         }
         return null;
     }
@@ -59,5 +111,61 @@ public class ConnectionBD {
         return rs;
     }
 
+    public static boolean executeUpdate(Connection[] connections, String sql, Object[] parameters) throws SQLException {
+
+        if (Constants.isOnlyLocal()){
+            System.out.println("Solo local");
+            connections = new Connection[]{connections[0]};
+        }
+
+        if (!Arrays.stream(connections).allMatch(Objects::nonNull)) {
+            Connection[] finalConnections = connections;
+            Constants.generarNotificacion("Conexion a BD WEB", "No se pudo establecer conexion con la base de datos web" +
+                    "\nPresioname para reintentarlo", 6, ed -> {
+                finalConnections[1] = getConnectionCloud();
+                try {
+                    executeUpdate(finalConnections, sql, parameters);
+                } catch (SQLException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+            return false;
+        }
+        int okResult = 0;
+        for (int i = 0; i < connections.length; i++){
+            try (PreparedStatement preparedStatement = connections[i].prepareStatement(sql)) {
+                for (int j = 0; j < parameters.length; j++) {
+                    preparedStatement.setObject(j + 1, parameters[j]);
+                }
+                if (preparedStatement.executeUpdate() > 0)
+                    okResult++;
+
+               if (connections.length == 1 && okResult == 1) { // solo local
+                    String query = preparedStatement.toString();
+                    String cleanedQuery = query.substring(query.indexOf(": ") + 2);
+                    Log.getInstance().write(cleanedQuery);
+                    System.out.println("Log actualizado");
+                    connections[0].commit();
+                } else if (i == 1 && okResult == 2){
+                   System.out.println("Ok, commit");
+                    connections[0].commit();
+                    connections[1].commit();
+
+                }
+            } catch (SQLException e) {
+                try {
+                    // Si ocurre una excepción, se hace rollback en ambas conexiones
+                    connections[0].rollback();
+                    connections[1].rollback();
+                    System.out.println("Transacción fallida, se realizó rollback en ambas bases de datos, " + e.getMessage());
+                } catch (SQLException rollbackEx) {
+                    rollbackEx.printStackTrace();
+                }
+                return false;
+            }
+            System.out.println();
+        }
+        return true;
+    }
 
 }

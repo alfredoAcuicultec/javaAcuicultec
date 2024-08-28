@@ -1,9 +1,14 @@
 package com.acuicultec.acuicultec.Controllers;
 
+import com.acuicultec.acuicultec.Classes.ConnectionBD;
+import com.acuicultec.acuicultec.Classes.Constants;
 import com.acuicultec.acuicultec.Classes.Shorcut;
 import com.acuicultec.acuicultec.MainApplication;
 import com.sun.tools.javac.Main;
+import io.github.palexdev.materialfx.controls.MFXCheckbox;
 import io.github.palexdev.materialfx.controls.MFXRectangleToggleNode;
+import io.github.palexdev.materialfx.controls.MFXToggleButton;
+import javafx.application.Platform;
 import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -12,26 +17,47 @@ import javafx.scene.Scene;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.Background;
 import javafx.scene.layout.BorderPane;
+import lombok.Getter;
 
+
+import java.awt.*;
+import java.io.File;
 import java.io.IOException;
+import java.net.ConnectException;
 import java.net.URL;
 import java.util.ResourceBundle;
+import java.util.Timer;
+import java.util.TimerTask;
 
 /**
  * Clase controladora para la vista del panel de control.
  * Maneja la inicialización de la vista del tablero y las acciones desencadenadas por varios botones.
  * Responsable de cargar diferentes archivos FXML en el panel de contenido principal en función de los clics en los botones.
  */
+
 public class DashboardController implements Initializable {
+
     @FXML
     private BorderPane pnlContenido;
+    
+    @FXML
+    private MFXCheckbox cbOnlyLocal;
+
+    public static MFXCheckbox cbOnlyLocalStatic;
+    
+    @FXML
+    private void onHandleOnlyLocal(){
+        Constants.setOnlyLocal(cbOnlyLocal.isSelected());
+    }
 
     @FXML
     private void handleButtonMaximize(){
         MainApplication.stage.setMaximized(!MainApplication.stage.isMaximized());
     }
 
+    @FXML private MFXRectangleToggleNode btnAlimentadores;
     @FXML
     private void handleExit(){
         MainApplication.stage.close();
@@ -41,6 +67,18 @@ public class DashboardController implements Initializable {
         loadFXML("alimentador.fxml");
     }
 
+    @FXML
+    private void onHandleAbrirTransacciones() throws IOException {
+        String currentDir = System.getProperty("user.dir");
+        Desktop desktop = Desktop.getDesktop();
+        File dir = new File(currentDir + "/logs");
+        if (dir.exists()) {
+            desktop.open(dir);
+        } else {
+            dir.mkdirs();
+            System.out.println("El directorio no existe.");
+        }
+    }
     @FXML
     private void handleButtonEstanquesClick(){
         loadFXML("estanques.fxml");
@@ -72,7 +110,18 @@ public class DashboardController implements Initializable {
                 case DIGIT5 -> handleButtonClasificacionClick();
             }
         });
+        new Timer().schedule(new TimerTask() {
+            @Override
+            public void run() {
+                Platform.runLater(() -> {
+                    cbOnlyLocalStatic = cbOnlyLocal;
+                    ConnectionBD.getConexionCloud();
+                    handleButtonAlimentadoresClick();
+                });
+            }
+        }, 500);
     }
+
 
 
     /**
@@ -89,8 +138,8 @@ public class DashboardController implements Initializable {
             }
             pnlContenido.getChildren().clear();
             pnlContenido.setCenter(newPane);
-            Object controller = loader.getController();
 
+            Object controller = loader.getController();
             if (controller instanceof Shorcut) {
                 ((Shorcut) controller).setupShortcuts(pnlContenido.getScene());
             }
