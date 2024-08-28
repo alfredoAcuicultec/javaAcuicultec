@@ -252,7 +252,7 @@ public class SondasDAO implements CRUD<Sondas> {
                             newIdHex,
                             data.getMac(),
                             newIdHex,
-                            newIdHex,
+                            data.getMac(),
                             data.getS1(),
                             data.getS2(),
                             data.getS3(),
