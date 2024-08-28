@@ -41,33 +41,17 @@
             <Insets left="10.0" right="10.0" />
          </GridPane.margin>
       </MFXTextField>
-      <MFXTextField fx:id="txtNumero" floatingText="Numero" maxWidth="1.7976931348623157E308" promptText="001" textLimit="3" GridPane.columnIndex="2">
-         <font>
-            <Font name="Segoe UI" size="12.0" />
-         </font>
-         <GridPane.margin>
-            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-         </GridPane.margin>
-      </MFXTextField>
-      <MFXTextField fx:id="txtID" floatingText="Identificador" maxWidth="1.7976931348623157E308" promptText="ABD3CCDF" textLimit="14" GridPane.rowIndex="1">
-         <font>
-            <Font name="Segoe UI" size="12.0" />
-         </font>
-         <GridPane.margin>
-            <Insets left="10.0" right="10.0" />
-         </GridPane.margin>
-      </MFXTextField>
-      <MFXComboBox fx:id="cmbEstanque" allowEdit="true" floatingText="Estanque" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="1">
+      <MFXComboBox fx:id="cmbEstanque" allowEdit="true" floatingText="Estanque" maxWidth="1.7976931348623157E308" GridPane.rowIndex="1">
          <GridPane.margin>
             <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
          </GridPane.margin>
       </MFXComboBox>
-      <MFXComboBox fx:id="cmbMonitor" allowEdit="true" floatingText="Monitor" maxWidth="1.7976931348623157E308" GridPane.columnIndex="2" GridPane.rowIndex="1">
+      <MFXComboBox fx:id="cmbMonitor" allowEdit="true" floatingText="Monitor" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="1">
          <GridPane.margin>
             <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
          </GridPane.margin>
       </MFXComboBox>
-      <FlowPane alignment="BASELINE_LEFT" columnHalignment="CENTER" prefHeight="200.0" prefWidth="200.0" GridPane.columnSpan="3" GridPane.rowIndex="2">
+      <FlowPane alignment="CENTER_LEFT" columnHalignment="CENTER" prefWidth="200.0" GridPane.columnSpan="2" GridPane.rowIndex="2" GridPane.rowSpan="2">
          <children>
             <MFXCheckbox fx:id="cbTemperatura" gap="3.0" graphicTextGap="2.0" text="Temperatura">
                <FlowPane.margin>
@@ -114,7 +98,7 @@
             <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
          </GridPane.margin>
       </FlowPane>
-      <MFXButton fx:id="btnAgregarSonda" onAction="#handleAddButton" alignment="CENTER" buttonType="RAISED" contentDisplay="CENTER" defaultButton="true" maxWidth="1.7976931348623157E308" minHeight="50.0" prefWidth="200.0" rippleColor="#948b8b" style="-fx-background-color: #0D6EFD;" text="Agregar" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="3">
+      <MFXButton fx:id="btnAgregarSonda" alignment="CENTER" buttonType="RAISED" contentDisplay="CENTER" defaultButton="true" maxWidth="1.7976931348623157E308" minHeight="50.0" onAction="#handleAddButton" prefWidth="200.0" rippleColor="#948b8b" style="-fx-background-color: #0D6EFD;" text="Agregar" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="3">
          <font>
             <Font name="Calibri Bold" size="14.0" />
          </font>

@@ -184,8 +184,8 @@ public class SondasDAO implements CRUD<Sondas> {
                     new Object[]{
                             data.getIdsonda_disp(),
                             data.getMac(),
-                            data.getNumero(),
-                            data.getIdentificador(),
+                            data.getIdsonda_disp(),
+                            data.getIdsonda_disp(),
                             data.getS1(),
                             data.getS2(),
                             data.getS3(),
@@ -251,8 +251,8 @@ public class SondasDAO implements CRUD<Sondas> {
                     new Object[]{
                             newIdHex,
                             data.getMac(),
-                            data.getNumero(),
-                            data.getIdentificador(),
+                            newIdHex,
+                            newIdHex,
                             data.getS1(),
                             data.getS2(),
                             data.getS3(),

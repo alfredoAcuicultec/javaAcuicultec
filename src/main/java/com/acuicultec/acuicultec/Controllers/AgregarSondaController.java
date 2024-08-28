@@ -39,8 +39,6 @@ public class AgregarSondaController implements Initializable {
 
     @FXML private MFXTextField txtIDSonda;
     @FXML private MFXTextField txtMAC;
-    @FXML private MFXTextField txtNumero;
-    @FXML private MFXTextField txtID;
     @FXML private MFXComboBox<Estanques> cmbEstanque;
     @FXML private MFXComboBox<Monitores> cmbMonitor;
     @FXML private MFXCheckbox cbTemperatura;
@@ -65,8 +63,6 @@ public class AgregarSondaController implements Initializable {
         this.updateSonda = sonda;
         txtIDSonda.setText(sonda.getIdsonda_disp());
         txtMAC.setText(sonda.getMac());
-        txtNumero.setText(sonda.getNumero());
-        txtID.setText(sonda.getIdentificador());
         cbTemperatura.setSelected(sonda.getS1() == 1);
         cbOxigeno.setSelected(sonda.getS2() == 1);
         cbSaturacion.setSelected(sonda.getS3() == 1);
@@ -100,8 +96,6 @@ public class AgregarSondaController implements Initializable {
 
         sonda.setIdsonda_disp(!txtIDSonda.getText().isBlank() ? txtIDSonda.getText() : txtIDSonda.getPromptText());
         sonda.setMac(!txtMAC.getText().isBlank() ? txtMAC.getText() : txtMAC.getPromptText());
-        sonda.setNumero(!txtNumero.getText().isBlank() ? txtNumero.getText() : txtNumero.getPromptText());
-        sonda.setIdentificador(!txtID.getText().isBlank() ? txtID.getText() : txtID.getPromptText());
         sonda.setS1(cbTemperatura.isSelected() ? 1 : 0);
         sonda.setS2(cbOxigeno.isSelected() ? 1 : 0);
         sonda.setS3(cbSaturacion.isSelected() ? 1 : 0);
@@ -262,7 +256,9 @@ public class AgregarSondaController implements Initializable {
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
         ValidationSupport txtMACVS = new ValidationSupport();
-        ValidationSupport txtNum = new ValidationSupport();
+        ValidationSupport txtIDS = new ValidationSupport();
+        obser.clear();
+        obser.setAll(SondasDAO.getInstance().getData(""));
         txtMACVS.registerValidator(txtMAC, (Validator<String>) (c, value) -> {
             if (value.isBlank())
                 value = ((MFXTextField) c).getPromptText();
@@ -274,21 +270,21 @@ public class AgregarSondaController implements Initializable {
             return ValidationResult.fromErrorIf(c, "Esta MAC ya existe", encontrado);
         });
 
-        txtNum.registerValidator(txtNumero, (Validator<String>) (c, value) -> {
+        txtIDS.registerValidator(txtIDSonda, (Validator<String>) (c, value) -> {
             if (value.isBlank())
                 value = ((MFXTextField) c).getPromptText();
             String finalValue = value;
-            boolean encontrado = obser.stream().anyMatch(x -> x.getNumero().equalsIgnoreCase(finalValue));
-            if (encontrado && updateSonda != null && updateSonda.getNumero().equalsIgnoreCase(finalValue)){
+            boolean encontrado = obser.stream().anyMatch(x -> x.getIdsonda_disp().equalsIgnoreCase(finalValue));
+            if (encontrado && updateSonda != null && updateSonda.getIdsonda_disp().equalsIgnoreCase(finalValue)){
                 encontrado = false;
             }
-            return ValidationResult.fromErrorIf(c, "Esta MAC ya existe", encontrado);
+            return ValidationResult.fromErrorIf(c, "Esta ID ya existe", encontrado);
         });
-
+    listaValidacion.add(txtIDS);
+    listaValidacion.add(txtMACVS);
 
         initCmbEstanque();
         initCmbMonitor();
-        Constants.formatMAC(txtNumero);
         Constants.formatMAC(txtMAC);
         Constants.formatMAC(txtIDSonda);
 
