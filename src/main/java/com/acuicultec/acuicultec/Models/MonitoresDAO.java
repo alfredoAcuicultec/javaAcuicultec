@@ -119,7 +119,7 @@ public class MonitoresDAO implements CRUD<Monitores> {
                             data.getPanel(),
                             data.getBateria(),
                             data.getEstado().name()
-                    }
+                    }, true
             );
         }catch (SQLException e){
             System.out.println("Error insert monitores " + e.getMessage());
@@ -162,7 +162,7 @@ public class MonitoresDAO implements CRUD<Monitores> {
                             data.getBateria(),
                             data.getEstado().name(),
                             data.getIdMonitor_disp()
-                    }
+                    }, true
             );
 
         }catch (SQLException e){
@@ -189,7 +189,7 @@ public class MonitoresDAO implements CRUD<Monitores> {
             return  ConnectionBD.executeUpdate(new Connection[]{ConnectionBD.getConexion(), ConnectionBD.getConexionCloud()}, sql,
                     new Object[]{
                             data.getIdMonitor_disp()
-                    }
+                    }, true
             );
         }catch (SQLException e){
             System.out.println("Error delete monitores " + e.getMessage());

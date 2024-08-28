@@ -6,6 +6,8 @@ import com.acuicultec.acuicultec.Classes.Shorcut;
 import com.acuicultec.acuicultec.MainApplication;
 import com.acuicultec.acuicultec.Models.Alimentadores;
 import com.acuicultec.acuicultec.Models.AlimentadoresDAO;
+import com.acuicultec.acuicultec.Models.Alimento;
+import com.acuicultec.acuicultec.Models.AlimentoDAO;
 import io.github.palexdev.materialfx.controls.*;
 import io.github.palexdev.materialfx.controls.cell.MFXTableRowCell;
 import io.github.palexdev.materialfx.dialogs.MFXGenericDialog;
@@ -127,8 +129,12 @@ public class AlimentadorController implements Initializable, Shorcut {
                     Boolean isOk = AlimentadoresDAO.getInstance().delete(alimentador);
                     if (!isOk)
                         new Alert(Alert.AlertType.ERROR, "Error al eliminar!").showAndWait();
-                    else
+                    else {
                         loadDataTable(txtBusqueda.getText());
+                        Alimento alimento = new Alimento();
+                        alimento.setIdAlimento(alimentador.getIdAlimento());
+                        AlimentoDAO.getInstance().delete(alimento);
+                    }
 
                 }
         );

@@ -177,7 +177,7 @@ public class EstanquesDAO implements CRUD<Estanques> {
                             (data.getIdClasificacion5() == 0  ? null : data.getIdClasificacion5()),
                             data.getTipo().name(),
                             data.getHectarea()
-                    });
+                    }, true);
         }catch (SQLException e){
             System.out.print("Error insert Estanques, " + e.getMessage());
             return false;
@@ -237,7 +237,7 @@ public class EstanquesDAO implements CRUD<Estanques> {
                             data.getTipo().name(),
                             data.getHectarea(),
                             data.getIdEstanque()
-                    });
+                    }, true);
         }catch (SQLException e){
             System.out.printf("Error update Estanques, " + e.getMessage());
             return null;
@@ -261,7 +261,7 @@ public class EstanquesDAO implements CRUD<Estanques> {
             return  ConnectionBD.executeUpdate(new Connection[]{ConnectionBD.getConexion(), ConnectionBD.getConexionCloud()}, sql,
                     new Object[]{
                             data.getIdEstanque()
-                    });
+                    }, true);
         }catch (SQLException e){
             System.out.printf("Error delete Estanques, " + e.getMessage());
             return false;

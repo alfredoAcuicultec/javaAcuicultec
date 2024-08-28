@@ -198,7 +198,7 @@ public class SondasDAO implements CRUD<Sondas> {
                             data.getS10(),
                             data.getIdEstanque(),
                             (data.getIdMonitor() == 0 ? null : data.getIdMonitor())
-                    });
+                    }, true);
         }catch (SQLException e){
             System.out.println("Error insert monitores " + e.getMessage());
             return Boolean.FALSE;
@@ -266,7 +266,7 @@ public class SondasDAO implements CRUD<Sondas> {
                             data.getIdEstanque(),
                             (data.getIdMonitor() == 0 ? null : data.getIdMonitor()),
                             data.getIdsonda_disp()
-                    });
+                    }, true);
         }catch (SQLException e){
             System.out.println("Error update sondas " + e.getMessage());
             return false;
@@ -290,7 +290,7 @@ public class SondasDAO implements CRUD<Sondas> {
             return  ConnectionBD.executeUpdate(new Connection[]{ConnectionBD.getConexion(), ConnectionBD.getConexionCloud()}, sql,
                     new Object[]{
                             data.getIdsonda_disp()
-                    });
+                    }, true);
         }catch (SQLException e){
             System.out.println("Error delete sonda " + e.getMessage());
             return false;

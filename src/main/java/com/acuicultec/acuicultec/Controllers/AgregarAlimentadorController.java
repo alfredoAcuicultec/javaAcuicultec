@@ -107,18 +107,18 @@ public class AgregarAlimentadorController implements Initializable {
         if (updateAlimentador != null){
             alimentadores.setIdAlimentador(updateAlimentador.getIdAlimentador());
             alimentadores.setIdAlimentador_disp(updateAlimentador.getIdAlimentador_disp());
-            if (AlimentadoresDAO.getInstance().update(alimentadores, txtIdAlimentador.getText().toUpperCase()))
-                System.out.println("Actualizado correctamente");
-            else
+            if (!AlimentadoresDAO.getInstance().update(alimentadores, txtIdAlimentador.getText().toUpperCase()))
                 failed = true;
         }else{
-            if (AlimentadoresDAO.getInstance().insert(alimentadores))
-                System.out.println("Registrado correctamente");
-            else
+            if (!AlimentadoresDAO.getInstance().insert(alimentadores))
                 failed = true;
         }
-        if(!failed)
+        if(!failed) {
             ((Stage) cmbSuministro.getScene().getWindow()).close();
+            Constants.generarNotificacion("OK", "Accion realizada correctamente", 2).showInformation();
+        }else{
+            Constants.generarNotificacion("Error", "La accion no se pudo completar correctamente", 3).showWarning();
+        }
 
     }
 

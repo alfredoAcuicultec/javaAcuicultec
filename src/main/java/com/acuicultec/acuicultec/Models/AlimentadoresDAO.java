@@ -11,6 +11,8 @@ import com.acuicultec.acuicultec.Classes.Constants;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
+import static com.acuicultec.acuicultec.Classes.Constants.*;
+
 /**
  * La clase `AlimentadoresDAO` implementa la interfaz `CRUD` para gestionar
  * las operaciones de base de datos relacionadas con la entidad `Alimentadores`.
@@ -48,6 +50,7 @@ public class AlimentadoresDAO implements CRUD<Alimentadores> {
                 alimentador.setIdAlimentador(rs.getInt(1));
                 alimentador.setIdEstanque(rs.getInt("idestanque"));
                 alimentador.setIdAlimentador_disp(rs.getString("idalimentador_disp"));
+                alimentador.setIdAlimento(rs.getInt("idalimento"));
                 alimentador.setNombre(rs.getString("nombre"));
                 alimentador.setCapacidad(rs.getString("capacidad"));
                 alimentador.setBateria(rs.getString("bateria"));
@@ -57,12 +60,12 @@ public class AlimentadoresDAO implements CRUD<Alimentadores> {
                 alimentador.setMotor1(rs.getString("motor1"));
                 alimentador.setMotor2(rs.getString("motor2"));
                 alimentador.setMAC(rs.getString("mac"));
-                alimentador.setEstado(Constants.fromString(Alimentadores.EstadoAlimentador.class, rs.getString("estado")));
-                alimentador.setTipo(Constants.fromString(Alimentadores.TipoAlimentador.class, rs.getString("tipo")));
-                alimentador.setTipo_rutina(Constants.fromString(Alimentadores.TipoRutinaAlimentador.class, rs.getString("tipo_rutina")));
+                alimentador.setEstado(fromString(Alimentadores.EstadoAlimentador.class, rs.getString("estado")));
+                alimentador.setTipo(fromString(Alimentadores.TipoAlimentador.class, rs.getString("tipo")));
+                alimentador.setTipo_rutina(fromString(Alimentadores.TipoRutinaAlimentador.class, rs.getString("tipo_rutina")));
                 alimentador.setIdMonitor(rs.getInt("idmonitor"));
                 alimentador.setIdentificador(rs.getString("identificador"));
-                alimentador.setSumunistro_electronico(Constants.fromString(Alimentadores.SuministroElectronicoAlimentador.class,rs.getString("suministro_electrico")));
+                alimentador.setSumunistro_electronico(fromString(Alimentadores.SuministroElectronicoAlimentador.class,rs.getString("suministro_electrico")));
                 alimentador.setFecha_hora_alimentador(rs.getTimestamp("fecha_hora_alimentador"));
                 alimentador.setUltima_act_hora_alimentador(rs.getTimestamp("ultima_act_hora_alimentador"));
                 alimentador.setUltima_act_firmware_alimentador(rs.getTimestamp("ultima_act_firmware_alimentador"));
@@ -93,6 +96,7 @@ public class AlimentadoresDAO implements CRUD<Alimentadores> {
                 alimentador.setIdAlimentador(rs.getInt(1));
                 alimentador.setIdEstanque(rs.getInt("idestanque"));
                 alimentador.setIdAlimentador_disp(rs.getString("idalimentador_disp"));
+                alimentador.setIdAlimento(rs.getInt("idalimento"));
                 alimentador.setNombre(rs.getString("nombre"));
                 alimentador.setCapacidad(rs.getString("capacidad"));
                 alimentador.setBateria(rs.getString("bateria"));
@@ -102,12 +106,12 @@ public class AlimentadoresDAO implements CRUD<Alimentadores> {
                 alimentador.setMotor1(rs.getString("motor1"));
                 alimentador.setMotor2(rs.getString("motor2"));
                 alimentador.setMAC(rs.getString("mac"));
-                alimentador.setEstado(Constants.fromString(Alimentadores.EstadoAlimentador.class, rs.getString("estado")));
-                alimentador.setTipo(Constants.fromString(Alimentadores.TipoAlimentador.class, rs.getString("tipo")));
-                alimentador.setTipo_rutina(Constants.fromString(Alimentadores.TipoRutinaAlimentador.class, rs.getString("tipo_rutina")));
+                alimentador.setEstado(fromString(Alimentadores.EstadoAlimentador.class, rs.getString("estado")));
+                alimentador.setTipo(fromString(Alimentadores.TipoAlimentador.class, rs.getString("tipo")));
+                alimentador.setTipo_rutina(fromString(Alimentadores.TipoRutinaAlimentador.class, rs.getString("tipo_rutina")));
                 alimentador.setIdMonitor(rs.getInt("idmonitor"));
                 alimentador.setIdentificador(rs.getString("identificador"));
-                alimentador.setSumunistro_electronico(Constants.fromString(Alimentadores.SuministroElectronicoAlimentador.class,rs.getString("suministro_electrico")));
+                alimentador.setSumunistro_electronico(fromString(Alimentadores.SuministroElectronicoAlimentador.class,rs.getString("suministro_electrico")));
                 alimentador.setFecha_hora_alimentador(rs.getTimestamp("fecha_hora_alimentador"));
                 alimentador.setUltima_act_hora_alimentador(rs.getTimestamp("ultima_act_hora_alimentador"));
                 alimentador.setUltima_act_firmware_alimentador(rs.getTimestamp("ultima_act_firmware_alimentador"));
@@ -165,6 +169,12 @@ public class AlimentadoresDAO implements CRUD<Alimentadores> {
 //            preparedStatement.setNull(24, Types.INTEGER);
 ////            preparedStatement.setInt(24, data.getIdRutina_hidrofono());
 
+
+            if (!AlimentoDAO.getInstance().insert(new Alimento())){
+                Constants.generarNotificacion("Alimento", "No se pudo registrar el alimento", 3).showError();
+                return false;
+            }
+            data.setIdAlimento(AlimentoDAO.getInstance().getLastAlimento().getIdAlimento());
             return  ConnectionBD.executeUpdate(new Connection[]{ConnectionBD.getConexion(), ConnectionBD.getConexionCloud()}, sql,
                     new Object[]{
                             data.getIdEstanque(),
@@ -190,7 +200,7 @@ public class AlimentadoresDAO implements CRUD<Alimentadores> {
                             data.getFirmware_alimentador(),
                             null,
                             null
-                    });
+                    }, true);
 
 //            return preparedStatement.executeUpdate() > 0;
         } catch (SQLException e) {
@@ -198,8 +208,6 @@ public class AlimentadoresDAO implements CRUD<Alimentadores> {
             return Boolean.FALSE;
 
         }
-
-
     }
 
     @Override
@@ -280,7 +288,7 @@ public class AlimentadoresDAO implements CRUD<Alimentadores> {
                             null,
                             null,
                             data.getIdAlimentador_disp()
-            });
+            }, true);
 
 //            return preparedStatement.executeUpdate() > 0;
         } catch (SQLException e) {
@@ -305,7 +313,9 @@ public class AlimentadoresDAO implements CRUD<Alimentadores> {
 //            preparedStatement = ConnectionBD.getConexion().prepareStatement(sql);
 //            preparedStatement.setInt(1, data.getIdAlimentador());
 //            return preparedStatement.executeUpdate() > 0;
-            return  ConnectionBD.executeUpdate(new Connection[]{ConnectionBD.getConexion(), ConnectionBD.getConexionCloud()}, sql, new Object[]{data.getIdAlimentador_disp()});
+
+
+            return  ConnectionBD.executeUpdate(new Connection[]{ConnectionBD.getConexion(), ConnectionBD.getConexionCloud()}, sql, new Object[]{data.getIdAlimentador_disp()}, false);
         } catch (SQLException e) {
             System.out.println("Error al eliminar alimentador, " + e.getMessage());
             return Boolean.FALSE;

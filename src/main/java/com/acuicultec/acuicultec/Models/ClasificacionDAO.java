@@ -163,7 +163,7 @@ public class ClasificacionDAO implements CRUD<Clasificacion> {
                 };
             }
 
-            return  ConnectionBD.executeUpdate(new Connection[]{ConnectionBD.getConexion(), ConnectionBD.getConexionCloud()}, sql, info);
+            return  ConnectionBD.executeUpdate(new Connection[]{ConnectionBD.getConexion(), ConnectionBD.getConexionCloud()}, sql, info, true);
         } catch (SQLException e) {
             System.out.println("Error al insertar clasificacion, " + e.getMessage());
             return false;
@@ -196,7 +196,7 @@ public class ClasificacionDAO implements CRUD<Clasificacion> {
                             (data.isActivo() ? 1 : 0),
                             data.getIdTabla(),
                             data.getIdClasificacion()
-                    });
+                    }, true);
         } catch (SQLException e) {
             System.out.println("Error al actualizar clasificacion, " + e.getMessage());
             return false;
@@ -224,7 +224,7 @@ public class ClasificacionDAO implements CRUD<Clasificacion> {
                            data.getIdTabla(),
                            data.getIdTabla(),
                             data.getIdClasificacion()
-                    });
+                    }, true);
         } catch (SQLException e) {
             System.out.println("Error al eliminar clasificacion, " + e.getMessage());
             return false;

@@ -113,8 +113,7 @@ public class ConnectionBD {
         return rs;
     }
 
-    public static boolean executeUpdate(Connection[] connections, String sql, Object[] parameters) throws SQLException {
-
+    public static boolean executeUpdate(Connection[] connections, String sql, Object[] parameters, boolean autoCommit) throws SQLException {
         if (Constants.isOnlyLocal()){
             System.out.println("Solo local");
             connections = new Connection[]{connections[0]};
@@ -126,9 +125,8 @@ public class ConnectionBD {
                     "\nPresioname para reintentarlo", 6, ed -> {
                 finalConnections[1] = getConnectionCloud();
                 try {
-                    executeUpdate(finalConnections, sql, parameters);
+                    executeUpdate(finalConnections, sql, parameters, autoCommit);
                 } catch (SQLException e) {
-                    System.out.println("CATHC " + e.getMessage());
                     throw new RuntimeException(e);
                 }
             });
@@ -148,11 +146,16 @@ public class ConnectionBD {
                     String cleanedQuery = query.substring(query.indexOf(": ") + 2);
                     Log.getInstance().write(cleanedQuery);
                     System.out.println("Log actualizado");
-                    connections[0].commit();
+                    if (autoCommit)
+                        connections[0].commit();
+                    return true;
                 } else if (i == 1 && okResult == 2){
                    System.out.println("Ok, commit");
-                    connections[0].commit();
-                    connections[1].commit();
+                   if (autoCommit) {
+                       connections[0].commit();
+                       connections[1].commit();
+                   }
+                   return true;
 
                 } else if (i == 1 && okResult != 2) {
                    Constants.generarNotificacion("Conflicto", "No se pudo realizar la accion en la web y a la vez en local.\nintentelo de nuevo o hagalo manualmente..", 6).showWarning();
@@ -171,7 +174,6 @@ public class ConnectionBD {
                     System.out.println("Rollback Exception: " + e.getMessage());
                     rollbackEx.printStackTrace();
                 }
-                System.out.println("FAl");
                 return false;
             }
 
