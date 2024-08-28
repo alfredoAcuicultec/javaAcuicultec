@@ -116,20 +116,21 @@ public class AgregarSondaController implements Initializable {
         if (cmbMonitor.getSelectedItem() != null)
             sonda.setIdMonitor(cmbMonitor.getSelectedItem().getIdMonitor());
 
+        boolean noError = true;
         if (updateSonda != null){
             sonda.setIdSonda(updateSonda.getIdSonda());
             if (SondasDAO.getInstance().update(sonda))
                 System.out.println("Actualizado correctamente");
             else
-                System.out.println("Error al actualizar");
+                noError = false;
         }else{
             if (SondasDAO.getInstance().insert(sonda))
                 System.out.println("Registrado correctamente");
             else
-                System.out.println("Error al registrar");
+                noError = false;
         }
-        Stage stage = (Stage) txtMAC.getScene().getWindow();
-        stage.close();
+        if (noError)
+            ((Stage) txtMAC.getScene().getWindow()).close();
 
     }
 

@@ -107,20 +107,21 @@ public class AgregarEstanqueController implements Initializable {
         }
         estanque.setClasificacion(clasificacion.getGraphic().getUserData().toString());
 
+        boolean noError = true;
         if (updateEstanque != null){
             estanque.setIdEstanque(updateEstanque.getIdEstanque());
             if (EstanquesDAO.getInstance().update(estanque))
                 System.out.println("Actualizado correctamente");
             else
-                System.out.println("Error al actualizar");
+                noError = false;
         }else{
             if (EstanquesDAO.getInstance().insert(estanque))
                 System.out.println("Registrado correctamente");
             else
-                System.out.println("Error al registrar");
+                noError = false;
         }
-        Stage stage = (Stage) cmbTipoEstanque.getScene().getWindow();
-        stage.close();
+        if (noError)
+            ((Stage) cmbTipoEstanque.getScene().getWindow()).close();
 
     }
 

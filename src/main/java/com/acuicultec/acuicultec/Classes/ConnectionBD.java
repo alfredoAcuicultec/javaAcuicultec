@@ -35,6 +35,8 @@ public class ConnectionBD {
 
     public static Connection getConexionCloud() {
         try {
+            if (Constants.isOnlyLocal())
+                return null;
             if (conexionCloud == null || !conexionCloud.isValid(2)){
                 conexionCloud = getConnectionCloud();
             }
@@ -126,6 +128,7 @@ public class ConnectionBD {
                 try {
                     executeUpdate(finalConnections, sql, parameters);
                 } catch (SQLException e) {
+                    System.out.println("CATHC " + e.getMessage());
                     throw new RuntimeException(e);
                 }
             });
@@ -151,7 +154,13 @@ public class ConnectionBD {
                     connections[0].commit();
                     connections[1].commit();
 
-                }
+                } else if (i == 1 && okResult != 2) {
+                   Constants.generarNotificacion("Conflicto", "No se pudo realizar la accion en la web y a la vez en local.\nintentelo de nuevo o hagalo manualmente..", 6).showWarning();
+                   connections[0].rollback();
+                   connections[1].rollback();
+                   System.out.println("Transacción fallida, se realizó rollback en ambas bases de datos");
+                   return false;
+               }
             } catch (SQLException e) {
                 try {
                     // Si ocurre una excepción, se hace rollback en ambas conexiones
@@ -159,13 +168,15 @@ public class ConnectionBD {
                     connections[1].rollback();
                     System.out.println("Transacción fallida, se realizó rollback en ambas bases de datos, " + e.getMessage());
                 } catch (SQLException rollbackEx) {
+                    System.out.println("Rollback Exception: " + e.getMessage());
                     rollbackEx.printStackTrace();
                 }
+                System.out.println("FAl");
                 return false;
             }
-            System.out.println();
+
         }
         return true;
-    }
+    } // fin executeUpdate
 
 }

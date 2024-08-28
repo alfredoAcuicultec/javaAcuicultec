@@ -8,6 +8,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.geometry.Pos;
 
+import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -98,21 +99,38 @@ public class MonitoresDAO implements CRUD<Monitores> {
     @Override
     public Boolean insert(Monitores data) {
         String sql = "INSERT INTO monitores(idmonitor_disp, mac, identificador, panel, bateria, estado) values(?,?,?,?,?,?)";
-        PreparedStatement ps = null;
+//        PreparedStatement ps = null;
         try {
-            ps = ConnectionBD.getConexion().prepareStatement(sql);
-            ps.setString(1, data.getIdMonitor_disp());
-            ps.setString(2, data.getMAC());
-            ps.setInt(3, data.getIdentificador());
-            ps.setString(4, data.getPanel());
-            ps.setString(5, data.getBateria());
-            ps.setString(6, data.getEstado().name());
-            return ps.executeUpdate() > 0;
+//            ps = ConnectionBD.getConexion().prepareStatement(sql);
+//            ps.setString(1, data.getIdMonitor_disp());
+//            ps.setString(2, data.getMAC());
+//            ps.setInt(3, data.getIdentificador());
+//            ps.setString(4, data.getPanel());
+//            ps.setString(5, data.getBateria());
+//            ps.setString(6, data.getEstado().name());
+//            return ps.executeUpdate() > 0;
+
+
+            return  ConnectionBD.executeUpdate(new Connection[]{ConnectionBD.getConexion(), ConnectionBD.getConexionCloud()}, sql,
+                    new Object[]{
+                            data.getIdMonitor_disp(),
+                            data.getMAC(),
+                            data.getIdentificador(),
+                            data.getPanel(),
+                            data.getBateria(),
+                            data.getEstado().name()
+                    }
+            );
         }catch (SQLException e){
             System.out.println("Error insert monitores " + e.getMessage());
             return null;
         }
 
+    }
+
+    @Override
+    public Boolean update(Monitores data) {
+        return null;
     }
 
     /**
@@ -121,20 +139,32 @@ public class MonitoresDAO implements CRUD<Monitores> {
      * @param data Objeto Monitores con los nuevos datos a actualizar.
      * @return Verdadero si la actualización fue exitosa, falso si falló.
      */
-    @Override
-    public Boolean update(Monitores data) {
-        String sql = "UPDATE monitores set idmonitor_disp = ?, mac = ?, identificador = ?, panel = ?, bateria = ?, estado = ? where idMonitor = ?";
-        PreparedStatement ps = null;
+    public Boolean update(Monitores data, String newIdHex) {
+        String sql = "UPDATE monitores set idmonitor_disp = ?, mac = ?, identificador = ?, panel = ?, bateria = ?, estado = ? where idmonitor_disp = ?";
+//        PreparedStatement ps = null;
         try {
-            ps = ConnectionBD.getConexion().prepareStatement(sql);
-            ps.setString(1, data.getIdMonitor_disp());
-            ps.setString(2, data.getMAC());
-            ps.setInt(3, data.getIdentificador());
-            ps.setString(4, data.getPanel());
-            ps.setString(5, data.getBateria());
-            ps.setString(6, data.getEstado().name());
-            ps.setInt(7, data.getIdMonitor());
-            return ps.executeUpdate() > 0;
+//            ps = ConnectionBD.getConexion().prepareStatement(sql);
+//            ps.setString(1, data.getIdMonitor_disp());
+//            ps.setString(2, data.getMAC());
+//            ps.setInt(3, data.getIdentificador());
+//            ps.setString(4, data.getPanel());
+//            ps.setString(5, data.getBateria());
+//            ps.setString(6, data.getEstado().name());
+//            ps.setInt(7, data.getIdMonitor());
+//            return ps.executeUpdate() > 0;
+
+            return  ConnectionBD.executeUpdate(new Connection[]{ConnectionBD.getConexion(), ConnectionBD.getConexionCloud()}, sql,
+                    new Object[]{
+                            newIdHex,
+                            data.getMAC(),
+                            data.getIdentificador(),
+                            data.getPanel(),
+                            data.getBateria(),
+                            data.getEstado().name(),
+                            data.getIdMonitor_disp()
+                    }
+            );
+
         }catch (SQLException e){
             System.out.println("Error update monitores " + e.getMessage());
             return null;
@@ -149,12 +179,18 @@ public class MonitoresDAO implements CRUD<Monitores> {
      */
     @Override
     public Boolean delete(Monitores data) {
-        String sql = "DELETE FROM monitores WHERE idmonitor = ?";
-        PreparedStatement ps = null;
+        String sql = "DELETE FROM monitores WHERE idmonitor_disp = ?";
+//        PreparedStatement ps = null;
         try {
-            ps = ConnectionBD.getConexion().prepareStatement(sql);
-            ps.setInt(1, data.getIdMonitor());
-            return ps.executeUpdate() > 0;
+//            ps = ConnectionBD.getConexion().prepareStatement(sql);
+//            ps.setInt(1, data.getIdMonitor());
+//            return ps.executeUpdate() > 0;
+
+            return  ConnectionBD.executeUpdate(new Connection[]{ConnectionBD.getConexion(), ConnectionBD.getConexionCloud()}, sql,
+                    new Object[]{
+                            data.getIdMonitor_disp()
+                    }
+            );
         }catch (SQLException e){
             System.out.println("Error delete monitores " + e.getMessage());
             return false;

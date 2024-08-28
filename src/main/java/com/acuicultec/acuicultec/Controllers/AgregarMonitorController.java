@@ -71,20 +71,21 @@ public class AgregarMonitorController implements Initializable {
         monitor.setIdentificador(!txtIdentificador.getText().isBlank() ? Integer.parseInt(txtIdentificador.getText()) : Integer.parseInt(txtIdentificador.getPromptText()));
         monitor.setEstado(cmbEstadoMonitor.getSelectedItem());
 
+        boolean noError = true;
         if (updateMonitor != null){
             monitor.setIdMonitor(updateMonitor.getIdMonitor());
             if (MonitoresDAO.getInstance().update(monitor))
                 System.out.println("Actualizado correctamente");
             else
-                System.out.println("Error al actualizar");
+                noError = false;
         }else{
             if (MonitoresDAO.getInstance().insert(monitor))
                 System.out.println("Registrado correctamente");
             else
-                System.out.println("Error al registrar");
+                noError = false;
         }
-        Stage stage = (Stage) txtMACMonitor.getScene().getWindow();
-        stage.close();
+        if (noError)
+            ((Stage) txtMACMonitor.getScene().getWindow()).close();
 
     }
 

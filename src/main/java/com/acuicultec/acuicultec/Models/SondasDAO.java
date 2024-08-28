@@ -156,34 +156,59 @@ public class SondasDAO implements CRUD<Sondas> {
     public Boolean insert(Sondas data) {
         String sql = "INSERT INTO sondas(idsonda_disp, mac, numero, identificador, s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, idestanque, idmonitor)" +
                 " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
-        PreparedStatement ps = null;
+//        PreparedStatement ps = null;
         try {
-            ps = ConnectionBD.getConexion().prepareStatement(sql);
-            ps.setString(1, data.getIdsonda_disp());
-            ps.setString(2, data.getMac());
-            ps.setString(3, data.getNumero());
-            ps.setString(4, data.getIdentificador());
-            ps.setInt(5, data.getS1());
-            ps.setInt(6, data.getS2());
-            ps.setInt(7, data.getS3());
-            ps.setInt(8, data.getS4());
-            ps.setInt(9, data.getS5());
-            ps.setInt(10, data.getS6());
-            ps.setInt(11, data.getS7());
-            ps.setInt(12, data.getS8());
-            ps.setInt(13, data.getS9());
-            ps.setInt(14, data.getS10());
-            ps.setInt(15, data.getIdEstanque());
-            if (data.getIdMonitor() == 0)
-                ps.setNull(16, Types.INTEGER);
-            else
-                ps.setInt(16, data.getIdMonitor());
-            return ps.executeUpdate() > 0;
+//            ps = ConnectionBD.getConexion().prepareStatement(sql);
+//            ps.setString(1, data.getIdsonda_disp());
+//            ps.setString(2, data.getMac());
+//            ps.setString(3, data.getNumero());
+//            ps.setString(4, data.getIdentificador());
+//            ps.setInt(5, data.getS1());
+//            ps.setInt(6, data.getS2());
+//            ps.setInt(7, data.getS3());
+//            ps.setInt(8, data.getS4());
+//            ps.setInt(9, data.getS5());
+//            ps.setInt(10, data.getS6());
+//            ps.setInt(11, data.getS7());
+//            ps.setInt(12, data.getS8());
+//            ps.setInt(13, data.getS9());
+//            ps.setInt(14, data.getS10());
+//            ps.setInt(15, data.getIdEstanque());
+//            if (data.getIdMonitor() == 0)
+//                ps.setNull(16, Types.INTEGER);
+//            else
+//                ps.setInt(16, data.getIdMonitor());
+//            return ps.executeUpdate() > 0;
+
+            return  ConnectionBD.executeUpdate(new Connection[]{ConnectionBD.getConexion(), ConnectionBD.getConexionCloud()}, sql,
+                    new Object[]{
+                            data.getIdsonda_disp(),
+                            data.getMac(),
+                            data.getNumero(),
+                            data.getIdentificador(),
+                            data.getS1(),
+                            data.getS2(),
+                            data.getS3(),
+                            data.getS4(),
+                            data.getS5(),
+                            data.getS6(),
+                            data.getS7(),
+                            data.getS8(),
+                            data.getS9(),
+                            data.getS10(),
+                            data.getIdEstanque(),
+                            (data.getIdMonitor() == 0 ? null : data.getIdMonitor())
+                    });
         }catch (SQLException e){
             System.out.println("Error insert monitores " + e.getMessage());
             return Boolean.FALSE;
         }
 
+    }
+
+    @Override
+    public Boolean update(Sondas data) {
+        return null;
     }
 
 
@@ -193,34 +218,55 @@ public class SondasDAO implements CRUD<Sondas> {
      * @param data Objeto de tipo Sondas con los datos actualizados de la sonda.
      * @return Verdadero si la actualización fue exitosa, falso si ocurrió un error.
      */
-    @Override
-    public Boolean update(Sondas data) {
+
+    public Boolean update(Sondas data, String newIdHex) {
         String sql = "UPDATE sondas set idsonda_disp = ?, mac = ?, numero = ?, identificador = ?, s1 = ?, s2 = ?, s3 = ?, s4 = ?, s5 = ?, s6 = ?, s7 = ?," +
-                " s8 = ?, s9 = ?, s10 = ?, idestanque = ?, idmonitor = ? where idsonda = ?";
-        PreparedStatement ps = null;
+                " s8 = ?, s9 = ?, s10 = ?, idestanque = ?, idmonitor = ? where idsonda_disp = ?";
+//        PreparedStatement ps = null;
         try {
-            ps = ConnectionBD.getConexion().prepareStatement(sql);
-            ps.setString(1, data.getIdsonda_disp());
-            ps.setString(2, data.getMac());
-            ps.setString(3, data.getNumero());
-            ps.setString(4, data.getIdentificador());
-            ps.setInt(5, data.getS1());
-            ps.setInt(6, data.getS2());
-            ps.setInt(7, data.getS3());
-            ps.setInt(8, data.getS4());
-            ps.setInt(9, data.getS5());
-            ps.setInt(10, data.getS6());
-            ps.setInt(11, data.getS7());
-            ps.setInt(12, data.getS8());
-            ps.setInt(13, data.getS9());
-            ps.setInt(14, data.getS10());
-            ps.setInt(15, data.getIdEstanque());
-            if (data.getIdMonitor() == 0)
-                ps.setNull(16, Types.INTEGER);
-            else
-                ps.setInt(16, data.getIdMonitor());
-            ps.setInt(17, data.getIdSonda());
-            return ps.executeUpdate() > 0;
+//            ps = ConnectionBD.getConexion().prepareStatement(sql);
+//            ps.setString(1, data.getIdsonda_disp());
+//            ps.setString(2, data.getMac());
+//            ps.setString(3, data.getNumero());
+//            ps.setString(4, data.getIdentificador());
+//            ps.setInt(5, data.getS1());
+//            ps.setInt(6, data.getS2());
+//            ps.setInt(7, data.getS3());
+//            ps.setInt(8, data.getS4());
+//            ps.setInt(9, data.getS5());
+//            ps.setInt(10, data.getS6());
+//            ps.setInt(11, data.getS7());
+//            ps.setInt(12, data.getS8());
+//            ps.setInt(13, data.getS9());
+//            ps.setInt(14, data.getS10());
+//            ps.setInt(15, data.getIdEstanque());
+//            if (data.getIdMonitor() == 0)
+//                ps.setNull(16, Types.INTEGER);
+//            else
+//                ps.setInt(16, data.getIdMonitor());
+//            ps.setInt(17, data.getIdSonda());
+//            return ps.executeUpdate() > 0;
+
+            return  ConnectionBD.executeUpdate(new Connection[]{ConnectionBD.getConexion(), ConnectionBD.getConexionCloud()}, sql,
+                    new Object[]{
+                            newIdHex,
+                            data.getMac(),
+                            data.getNumero(),
+                            data.getIdentificador(),
+                            data.getS1(),
+                            data.getS2(),
+                            data.getS3(),
+                            data.getS4(),
+                            data.getS5(),
+                            data.getS6(),
+                            data.getS7(),
+                            data.getS8(),
+                            data.getS9(),
+                            data.getS10(),
+                            data.getIdEstanque(),
+                            (data.getIdMonitor() == 0 ? null : data.getIdMonitor()),
+                            data.getIdsonda_disp()
+                    });
         }catch (SQLException e){
             System.out.println("Error update sondas " + e.getMessage());
             return false;
@@ -235,12 +281,16 @@ public class SondasDAO implements CRUD<Sondas> {
      */
     @Override
     public Boolean delete(Sondas data) {
-        String sql = "DELETE FROM sondas WHERE idsonda = ?";
-        PreparedStatement ps = null;
+        String sql = "DELETE FROM sondas WHERE idsonda_disp = ?";
+//        PreparedStatement ps = null;
         try {
-            ps = ConnectionBD.getConexion().prepareStatement(sql);
-            ps.setInt(1, data.getIdSonda());
-            return ps.executeUpdate() > 0;
+//            ps = ConnectionBD.getConexion().prepareStatement(sql);
+//            ps.setInt(1, data.getIdSonda());
+//            return ps.executeUpdate() > 0;
+            return  ConnectionBD.executeUpdate(new Connection[]{ConnectionBD.getConexion(), ConnectionBD.getConexionCloud()}, sql,
+                    new Object[]{
+                            data.getIdsonda_disp()
+                    });
         }catch (SQLException e){
             System.out.println("Error delete sonda " + e.getMessage());
             return false;

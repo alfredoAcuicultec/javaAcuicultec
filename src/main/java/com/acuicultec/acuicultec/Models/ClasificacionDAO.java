@@ -3,6 +3,7 @@ package com.acuicultec.acuicultec.Models;
 import com.acuicultec.acuicultec.Classes.ConnectionBD;
 import javafx.collections.ObservableList;
 
+import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -132,21 +133,37 @@ public class ClasificacionDAO implements CRUD<Clasificacion> {
     @Override
     public Boolean insert(Clasificacion data) {
         String sql = data.getIdPadre() == 0 ? "INSERT INTO clasificacion?(nombre, activo) values(?,?)" : "INSERT INTO clasificacion?(nombre, activo, idclasificacion?) values(?,?,?)";
-        PreparedStatement preparedStatement = null;
+//        PreparedStatement preparedStatement = null;
         try {
-            preparedStatement = ConnectionBD.getConexion().prepareStatement(sql);
-            preparedStatement.setInt(1, data.getIdTabla());
-
+//            preparedStatement = ConnectionBD.getConexion().prepareStatement(sql);
+//            preparedStatement.setInt(1, data.getIdTabla());
+//
+//            if (data.getIdPadre() != 0){
+//                preparedStatement.setInt(2, data.getIdTabla() - 1);
+//                preparedStatement.setString(3, data.getNombre());
+//                preparedStatement.setInt(4, data.isActivo() ? 1 : 0);
+//                preparedStatement.setInt(5, data.getIdPadre());
+//            }else{
+//                preparedStatement.setString(2, data.getNombre());
+//                preparedStatement.setInt(3, data.isActivo() ? 1 : 0);
+//            }
+//            return preparedStatement.executeUpdate() > 0;
+            Object[] info = new Object[]{
+                    data.getIdTabla(),
+                    data.getNombre(),
+                    (data.isActivo() ? 1 : 0),
+            };
             if (data.getIdPadre() != 0){
-                preparedStatement.setInt(2, data.getIdTabla() - 1);
-                preparedStatement.setString(3, data.getNombre());
-                preparedStatement.setInt(4, data.isActivo() ? 1 : 0);
-                preparedStatement.setInt(5, data.getIdPadre());
-            }else{
-                preparedStatement.setString(2, data.getNombre());
-                preparedStatement.setInt(3, data.isActivo() ? 1 : 0);
+                info = new Object[]{
+                        data.getIdTabla(),
+                        data.getIdTabla() -1,
+                        data.getNombre(),
+                        (data.isActivo() ? 1 : 0),
+                        data.getIdPadre()
+                };
             }
-            return preparedStatement.executeUpdate() > 0;
+
+            return  ConnectionBD.executeUpdate(new Connection[]{ConnectionBD.getConexion(), ConnectionBD.getConexionCloud()}, sql, info);
         } catch (SQLException e) {
             System.out.println("Error al insertar clasificacion, " + e.getMessage());
             return false;
@@ -161,16 +178,25 @@ public class ClasificacionDAO implements CRUD<Clasificacion> {
     @Override
     public Boolean update(Clasificacion data) {
         String sql =  "UPDATE clasificacion? set nombre = ?, activo = ? WHERE idclasificacion? = ?";
-        PreparedStatement preparedStatement = null;
+//        PreparedStatement preparedStatement = null;
         try {
-            preparedStatement = ConnectionBD.getConexion().prepareStatement(sql);
-            preparedStatement.setInt(1, data.getIdTabla());
-            preparedStatement.setString(2, data.getNombre());
-            preparedStatement.setInt(3, data.isActivo() ? 1 : 0);
-            preparedStatement.setInt(4, data.getIdTabla());
-            preparedStatement.setInt(5, data.getIdClasificacion());
-
-            return preparedStatement.executeUpdate() > 0;
+//            preparedStatement = ConnectionBD.getConexion().prepareStatement(sql);
+//            preparedStatement.setInt(1, data.getIdTabla());
+//            preparedStatement.setString(2, data.getNombre());
+//            preparedStatement.setInt(3, data.isActivo() ? 1 : 0);
+//            preparedStatement.setInt(4, data.getIdTabla());
+//            preparedStatement.setInt(5, data.getIdClasificacion());
+//
+//            return preparedStatement.executeUpdate() > 0;
+            return  ConnectionBD.executeUpdate(new Connection[]{ConnectionBD.getConexion(), ConnectionBD.getConexionCloud()}, sql,
+                    new Object[]{
+                            data.getIdTabla(),
+                            data.getNombre(),
+                            data.isActivo(),
+                            (data.isActivo() ? 1 : 0),
+                            data.getIdTabla(),
+                            data.getIdClasificacion()
+                    });
         } catch (SQLException e) {
             System.out.println("Error al actualizar clasificacion, " + e.getMessage());
             return false;
@@ -185,13 +211,20 @@ public class ClasificacionDAO implements CRUD<Clasificacion> {
     @Override
     public Boolean delete(Clasificacion data) {
         String sql = "DELETE FROM clasificacion? where idclasificacion? = ?";
-        PreparedStatement preparedStatement = null;
+//        PreparedStatement preparedStatement = null;
         try {
-            preparedStatement = ConnectionBD.getConexion().prepareStatement(sql);
-            preparedStatement.setInt(1, data.getIdTabla());
-            preparedStatement.setInt(2, data.getIdTabla());
-            preparedStatement.setInt(3, data.getIdClasificacion());
-            return preparedStatement.executeUpdate() > 0;
+//            preparedStatement = ConnectionBD.getConexion().prepareStatement(sql);
+//            preparedStatement.setInt(1, data.getIdTabla());
+//            preparedStatement.setInt(2, data.getIdTabla());
+//            preparedStatement.setInt(3, data.getIdClasificacion());
+//            return preparedStatement.executeUpdate() > 0;
+
+            return  ConnectionBD.executeUpdate(new Connection[]{ConnectionBD.getConexion(), ConnectionBD.getConexionCloud()}, sql,
+                    new Object[]{
+                           data.getIdTabla(),
+                           data.getIdTabla(),
+                            data.getIdClasificacion()
+                    });
         } catch (SQLException e) {
             System.out.println("Error al eliminar clasificacion, " + e.getMessage());
             return false;
