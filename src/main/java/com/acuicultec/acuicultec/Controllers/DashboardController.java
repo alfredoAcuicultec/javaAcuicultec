@@ -13,12 +13,15 @@ import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BorderPane;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 import lombok.Getter;
 
 
@@ -77,6 +80,25 @@ public class DashboardController implements Initializable {
         } else {
             dir.mkdirs();
             System.out.println("El directorio no existe.");
+        }
+    }
+
+
+
+
+    @FXML
+    private void onHandleAbrirConfiguracion(){
+        try {
+            FXMLLoader loader = new FXMLLoader(MainApplication.class.getResource("fxml/configuracion.fxml"));
+            Parent dialogContent = loader.load();
+            Stage dialogStage = new Stage();
+            dialogStage.initModality(Modality.APPLICATION_MODAL); // Makes it a modal dialog
+            dialogStage.setTitle("Configuration");
+            Scene dialogScene = new Scene(dialogContent);
+            dialogStage.setScene(dialogScene);
+            dialogStage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
     @FXML
