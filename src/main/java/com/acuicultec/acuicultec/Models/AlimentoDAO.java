@@ -68,7 +68,6 @@ public class AlimentoDAO implements CRUD<Alimento>{
     public Boolean delete(Alimento data) {
         String sql = "DELETE FROM alimento WHERE idalimento = ?";
         try {
-            System.out.println("ID ALIMENTO = " + data.getIdAlimento());
             return ConnectionBD.executeUpdate(new Connection[]{ConnectionBD.getConexion(), ConnectionBD.getConexionCloud()}, sql,
                     new Object[]{
                             data.getIdAlimento(),
