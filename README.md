@@ -16,7 +16,7 @@ Permite hacer Insercion, Actualizacion y eliminacion de registros en la base de 
 
 6. Hacer insercion de ***alimentador, estanque, sonda, monitor o clasificacion***.
 
-7. Eliminar el registro, esto solo se hará si no hay otras tablas con las que tenga llaves foraneas, si no es asi, entonces te dirá que registros son los que impiden la eliminación.
+7. Eliminar el registro, esto solo se hará si no hay conflictos con otras tablas con las que tenga llaves foraneas, si no es asi, entonces te dirá que registros son los que impiden la eliminación.
 
 8. Actualizar el registro.
 
