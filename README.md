@@ -1,5 +1,9 @@
 Permite hacer Insercion, Actualizacion y eliminacion de registros en la base de datos a nivel servidor y local
 
+![2024-08-29-11-15-07-image](https://github.com/user-attachments/assets/71c8a5fd-21b8-48b2-8ec2-6a57a65bdd2b)
+
+Usuario y contraseña para acceder a las bases de datos a nivel local
+
 
 ![2024-08-29-10-39-16-image](https://github.com/user-attachments/assets/2ca41fe7-b1dd-4ce4-a51f-95794be3ce90)
 
