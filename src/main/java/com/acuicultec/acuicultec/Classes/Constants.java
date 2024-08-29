@@ -18,6 +18,7 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.util.NoSuchElementException;
 import java.util.Properties;
 import java.util.function.Consumer;
 import java.util.function.UnaryOperator;
@@ -151,13 +152,17 @@ public class Constants {
         var selection = tabla.getSelectionModel().getSelection();
         if (selection == null) return;
 
-        int actualIndex = selection.keySet().iterator().next();
-        if (next) actualIndex += 1;
-        else actualIndex -= 1;
-        if (actualIndex < 0 || actualIndex >= tabla.getItems().size()) return;
-        tabla.getSelectionModel().selectIndex(actualIndex);
-        tabla.scrollTo(actualIndex);
-        tabla.requestFocus();
+        try{
+            int actualIndex = selection.keySet().iterator().next();
+            if (next) actualIndex += 1;
+            else actualIndex -= 1;
+            if (actualIndex < 0 || actualIndex >= tabla.getItems().size()) return;
+            tabla.getSelectionModel().selectIndex(actualIndex);
+            tabla.scrollTo(actualIndex);
+            tabla.requestFocus();
+        } catch (NoSuchElementException e){
+            System.err.println(e.getMessage());
+        }
     }
 
     public static Notifications generarNotificacion(String title, String text, Node graphic, int duration, Pos position, Consumer<String> onAction){
