@@ -1,7 +1,7 @@
 Permite hacer Insercion, Actualizacion y eliminacion de registros en la base de datos a nivel servidor y local
 
-![](C:\Users\enriq\AppData\Roaming\marktext\images\2024-08-29-10-39-16-image.png)
 
+![2024-08-29-10-39-16-image](https://github.com/user-attachments/assets/2ca41fe7-b1dd-4ce4-a51f-95794be3ce90)
 
 
 1.  Menu para navegar entre las diferentes interfaces del programa.
@@ -24,8 +24,8 @@ Permite hacer Insercion, Actualizacion y eliminacion de registros en la base de 
 
 10.  Maximizar la ventana
 
-![](C:\Users\enriq\AppData\Roaming\marktext\images\2024-08-29-10-55-28-image.png)
 
+![2024-08-29-10-55-28-image](https://github.com/user-attachments/assets/dcaa4f60-7eea-4a3a-aba3-216d89519f36)
 
 
 1.  Campos que estan siendo validados
