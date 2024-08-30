@@ -79,6 +79,7 @@ public class DashboardController implements Initializable {
             desktop.open(dir);
         } else {
             dir.mkdirs();
+            onHandleAbrirTransacciones();
             System.out.println("El directorio no existe.");
         }
     }
