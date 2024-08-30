@@ -51,7 +51,7 @@ public class MonitoresController implements Initializable, Shorcut {
     @FXML private MFXTextField txtBusqueda;
     @FXML private MFXButton btnAgregarMonitor;
     @FXML private Label lblMonitoresRegistrados;
-    @FXML private MFXPaginatedTableView<Monitores> tblMonitores;
+    @FXML private MFXTableView<Monitores> tblMonitores;
 
 
 
