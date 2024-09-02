@@ -277,7 +277,7 @@ public class AgregarAlimentadorController implements Initializable {
                 return null;
             }
         });
-
+        cmbSuministro.selectFirst();
         ObservableList<Alimentadores.SuministroElectronicoAlimentador> filteredItems = FXCollections.observableArrayList(lista);
         cmbSuministro.textProperty().addListener((observable, oldValue, newValue) -> {
             filteredItems.setAll(
@@ -351,6 +351,14 @@ public class AgregarAlimentadorController implements Initializable {
         }));
 
 
+        cmbMonitor.delegateSetTextFormatter(new TextFormatter<>(new DefaultStringConverter(), null, change -> {
+            String newText = change.getControlNewText();
+            if (newText.matches("([a-fA-F0-9]*)")) {
+                return change;
+            } else {
+                return null; // Rechazar el cambio
+            }
+        }));
         ValidationSupport txtMACVS = new ValidationSupport();
         txtMACVS.registerValidator(txtMAC, Validator.combine((Control c, String value) -> {
             boolean condition = value == null ? true : !Pattern.matches("^(.{0}|[a-fA-F0-9]{8})$", value);
@@ -376,6 +384,7 @@ public class AgregarAlimentadorController implements Initializable {
         Constants.formatMAC(txtMAC);
         Constants.formatMAC(txtIdAlimentador);
         Constants.formatOnlyNumber(txtCapacidad);
+
     }
 
 

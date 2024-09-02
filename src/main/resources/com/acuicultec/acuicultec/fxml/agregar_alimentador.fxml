@@ -60,12 +60,12 @@
             <Insets left="10.0" right="10.0" />
          </GridPane.margin>
       </MFXTextField>
-      <MFXComboBox fx:id="cmbMonitor" allowEdit="true" floatingText="Monitor" maxWidth="1.7976931348623157E308" prefHeight="50.0" viewOrder="5.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
+      <MFXComboBox fx:id="cmbMonitor" allowEdit="true" floatingText="Monitor" maxWidth="1.7976931348623157E308" prefHeight="50.0" textLimit="3" viewOrder="5.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
          <GridPane.margin>
             <Insets left="10.0" right="10.0" />
          </GridPane.margin>
       </MFXComboBox>
-      <MFXComboBox fx:id="cmbSuministro" allowEdit="true" floatingText="Suministro" maxWidth="1.7976931348623157E308" prefHeight="50.0" viewOrder="6.0" GridPane.rowIndex="2">
+      <MFXComboBox fx:id="cmbSuministro" allowEdit="true" floatingText="Suministro" maxWidth="1.7976931348623157E308" prefHeight="50.0" textLimit="5" viewOrder="6.0" GridPane.rowIndex="2">
          <GridPane.margin>
             <Insets left="10.0" right="10.0" />
          </GridPane.margin>
