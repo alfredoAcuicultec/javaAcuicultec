@@ -25,7 +25,7 @@
       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
    </rowConstraints>
    <children>
-      <MFXTextField fx:id="txtNombreEstanque" floatingText="Nombre estanque" maxWidth="1.7976931348623157E308" promptText="E-001">
+      <MFXTextField fx:id="txtNombreEstanque" floatingText="Nombre estanque" maxWidth="1.7976931348623157E308" promptText="E-001" textLimit="14">
          <font>
             <Font name="Segoe UI" size="12.0" />
          </font>
@@ -33,7 +33,7 @@
             <Insets left="10.0" right="10.0" />
          </GridPane.margin>
       </MFXTextField>
-      <MFXTextField fx:id="txtCapacidadEstanque" floatingText="Capacidad" maxWidth="1.7976931348623157E308" promptText="6000" GridPane.columnIndex="1">
+      <MFXTextField fx:id="txtCapacidadEstanque" floatingText="Capacidad" maxWidth="1.7976931348623157E308" promptText="6000" textLimit="5" GridPane.columnIndex="1">
          <font>
             <Font name="Segoe UI" size="12.0" />
          </font>
@@ -41,7 +41,7 @@
             <Insets left="10.0" right="10.0" />
          </GridPane.margin>
       </MFXTextField>
-      <MFXTextField fx:id="txtDensidadEstanque" floatingText="Densidad" maxWidth="1.7976931348623157E308" promptText="1000" GridPane.columnIndex="2">
+      <MFXTextField fx:id="txtDensidadEstanque" floatingText="Densidad" maxWidth="1.7976931348623157E308" promptText="1000" textLimit="5" GridPane.columnIndex="2">
          <font>
             <Font name="Segoe UI" size="12.0" />
          </font>

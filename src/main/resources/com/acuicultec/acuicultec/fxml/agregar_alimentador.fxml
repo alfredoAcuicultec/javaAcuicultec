@@ -36,7 +36,7 @@
             <Insets left="10.0" right="10.0" />
          </GridPane.margin>
       </MFXTextField>
-      <MFXTextField fx:id="txtNombre" floatingText="Nombre alimentador" maxWidth="1.7976931348623157E308" promptText="Z-001" viewOrder="2.0" GridPane.columnIndex="2">
+      <MFXTextField fx:id="txtNombre" floatingText="Nombre alimentador" maxWidth="1.7976931348623157E308" promptText="Z-001" textLimit="14" viewOrder="2.0" GridPane.columnIndex="2">
          <font>
             <Font name="Segoe UI" size="12.0" />
          </font>
