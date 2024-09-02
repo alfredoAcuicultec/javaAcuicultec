@@ -168,7 +168,8 @@ public class ConnectionBD {
                 try {
                     // Si ocurre una excepción, se hace rollback en ambas conexiones
                     connections[0].rollback();
-                    connections[1].rollback();
+                    if (connections.length == 2)
+                        connections[1].rollback();
                     System.out.println("Transacción fallida, se realizó rollback en ambas bases de datos, " + e.getMessage());
                 } catch (SQLException rollbackEx) {
                     System.out.println("Rollback Exception: " + e.getMessage());

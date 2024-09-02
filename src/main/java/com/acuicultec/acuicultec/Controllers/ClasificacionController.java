@@ -60,6 +60,7 @@ public class ClasificacionController implements Initializable {
         TreeItem<Clasificacion> rootItem = new TreeItem<>();
         treeview.setRoot(rootItem);
         treeview.setShowRoot(false);
+
         for (Clasificacion c : cla){
             TreeItem<Clasificacion> parentItem = new TreeItem<>(c);
             rootItem.getChildren().add(parentItem);
@@ -67,7 +68,7 @@ public class ClasificacionController implements Initializable {
             hijo(c, parentItem);
         }
         treeview.requestFocus();
-        treeview.getSelectionModel().select(rootItem.getChildren().get(0));
+        treeview.getSelectionModel().select(rootItem.getChildren().getLast());
     }
 
     private void deleteClasificacion(){
@@ -96,32 +97,31 @@ public class ClasificacionController implements Initializable {
         }
     }
     private void insertClasificacion(boolean children){
+        contextMenu.hide();
+        if (!box.getChildren().getLast().isVisible()){ // clasificacion1
+            Clasificacion clasificacion = new Clasificacion();
+            clasificacion.setNombre("");
+            clasificacion.setHermanos(new ArrayList<>());
+            clasificacion.setIdTabla(1);
+            TreeItem<Clasificacion> temp = new TreeItem<>(clasificacion);
+            treeview.getRoot().getChildren().add(temp);
+            treeview.edit(temp);
+            return;
+        }
+
         var treeItem = treeItemSelected.get();
         if (treeItem == null) return;
         var clasiTre = treeItem.getValue();
-        if (!children){
-            Clasificacion clasificacion = new Clasificacion();
-            clasificacion.setNombre("");
-            clasificacion.setPadre(clasiTre.getPadre());
-            clasificacion.setHermanos(clasiTre.getHermanos());
-            clasificacion.setIdTabla(clasiTre.getIdTabla());
-            clasificacion.setIdPadre(clasiTre.getIdPadre());
-            TreeItem<Clasificacion> temp = new TreeItem<>(clasificacion);
-            treeItem.getParent().getChildren().add(temp);
-            treeview.edit(temp);
-        }else{
-            Clasificacion clasificacion = new Clasificacion();
-            clasificacion.setNombre("");
-            clasificacion.setPadre(clasiTre);
-            clasificacion.setIdTabla(clasiTre.getIdTabla() + 1);
-            clasificacion.setHermanos(new ArrayList<>());
-            clasificacion.setIdPadre(clasiTre.getIdClasificacion());
-            TreeItem<Clasificacion> temp = new TreeItem<>(clasificacion);
-            treeItem.getChildren().add(temp);
-            treeItem.setExpanded(true);
-            treeview.edit(temp);
-        }
-        contextMenu.hide();
+        Clasificacion clasificacion = new Clasificacion();
+        clasificacion.setNombre("");
+        clasificacion.setPadre(clasiTre);
+        clasificacion.setIdTabla(clasiTre.getIdTabla() + 1);
+        clasificacion.setHermanos(new ArrayList<>());
+        clasificacion.setIdPadre(clasiTre.getIdClasificacion());
+        TreeItem<Clasificacion> temp = new TreeItem<>(clasificacion);
+        treeItem.getChildren().add(temp);
+        treeItem.setExpanded(true);
+        treeview.edit(temp);
 
     }
 
@@ -136,10 +136,11 @@ public class ClasificacionController implements Initializable {
             contextMenu.hide();
         }
     }
+    VBox box = new VBox();
     private void initTreeView(){
         treeview.setEditable(true);
 
-        VBox box = new VBox();
+
         box.setSpacing(5d);
         box.setPadding(new Insets(5, 5, 5, 5));
         MFXButton itemAgregar = new MFXButton("Agregar");
@@ -162,7 +163,7 @@ public class ClasificacionController implements Initializable {
         itemAgregarHijo.setOnAction(event -> {
             insertClasificacion(true);
         });
-        box.getChildren().addAll(itemAgregar, itemEliminar, itemAgregarHijo, itemEstado);
+        box.getChildren().addAll(itemAgregar, itemEliminar, itemEstado);
         contextMenu.setContentNode(box);
 
         treeview.setCellFactory(tv -> new ClasificacionTreeCell(){
@@ -172,18 +173,23 @@ public class ClasificacionController implements Initializable {
 
                 setOnMouseClicked(event -> {
                     if (event.getButton() == MouseButton.SECONDARY && !isEmpty()) {
-                        if (getItem().getIdTabla() == 5)
-                            box.getChildren().remove(itemAgregarHijo);
-                        else if(!box.getChildren().contains(itemAgregarHijo))
-                            box.getChildren().add(itemAgregarHijo);
+                        box.getChildren().forEach(r -> r.setVisible(true));
+                        box.getChildren().getFirst().setVisible(getItem().getIdTabla() != 5);
+
                         contextMenu.show(this, event.getScreenX(), event.getScreenY());
                         selected.set(getItem());
                         treeItemSelected.set(getTreeItem());
                         itemEstado.setText(getItem().isActivo() ? "Desactivar" : "Activar");
+                    } else if(event.getButton() == MouseButton.SECONDARY && isEmpty()){
+                        box.getChildren().forEach(e ->  e.setVisible(false));
+                        box.getChildren().getFirst().setVisible(true);
+                        contextMenu.show(this, event.getScreenX(), event.getScreenY());
+
                     }
                 });
 
             }
+
 
             @Override
             public void updateItem(Clasificacion clasificacion, boolean b) {
@@ -226,10 +232,10 @@ public class ClasificacionController implements Initializable {
                     event.getTreeItem().getParent().getChildren().remove(event.getTreeItem());
                 else { //insert
                     if(ClasificacionDAO.getInstance().insert(temp)){
-                        System.out.println("INSERTADO");
                         loadTreeView();
                     }
                 }
+                return;
             }
             if (isDuplicate || temp.getNombre().isBlank()){
                 event.getNewValue().setNombre(cas.get());
@@ -243,7 +249,10 @@ public class ClasificacionController implements Initializable {
         treeview.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
             switch (event.getCode()){
                 case KeyCode.DELETE -> deleteClasificacion();
-                case KeyCode.INSERT -> insertClasificacion(false);
+                case KeyCode.INSERT -> {
+                    event.consume();
+                    insertClasificacion(false);
+                }
                 case KeyCode.END -> {
                     event.consume();
                     insertClasificacion(true);
@@ -255,8 +264,5 @@ public class ClasificacionController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
      initTreeView();
-
-
-
     }
 }

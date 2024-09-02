@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane fx:id="parentClasificacion" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.acuicultec.acuicultec.Controllers.ClasificacionController">
+<BorderPane fx:id="parentClasificacion" maxHeight="1.7976931348623157E308" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefWidth="600.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.acuicultec.acuicultec.Controllers.ClasificacionController">
    <bottom>
       <GridPane BorderPane.alignment="CENTER">
         <columnConstraints>
@@ -29,7 +29,7 @@
       <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
    </padding>
    <center>
-      <TreeView fx:id="treeview" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
+      <TreeView fx:id="treeview" prefWidth="200.0" BorderPane.alignment="CENTER" />
    </center>
    <top>
       <VBox prefHeight="84.0" prefWidth="580.0" BorderPane.alignment="CENTER">
@@ -42,7 +42,6 @@
             <Label text="Supr/Delete: Eliminar clasificacion" underline="true" />
             <Label text="Ins/Insertar: Insertar clasificacion" underline="true" />
             <Label text="Enter: Editar nombre de clasificacion" underline="true" />
-            <Label text="Fin/End: insertar clasificacion hija" underline="true" />
          </children>
       </VBox>
    </top>

@@ -36,7 +36,7 @@ public class ClasificacionTreeCell extends TextFieldTreeCell<Clasificacion> {
     @Override
     public void cancelEdit() {
         super.cancelEdit();
-        setText(getItem().getNombre());
+        setText((getItem() != null ? getItem().getNombre() : ""));
         setGraphic(null);
     }
 
