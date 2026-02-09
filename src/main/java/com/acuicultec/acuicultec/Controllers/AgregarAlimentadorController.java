@@ -1,6 +1,5 @@
 package com.acuicultec.acuicultec.Controllers;
 
-
 import com.acuicultec.acuicultec.Classes.Constants;
 import com.acuicultec.acuicultec.Models.*;
 import io.github.palexdev.materialfx.controls.*;
