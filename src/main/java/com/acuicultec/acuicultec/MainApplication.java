@@ -6,18 +6,17 @@ import javafx.application.Application;
 import javafx.event.EventHandler;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
 import javafx.scene.Parent;
-import javafx.stage.StageStyle;
-import javafx.stage.Window;
+//import javafx.stage.Window;
 
 import java.io.IOException;
 import java.sql.SQLException;
 
 /**
  * Clase principal que representa la aplicación de Acuicultec.
- * Esta clase maneja la inicialización de la aplicación, incluyendo la configuración de la escena raíz y el cambio de escenas.
  * También gestiona el arrastre de la ventana.
  */
 public class MainApplication extends Application {
@@ -28,7 +27,7 @@ public class MainApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException, SQLException {
         MainApplication.stage = stage;
-        stage.initStyle(StageStyle.UNDECORATED);
+        
         changeScene("login.fxml");
     }
     
@@ -45,6 +44,7 @@ public class MainApplication extends Application {
             stage.setScene(rootScene);
             stage.centerOnScreen();
             stage.setTitle("Acuicultec App");
+            stage.getIcons().add(new Image(MainApplication.class.getResource("images/acuilcultec.png").toExternalForm()));
             stage.show();
             UserAgentBuilder.builder()
                     .themes(JavaFXThemes.MODENA) // Optional if you don't need JavaFX's default theme, still recommended though

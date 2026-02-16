@@ -154,17 +154,5 @@
          </padding>
       </BorderPane>
    </center>
-   <top>
-      <ImageView fx:id="btnMaximize" fitHeight="32.0" fitWidth="43.0" onMouseClicked="#handleButtonMaximize" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="CENTER_RIGHT">
-         <BorderPane.margin>
-            <Insets right="15.0" top="3.0" />
-         </BorderPane.margin>
-         <image>
-            <Image url="@../images/maximize.png" />
-         </image>
-         <cursor>
-            <Cursor fx:constant="HAND" />
-         </cursor>
-      </ImageView>
-   </top>
+   
 </BorderPane>

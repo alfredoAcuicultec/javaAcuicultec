@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.acuicultec.acuicultec.Controllers.DetallesAlimentadorController"
+      spacing="10" alignment="CENTER" prefWidth="400" prefHeight="300">
+
+    <Label text="Detalles del Alimentador" style="-fx-font-size: 18; -fx-font-weight: bold;" />
+
+    <GridPane hgap="10" vgap="10">
+        <Label text="Id:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <Label fx:id="lblIdAlimentador" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Nombre:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <Label fx:id="lblNombre" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="MAC:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <Label fx:id="lblMAC" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Capacidad:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <Label fx:id="lblCapacidad" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Bateria:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <Label fx:id="lblBateria" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+        <Label text="Señal:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <Label fx:id="lblSenal" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+        
+        <Label text="Panel:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+        <Label fx:id="lblPanel" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+        <Label text="Id Rutina:" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+        <Label fx:id="lblIdRutina" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+
+        <Label text="Id Estanque:" GridPane.rowIndex="10" GridPane.columnIndex="0"/>
+        <Label fx:id="lblIdEstanque" GridPane.rowIndex="10" GridPane.columnIndex="1"/>
+
+        <Label text="Estanque:" GridPane.rowIndex="8" GridPane.columnIndex="0"/>
+        <Label fx:id="lblEstanque" GridPane.rowIndex="8" GridPane.columnIndex="1"/>
+
+        <Label text="Monitor:" GridPane.rowIndex="9" GridPane.columnIndex="0"/>
+        <Label fx:id="lblMonitor" GridPane.rowIndex="9" GridPane.columnIndex="1"/>
+
+        <Label text="Id Alimento:" GridPane.rowIndex="12" GridPane.columnIndex="0"/>
+        <Label fx:id="lblIdAlimento" GridPane.rowIndex="12" GridPane.columnIndex="1"/>
+
+        <Label text="Id Alimentador:" GridPane.rowIndex="13" GridPane.columnIndex="0"/>
+        <Label fx:id="lblIdAlimentador_disp" GridPane.rowIndex="13" GridPane.columnIndex="1"/>
+       
+
+    </GridPane>
+</VBox>

@@ -4,31 +4,31 @@ import com.acuicultec.acuicultec.Classes.ConnectionBD;
 import com.acuicultec.acuicultec.Classes.Constants;
 import com.acuicultec.acuicultec.Classes.Shorcut;
 import com.acuicultec.acuicultec.MainApplication;
-import com.sun.tools.javac.Main;
+//import com.sun.tools.javac.Main;
 import io.github.palexdev.materialfx.controls.MFXCheckbox;
 import io.github.palexdev.materialfx.controls.MFXRectangleToggleNode;
-import io.github.palexdev.materialfx.controls.MFXToggleButton;
+//import io.github.palexdev.materialfx.controls.MFXToggleButton;
 import javafx.application.Platform;
-import javafx.event.Event;
+//import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.image.ImageView;
-import javafx.scene.input.KeyCode;
+//import javafx.scene.image.ImageView;
+//import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
-import javafx.scene.layout.Background;
+//import javafx.scene.layout.Background;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
-import lombok.Getter;
+//import lombok.Getter;
 
 
 import java.awt.*;
 import java.io.File;
 import java.io.IOException;
-import java.net.ConnectException;
+//import java.net.ConnectException;
 import java.net.URL;
 import java.util.ResourceBundle;
 import java.util.Timer;
@@ -117,9 +117,10 @@ public class DashboardController implements Initializable {
     }
     @FXML
     private void handleButtonClasificacionClick(){
-        loadFXML("clasificacion.fxml");
+        loadFXML("prueba4.fxml");
     }
 
+    @SuppressWarnings("incomplete-switch")
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
 

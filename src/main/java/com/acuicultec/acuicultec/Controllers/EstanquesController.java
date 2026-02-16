@@ -4,8 +4,9 @@ import com.acuicultec.acuicultec.Classes.Constants;
 import com.acuicultec.acuicultec.Classes.Dialog;
 import com.acuicultec.acuicultec.Classes.Shorcut;
 import com.acuicultec.acuicultec.MainApplication;
-import com.acuicultec.acuicultec.Models.Alimentadores;
-import com.acuicultec.acuicultec.Models.AlimentadoresDAO;
+//import com.acuicultec.acuicultec.Models.Alimentadores;
+//import com.acuicultec.acuicultec.Models.Alimentadores;
+//import com.acuicultec.acuicultec.Models.AlimentadoresDAO;
 import com.acuicultec.acuicultec.Models.Estanques;
 import com.acuicultec.acuicultec.Models.EstanquesDAO;
 import io.github.palexdev.materialfx.controls.*;
@@ -41,28 +42,48 @@ import java.net.URL;
 import java.util.ResourceBundle;
 
 /**
- * Controlador para gestionar la vista y las acciones relacionadas con los estanques.
- * Implementa la interfaz `Initializable` para inicializar los componentes de la vista.
+ * Controlador para gestionar la vista y las acciones relacionadas con los
+ * estanques.
+ * Implementa la interfaz `Initializable` para inicializar los componentes de la
+ * vista.
  */
 public class EstanquesController implements Initializable, Shorcut {
 
     ObservableList<Estanques> obser = FXCollections.observableArrayList();
+    private boolean operationPerformed = false;
+    private boolean operationSuccess = false;
+
+    public boolean isOperationPerformed() {
+        return operationPerformed;
+    }
+
+    public boolean isOperationSuccess() {
+        return operationSuccess;
+    }
 
     // Componentes de la vista definidos en el archivo FXML
-    @FXML private BorderPane parentEstanques;
-    @FXML private MFXTableView<Estanques> tblEstanques;
-    @FXML private MFXTextField txtBusqueda;
-    @FXML private MFXButton btnAgregar;
-    @FXML private Label lblCantidad;
+    @FXML
+    private BorderPane parentEstanque;
+    @FXML
+    private MFXTableView<Estanques> tblEstanques;
+    @FXML
+    private MFXTextField txtBusqueda;
+    @FXML
+    private MFXButton btnAgregar;
+    @FXML
+    private Label lblCantidad;
+    // campos para comunicar el resultado al invocador del diálogo
 
     /**
      * Maneja el evento de agregar o modificar un estanque.
      * Abre un diálogo modal para agregar o modificar un estanque.
      *
-     * @param update Indica si se está actualizando un estanque existente (true) o agregando uno nuevo (false).
+     * @param update Indica si se está actualizando un estanque existente (true) o
+     *               agregando uno nuevo (false).
      * @return El controlador de la vista de agregar estanque.
      */
     public AgregarEstanqueController handlebtnAgregarEstanque(boolean update) {
+
         FXMLLoader loader = new FXMLLoader(MainApplication.class.getResource("fxml/agregar_estanque.fxml"));
         Node newPane = null;
         try {
@@ -70,6 +91,10 @@ public class EstanquesController implements Initializable, Shorcut {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+
+        // obtenemos el controlador para consultar el resultado al cerrar
+        AgregarEstanqueController controller = loader.getController();
+
         MFXGenericDialog dialogContent = MFXGenericDialogBuilder.build()
                 .setContent(newPane)
                 .setHeaderText(!update ? "AGREGAR ESTANQUE" : "MODIFICAR ESTANQUE")
@@ -81,41 +106,101 @@ public class EstanquesController implements Initializable, Shorcut {
                 .setDraggable(true)
                 .setTitle(!update ? "AGREGAR ESTANQUE" : "MODIFICAR ESTANQUE")
                 .setScrimPriority(ScrimPriority.WINDOW)
-                .setOwnerNode(parentEstanques)
+                .setOwnerNode(parentEstanque)
                 .setScrimOwner(true)
                 .get();
 
+        // Al cerrarse el diálogo recargamos la tabla y mostramos notificaciones según
+        // el resultado
         dialog.getScene().getWindow().addEventFilter(WindowEvent.WINDOW_HIDDEN, event -> {
+            // recargar datos siempre
             loadTableData(txtBusqueda.getText());
+
+            // si el controlador realizó alguna operación, mostramos notificación
+            try {
+                if (controller != null && controller.isOperationPerformed()) {
+                    if (controller.isOperationSuccess()) {
+                        Constants.generarNotificacion("Éxito",
+                                !update ? "Estanque registrado correctamente" : "Estanque actualizado correctamente",
+                                3).showInformation();
+                    } else {
+                        Constants.generarNotificacion("Error",
+                                !update ? "No se pudo registrar el estanque" : "No se pudo actualizar el estanque",
+                                3).showError();
+                    }
+                }
+            } catch (Exception ex) {
+                // en caso de error inesperado al leer el estado del controlador, mostramos un
+                // error genérico
+                Constants.generarNotificacion("Error", "Ocurrió un error al procesar la operación", 3).showError();
+            }
         });
 
         dialog.showDialog();
 
-        return loader.getController();
+        return controller;
     }
 
     /**
-     * Elimina el estanque seleccionado después de confirmar la acción a través de un diálogo.
+     * Elimina el estanque seleccionado después de confirmar la acción a través de
+     * un diálogo.
      *
      * @param estanque El objeto `Estanques` que se desea eliminar.
      */
-    private void deleteSelected(Estanques estanque){
-        Dialog.generateDialog(MainApplication.stage, parentEstanques,
-                Dialog.TypeDialog.WARNING, "¿Estas seguro que desea eliminar el alimentador?\n\n"
-                        + "Nombre: " + estanque.getNombre(), "Confirmar eliminación",
+    private void deleteSelected(Estanques estanque) {
+        Dialog.generateDialog(MainApplication.stage, parentEstanque,
+                Dialog.TypeDialog.WARNING, "¿Estas seguro que desea eliminar el estanque?\n\n"
+                        + "Nombre: " + estanque.getNombre(),
+                "Confirmar eliminación",
                 () -> {
                     Boolean isOk = EstanquesDAO.getInstance().delete(estanque);
-                    if (!isOk)
-                        new Alert(Alert.AlertType.ERROR, "Error al eliminar!").showAndWait();
-                    else
+                    if (!isOk) {
+                        //new Alert(Alert.AlertType.ERROR, "Error al eliminar!").showAndWait();
+                        Constants.generarNotificacion("Error", "Error al eliminar el estanque", 3).showError();
+                    } else {
                         loadTableData(txtBusqueda.getText());
-                }
-        );
+                        Constants.generarNotificacion("OK", "Estanque eliminado correctamente", 2).showInformation();
+                    }
+                });
     }
+
+    private void mostrarDetallesEstanque(Estanques estanque) {
+
+        try {
+            FXMLLoader loader = new FXMLLoader(MainApplication.class.getResource("fxml/detalles_estanque.fxml"));
+            Node content = loader.load();
+
+            DetallesEstanqueController controller = loader.getController();
+            controller.setEstanque(estanque);
+
+            MFXGenericDialog dialogContent = MFXGenericDialogBuilder.build()
+                    .setContent(content)
+                    .setHeaderText("")// TITULO DEL MODAL
+
+                    .get();
+
+            MFXStageDialog dialog = MFXGenericDialogBuilder.build(dialogContent)
+                    .toStageDialogBuilder()
+                    .initOwner(MainApplication.stage)
+                    .initModality(Modality.APPLICATION_MODAL)
+                    .setDraggable(true)
+                    .setTitle("Detalles del Estanque")
+                    .setScrimPriority(ScrimPriority.WINDOW)
+                    .setOwnerNode(parentEstanque)
+                    .setScrimOwner(true)
+                    .get();
+
+            dialog.showDialog();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     /**
      * Inicializa la tabla de estanques con las columnas y sus respectivas celdas.
      */
-    private void initTable(){
+    @SuppressWarnings("unchecked")
+    private void initTable() {
 
         MFXTableColumn<Estanques> estadoColumn = new MFXTableColumn<>("Estado", false);
         MFXTableColumn<Estanques> capacidadColumn = new MFXTableColumn<>("Capacidad", false);
@@ -145,7 +230,6 @@ public class EstanquesController implements Initializable, Shorcut {
             return cell;
         });
 
-
         accionesColumn.setRowCellFactory(x -> {
             MFXTableRowCell<Estanques, String> cell;
             try {
@@ -153,6 +237,7 @@ public class EstanquesController implements Initializable, Shorcut {
                 Node customNode = fxmlLoader.load();
                 ImageView btnEeditar = (ImageView) customNode.lookup("#btnEditar");
                 ImageView btnEliminar = (ImageView) customNode.lookup("#btnEliminar");
+                ImageView btnVer = (ImageView) customNode.lookup("#btnVer");
                 cell = new MFXTableRowCell<>(estanque -> {
                     btnEeditar.setOnMouseClicked(event -> {
                         AgregarEstanqueController controlador = handlebtnAgregarEstanque(true);
@@ -160,7 +245,10 @@ public class EstanquesController implements Initializable, Shorcut {
 
                     });
                     btnEliminar.setOnMouseClicked(event -> {
-                       deleteSelected(estanque);
+                        deleteSelected(estanque);
+                    });
+                    btnVer.setOnMouseClicked(event -> {
+                        mostrarDetallesEstanque(estanque);
                     });
                     return "";
                 });
@@ -172,22 +260,24 @@ public class EstanquesController implements Initializable, Shorcut {
             return cell;
         });
 
-
-//
+        //
         tblEstanques.widthProperty().addListener((obs, oldWidth, newWidth) -> {
             double totalWidth = tblEstanques.getWidth();
             for (var x : tblEstanques.getTableColumns())
                 x.setPrefWidth(totalWidth * 0.16);
         });
 
-
-        estadoColumn.setRowCellFactory(x -> new MFXTableRowCell<>(estanq -> estanq.getEstado() != null ? estanq.getEstado().name().equals("I") ? "Inactivo" : "Activo" : ""));
+        estadoColumn.setRowCellFactory(x -> new MFXTableRowCell<>(
+                estanq -> estanq.getEstado() != null ? estanq.getEstado().name().equals("I") ? "Inactivo" : "Activo"
+                        : ""));
         capacidadColumn.setRowCellFactory(x -> new MFXTableRowCell<>(Estanques::getCapacidad));
         densidadColumn.setRowCellFactory(x -> new MFXTableRowCell<>(Estanques::getDensidad));
         tipoColumn.setRowCellFactory(x -> new MFXTableRowCell<>(Estanques::getTipo));
-//        accionesColumn.setRowCellFactory(x -> new MFXTableRowCell<>(Estanques::getTipo));
+        // accionesColumn.setRowCellFactory(x -> new
+        // MFXTableRowCell<>(Estanques::getTipo));
 
-        tblEstanques.getTableColumns().addAll(dataColumn, estadoColumn, capacidadColumn, densidadColumn, tipoColumn, accionesColumn);
+        tblEstanques.getTableColumns().addAll(dataColumn, estadoColumn, capacidadColumn, densidadColumn, tipoColumn,
+                accionesColumn);
 
         tblEstanques.setTableRowFactory(tv -> {
             MFXTableRow<Estanques> row = new MFXTableRow<>(tblEstanques, tv);
@@ -201,7 +291,7 @@ public class EstanquesController implements Initializable, Shorcut {
      *
      * @param cad El criterio de búsqueda.
      */
-    private void loadTableData(String cad){
+    private void loadTableData(String cad) {
         obser.clear();
         obser = EstanquesDAO.getInstance().getData(cad);
         lblCantidad.setText(obser.size() + " estanques obtenidos.");
@@ -211,8 +301,10 @@ public class EstanquesController implements Initializable, Shorcut {
     /**
      * Inicializa los componentes de la vista y configura los eventos.
      *
-     * @param url La URL utilizada para resolver la ruta del archivo FXML.
-     * @param resourceBundle El conjunto de recursos utilizado para localizar el archivo FXML.
+     * @param url            La URL utilizada para resolver la ruta del archivo
+     *                       FXML.
+     * @param resourceBundle El conjunto de recursos utilizado para localizar el
+     *                       archivo FXML.
      */
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -221,13 +313,14 @@ public class EstanquesController implements Initializable, Shorcut {
         });
         initTable();
         loadTableData("");
-//
-        ImageView btnBuscar = new ImageView(new Image(String.valueOf(MainApplication.class.getResource("images/search.png"))));
+        //
+        ImageView btnBuscar = new ImageView(
+                new Image(String.valueOf(MainApplication.class.getResource("images/search.png"))));
         btnBuscar.setCursor(Cursor.HAND);
         btnBuscar.setFitHeight(24);
 
         btnBuscar.setFitWidth(24);
-        btnBuscar.setOnMouseClicked(e ->  loadTableData(txtBusqueda.getText()));
+        btnBuscar.setOnMouseClicked(e -> loadTableData(txtBusqueda.getText()));
         VBox vbox = new VBox(btnBuscar); // Coloca el StackPane dentro de un VBox
         vbox.setAlignment(Pos.CENTER);
         vbox.setCursor(Cursor.HAND);
@@ -237,15 +330,17 @@ public class EstanquesController implements Initializable, Shorcut {
         txtBusqueda.setOnKeyReleased(keyEvent -> {
             if (txtBusqueda.getText().isBlank())
                 loadTableData("");
-            if (keyEvent.getCode() == KeyCode.ENTER) loadTableData(txtBusqueda.getText());
+            if (keyEvent.getCode() == KeyCode.ENTER)
+                loadTableData(txtBusqueda.getText());
         });
     }
 
+    @SuppressWarnings("incomplete-switch")
     @Override
     public void setupShortcuts(Scene scene) {
         tblEstanques.getSelectionModel().setAllowsMultipleSelection(false);
         tblEstanques.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
-            switch (event.getCode()){
+            switch (event.getCode()) {
                 case DOWN -> {
                     Constants.moveSelectecion(tblEstanques, true);
                     event.consume();
@@ -257,10 +352,12 @@ public class EstanquesController implements Initializable, Shorcut {
             }
         });
 
-        scene.getAccelerators().put(new KeyCodeCombination(KeyCode.F, KeyCombination.CONTROL_DOWN), () -> txtBusqueda.requestFocus());
+        scene.getAccelerators().put(new KeyCodeCombination(KeyCode.F, KeyCombination.CONTROL_DOWN),
+                () -> txtBusqueda.requestFocus());
         scene.getAccelerators().put(new KeyCodeCombination(KeyCode.INSERT), () -> handlebtnAgregarEstanque(false));
         scene.getAccelerators().put(new KeyCodeCombination(KeyCode.T, KeyCombination.CONTROL_DOWN), () -> {
-            if (tblEstanques.getItems().isEmpty()) return;
+            if (tblEstanques.getItems().isEmpty())
+                return;
             tblEstanques.getSelectionModel().selectIndex(0);
             tblEstanques.scrollTo(0);
             tblEstanques.requestFocus();

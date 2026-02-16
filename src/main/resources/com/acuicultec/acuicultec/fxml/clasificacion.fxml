@@ -3,6 +3,8 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TreeView?>
+<?import javafx.scene.control.ToolBar?>
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
@@ -10,16 +12,19 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane fx:id="parentClasificacion" maxHeight="1.7976931348623157E308" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefWidth="600.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.acuicultec.acuicultec.Controllers.ClasificacionController">
+<BorderPane fx:id="parentClasificacion" maxHeight="1.7976931348623157E308" maxWidth="-Infinity"
+   minHeight="-Infinity" minWidth="-Infinity" prefWidth="600.0" xmlns="http://javafx.com/javafx/22"
+   xmlns:fx="http://javafx.com/fxml/1"
+   fx:controller="com.acuicultec.acuicultec.Controllers.ClasificacionController">
    <bottom>
       <GridPane BorderPane.alignment="CENTER">
-        <columnConstraints>
-          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-        </columnConstraints>
-        <rowConstraints>
-          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-        </rowConstraints>
+         <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+         </rowConstraints>
          <children>
             <Label fx:id="lblCantidad" text="5 Zonas registradas" />
          </children>
@@ -32,17 +37,15 @@
       <TreeView fx:id="treeview" prefWidth="200.0" BorderPane.alignment="CENTER" />
    </center>
    <top>
-      <VBox prefHeight="84.0" prefWidth="580.0" BorderPane.alignment="CENTER">
-         <children>
-            <Label alignment="CENTER" contentDisplay="CENTER" text="Atajos de teclado:" wrapText="true">
-               <font>
-                  <Font name="Segoe UI Bold" size="12.0" />
-               </font>
-            </Label>
-            <Label text="Supr/Delete: Eliminar clasificacion" underline="true" />
-            <Label text="Ins/Insertar: Insertar clasificacion" underline="true" />
-            <Label text="Enter: Editar nombre de clasificacion" underline="true" />
-         </children>
-      </VBox>
+      <ToolBar BorderPane.alignment="CENTER">
+         <items>
+            <Button text="Agregar" fx:id="btnAgregar" />
+            <Button text="Agregar hijo" fx:id="btnAgregarHijo" />
+            <Button text="Eliminar" fx:id="btnEliminar" />
+            <Button text="Activar/Desactivar" fx:id="btnEstado" />
+            <Button text="Expandir todo" fx:id="btnExpandirTodo" />
+         </items>
+      </ToolBar>
+
    </top>
 </BorderPane>

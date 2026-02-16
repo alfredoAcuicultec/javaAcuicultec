@@ -10,7 +10,9 @@
 <?import javafx.scene.text.Font?>
 
 <?import io.github.palexdev.materialfx.controls.MFXTableView?>
-<BorderPane fx:id="parentEstanques" prefHeight="538.0" prefWidth="698.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.acuicultec.acuicultec.Controllers.EstanquesController">
+<BorderPane fx:id="parentEstanque" prefHeight="538.0" prefWidth="698.0"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.acuicultec.acuicultec.Controllers.EstanquesController">
    <padding>
       <Insets left="20.0" right="20.0" />
    </padding>

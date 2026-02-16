@@ -6,17 +6,27 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane fx:id="parentAlimentador" prefHeight="538.0" prefWidth="698.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.acuicultec.acuicultec.Controllers.AlimentadorController">
+<BorderPane fx:id="parentAlimentador" prefHeight="538.0" prefWidth="698.0"
+   xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+   fx:controller="com.acuicultec.acuicultec.Controllers.AlimentadorController">
    <padding>
       <Insets left="20.0" right="20.0" />
    </padding>
    <top>
-      <BorderPane maxHeight="100.0" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+      <BorderPane maxHeight="100.0" prefHeight="200.0" prefWidth="200.0"
+         BorderPane.alignment="CENTER">
          <right>
-            <MFXButton fx:id="btnAgregar" alignment="CENTER" buttonType="RAISED" contentDisplay="CENTER" defaultButton="true" maxWidth="1.7976931348623157E308" minHeight="50.0" prefWidth="200.0" rippleColor="#948b8b" style="-fx-background-color: #0D6EFD;" text="Agregar Alimentador" textFill="WHITE" BorderPane.alignment="CENTER">
+            <MFXButton fx:id="btnAgregar" alignment="CENTER" buttonType="RAISED"
+               contentDisplay="CENTER" defaultButton="true"
+               maxWidth="1.7976931348623157E308" minHeight="50.0" prefWidth="200.0"
+               rippleColor="#948b8b" style="-fx-background-color: #0D6EFD;"
+               text="Agregar Alimentador" textFill="WHITE" BorderPane.alignment="CENTER">
                <font>
                   <Font name="Calibri Bold" size="14.0" />
                </font>
@@ -31,20 +41,24 @@
       </BorderPane>
    </top>
    <bottom>
-      <BorderPane maxHeight="100.0" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+      <BorderPane maxHeight="100.0" prefHeight="200.0" prefWidth="200.0"
+         BorderPane.alignment="CENTER">
          <left>
-            <Label fx:id="lblCantidad" contentDisplay="CENTER" prefHeight="17.0" prefWidth="312.0" text="1192 alimentadores activos" textOverrun="CLIP" BorderPane.alignment="CENTER">
+            <Label fx:id="lblCantidad" contentDisplay="CENTER" prefHeight="17.0" prefWidth="312.0"
+               text="1192 alimentadores activos" textOverrun="CLIP" BorderPane.alignment="CENTER">
                <font>
                   <Font name="Calibri Bold" size="12.0" />
                </font>
             </Label>
          </left>
          <right>
-            <Label fx:id="lblUltimaMod" alignment="CENTER_RIGHT" contentDisplay="CENTER" text="Utlima modificación: 15 de julio 2024" BorderPane.alignment="CENTER" />
+            <Label fx:id="lblUltimaMod" alignment="CENTER_RIGHT" contentDisplay="CENTER"
+               text="Última modificación: 15 de julio 2024" BorderPane.alignment="CENTER" />
          </right>
       </BorderPane>
    </bottom>
    <center>
-      <MFXTableView fx:id="tblAlimentador" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" BorderPane.alignment="CENTER" />
+      <MFXTableView fx:id="tblAlimentador" maxHeight="1.7976931348623157E308"
+         maxWidth="1.7976931348623157E308" BorderPane.alignment="CENTER" />
    </center>
 </BorderPane>

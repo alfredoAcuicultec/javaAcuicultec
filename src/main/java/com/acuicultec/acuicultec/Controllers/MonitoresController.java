@@ -125,6 +125,7 @@ public class MonitoresController implements Initializable, Shorcut {
     /**
      * Inicializa la tabla con las columnas requeridas
      */
+    @SuppressWarnings("unchecked")
     private void initTable(){
         MFXTableColumn<Monitores> idhex = new MFXTableColumn<>("ID HEX", false);
         MFXTableColumn<Monitores> macColumn = new MFXTableColumn<>("MAC ADDRESS", true);
@@ -240,6 +241,7 @@ public class MonitoresController implements Initializable, Shorcut {
 
     }
 
+    @SuppressWarnings("incomplete-switch")
     @Override
     public void setupShortcuts(Scene scene) {
         tblMonitores.getSelectionModel().setAllowsMultipleSelection(false);

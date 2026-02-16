@@ -2,14 +2,14 @@ package com.acuicultec.acuicultec.Models;
 
 import com.acuicultec.acuicultec.Classes.ConnectionBD;
 import com.acuicultec.acuicultec.Classes.Constants;
-import io.github.palexdev.materialfx.controls.MFXTableColumn;
-import io.github.palexdev.materialfx.controls.cell.MFXTableRowCell;
+//import io.github.palexdev.materialfx.controls.MFXTableColumn;
+//import io.github.palexdev.materialfx.controls.cell.MFXTableRowCell;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import javafx.geometry.Pos;
+//import javafx.geometry.Pos;
 
 import java.sql.Connection;
-import java.sql.PreparedStatement;
+//import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;

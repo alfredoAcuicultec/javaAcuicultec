@@ -1,233 +1,174 @@
 package com.acuicultec.acuicultec.Models;
 
 import com.acuicultec.acuicultec.Classes.ConnectionBD;
-import javafx.collections.ObservableList;
-
+//import javafx.collections.ObservableList;
+import java.sql.ResultSet;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
-import java.sql.ResultSet;
+//import java.sql.PreparedStatement;
+//import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.*;
-import java.util.stream.Collectors;
-import java.util.stream.IntStream;
+//import java.util.ArrayList;
+//import java.util.Objects;
+import java.util.ArrayList;
+//import java.sql.Connection;
+//import java.sql.PreparedStatement;
+//import java.sql.ResultSet;
+//import java.sql.SQLException;
+import java.sql.Statement;
 
 /**
- * La clase `ClasificacionDAO` implementa la interfaz `CRUD` para gestionar las operaciones de la entidad `Clasificacion` en la base de datos.
- * Esta clase sigue el patrón Singleton para asegurar que solo exista una instancia de `ClasificacionDAO`.
+ * DAO para Clasificacion con manejo de generated keys en insert local y
+ * replicación a cloud.
  */
-public class ClasificacionDAO implements CRUD<Clasificacion> {
+public class ClasificacionDAO {
 
-    private ClasificacionDAO(){
-    }
     private static ClasificacionDAO instance;
 
-    public static ClasificacionDAO getInstance(){
-        if (instance == null)
+    private ClasificacionDAO() {
+    }
+
+    public static ClasificacionDAO getInstance() {
+        if (instance == null) {
             instance = new ClasificacionDAO();
+        }
         return instance;
     }
 
-    /**
-     * Obtiene el padre de una clasificación específica.
-     *
-     * @param cla     Identificador de la tabla de clasificación.
-     * @param idPadre Identificador del padre.
-     * @return La instancia de `Clasificacion` que representa al padre.
-     */
-    public Clasificacion getPadre(int cla, int idPadre){
-        Clasificacion clasificacion = new Clasificacion();
-        try(ResultSet rs = ConnectionBD.Consulta( "SELECT * FROM CLASIFICACION" + cla + "where idclasificacion" + cla + " = " + idPadre)){
-            if(rs.next()){
-                clasificacion.setIdClasificacion(rs.getInt(1));
-                clasificacion.setNombre(rs.getString(2));
-                clasificacion.setActivo(rs.getInt(3) == 1);
-                clasificacion.setIdPadre(rs.getMetaData().getColumnCount() == 4 ? rs.getInt(4) : 0);
-                clasificacion.setIdTabla(cla);
-            }
-        }catch (SQLException e){
-            System.out.println(e.getMessage());
-        }
-        return clasificacion;
-    }
-
-    /**
-     * Obtiene los hijos de una clasificación específica.
-     *
-     * @param cla     Identificador de la tabla de clasificación.
-     * @param idPadre Identificador del padre.
-     * @param padre   Instancia de `Clasificacion` que representa al padre.
-     * @return Lista de instancias de `Clasificacion` que representan a los hijos.
-     */
-    public ArrayList<Clasificacion> getHijos(int cla, int idPadre, Clasificacion padre){
+    public ArrayList<Clasificacion> getClasificacion(int nivel) {
         ArrayList<Clasificacion> lista = new ArrayList<>();
-        try(ResultSet rs = ConnectionBD.Consulta( "SELECT * FROM CLASIFICACION" + cla + " where idclasificacion" + (cla - 1) + " = " + idPadre)){
-            while(rs.next()){
-                Clasificacion clasificacion = new Clasificacion();
-                clasificacion.setIdClasificacion(rs.getInt(1));
-                clasificacion.setNombre(rs.getString(2));
-                clasificacion.setActivo(rs.getInt(3) == 1);
-                clasificacion.setIdPadre(rs.getMetaData().getColumnCount() == 4 ? rs.getInt(4) : 0);
-                clasificacion.setPadre(padre);
-                clasificacion.setIdTabla(cla);
-                if (rs.getMetaData().getColumnCount() == 4 && cla + 1 <= 5)
-                    clasificacion.setHijos(getHijos(cla + 1,rs.getInt(1), clasificacion));
-                lista.add(clasificacion);
+        String sql = "SELECT * FROM clasificacion" + nivel;
+        try (ResultSet rs = ConnectionBD.Consulta(sql)) {
+            while (rs.next()) {
+                Clasificacion c = new Clasificacion();
+                c.setIdClasificacion(rs.getInt(1));// idclasificacionN
+                c.setNombre(rs.getString(2)); // nombre
+                c.setActivo(rs.getInt(3) == 1); // activo
+                if (rs.getMetaData().getColumnCount() == 4) {
+                    c.setIdPadre(rs.getInt(4)); // idclasificacion(N-1)
+                } else {
+                    c.setIdPadre(0);
+                }
+                c.setIdTabla(nivel);
+                lista.add(c);
             }
-            for (Clasificacion c : lista){
-                ArrayList<Clasificacion> hermanos = new ArrayList<>(lista);
-                hermanos.remove(c);
-                c.setHermanos(hermanos);
-            }
-        }catch (SQLException e){
-            System.out.println(e.getMessage());
+        } catch (Exception e) {
+            System.out.println("Error en getClasificacion: " + e.getMessage());
         }
         return lista;
     }
 
-    /**
-     * Obtiene todas las clasificaciones de una tabla específica.
-     *
-     * @param cla Identificador de la tabla de clasificación.
-     * @return Lista de instancias de `Clasificacion` que representan las clasificaciones.
-     */
-    public ArrayList<Clasificacion> getClasificacion(int cla){
+    public boolean insert(Clasificacion data) {
+        if (data == null)
+            return false;
 
-        ArrayList<Clasificacion> lista = new ArrayList<>();
-        try(ResultSet rs = ConnectionBD.Consulta( "SELECT * FROM CLASIFICACION" + cla)){
-            while(rs.next()){
-                Clasificacion clasificacion = new Clasificacion();
-                clasificacion.setIdClasificacion(rs.getInt(1));
-                clasificacion.setNombre(rs.getString(2));
-                clasificacion.setActivo(rs.getInt(3) == 1);
-                int idPadre = rs.getMetaData().getColumnCount() == 4 ? rs.getInt(4) : 0;
-                clasificacion.setIdPadre(idPadre);
-                clasificacion.setIdTabla(cla);
-                if (idPadre != 0)
-                    clasificacion.setPadre(getPadre(cla - 1, idPadre));
-                clasificacion.setHijos(getHijos(cla + 1,rs.getInt(1), clasificacion));
+        String sqlLocal;
+        Object[] paramsLocal;
 
-                lista.add(clasificacion);
-            }
-            for (Clasificacion c : lista){
-                ArrayList<Clasificacion> hermanos = new ArrayList<>(lista);
-                hermanos.remove(c);
-                c.setHermanos(hermanos);
-            }
-        }catch (SQLException e){
-            System.out.println(e.getMessage());
+        if (data.getIdPadre() == 0) {
+            sqlLocal = "INSERT INTO clasificacion" + data.getIdTabla() + " (nombre, activo) VALUES (?, ?)";
+            paramsLocal = new Object[] { data.getNombre(), data.isActivo() ? 1 : 0 };
+        } else {
+            sqlLocal = "INSERT INTO clasificacion" + data.getIdTabla() +
+                    " (nombre, activo, idclasificacion" + (data.getIdTabla() - 1) + ") VALUES (?, ?, ?)";
+            paramsLocal = new Object[] { data.getNombre(), data.isActivo() ? 1 : 0, data.getIdPadre() };
         }
-       return lista;
-    }
 
+        // 1) Insert local y obtener generated key
+        Connection connLocal = ConnectionBD.getConexion();
+        if (connLocal == null) {
+            System.out.println("No hay conexión local disponible");
+            return false;
+        }
 
-    @Override
-    public ObservableList<Clasificacion> getData(String cad) {
-        return null;
-    }
-
-    /**
-     *  Inserta una nueva clasificación en la tabla clasificacion .
-     * @param data Clasificacion a insertar
-     * @return retorna true si se inserta correctamente.
-     */
-    @Override
-    public Boolean insert(Clasificacion data) {
-        String sql = data.getIdPadre() == 0 ? "INSERT INTO clasificacion?(nombre, activo) values(?,?)" : "INSERT INTO clasificacion?(nombre, activo, idclasificacion?) values(?,?,?)";
-//        PreparedStatement preparedStatement = null;
-        try {
-//            preparedStatement = ConnectionBD.getConexion().prepareStatement(sql);
-//            preparedStatement.setInt(1, data.getIdTabla());
-//
-//            if (data.getIdPadre() != 0){
-//                preparedStatement.setInt(2, data.getIdTabla() - 1);
-//                preparedStatement.setString(3, data.getNombre());
-//                preparedStatement.setInt(4, data.isActivo() ? 1 : 0);
-//                preparedStatement.setInt(5, data.getIdPadre());
-//            }else{
-//                preparedStatement.setString(2, data.getNombre());
-//                preparedStatement.setInt(3, data.isActivo() ? 1 : 0);
-//            }
-//            return preparedStatement.executeUpdate() > 0;
-            Object[] info = new Object[]{
-                    data.getIdTabla(),
-                    data.getNombre(),
-                    (data.isActivo() ? 1 : 0),
-            };
-            if (data.getIdPadre() != 0){
-                info = new Object[]{
-                        data.getIdTabla(),
-                        data.getIdTabla() -1,
-                        data.getNombre(),
-                        (data.isActivo() ? 1 : 0),
-                        data.getIdPadre()
-                };
+        try (PreparedStatement ps = connLocal.prepareStatement(sqlLocal, Statement.RETURN_GENERATED_KEYS)) {
+            // set params
+            for (int i = 0; i < paramsLocal.length; i++) {
+                ps.setObject(i + 1, paramsLocal[i]);
             }
 
-            return  ConnectionBD.executeUpdate(new Connection[]{ConnectionBD.getConexion(), ConnectionBD.getConexionCloud()}, sql, info, true);
+            int affected = ps.executeUpdate();
+            if (affected == 0) {
+                connLocal.rollback();
+                System.out.println("Insert local no afectó filas");
+                return false;
+            }
+
+            try (ResultSet keys = ps.getGeneratedKeys()) {
+                if (keys != null && keys.next()) {
+                    int generatedId = keys.getInt(1);
+                    data.setIdClasificacion(generatedId); // asignamos el id al objeto en memoria
+                } else {
+                    connLocal.rollback();
+                    System.out.println("No se obtuvo generated key en local");
+                    return false;
+                }
+            }
+
+            // commit local
+            connLocal.commit();
         } catch (SQLException e) {
-            System.out.println("Error al insertar clasificacion, " + e.getMessage());
+            try {
+                if (connLocal != null)
+                    connLocal.rollback();
+            } catch (SQLException ex) {
+                /* ignore */ }
+            System.out.println("Error al insertar en local: " + e.getMessage());
+            return false;
+        }
+
+        // 2) Intentar replicar en cloud (si existe). No necesitamos generated key de la
+        // cloud.
+        Connection connCloud = ConnectionBD.getConexionCloud();
+        if (connCloud != null) {
+            try {
+                boolean okCloud = ConnectionBD.executeUpdate(
+                        new Connection[] { connCloud },
+                        sqlLocal,
+                        paramsLocal,
+                        true);
+                if (!okCloud) {
+                    System.out.println(
+                            "Insert en cloud falló, pero local insertado (id=" + data.getIdClasificacion() + ")");
+                }
+            } catch (SQLException e) {
+                System.out.println("Error al insertar en cloud: " + e.getMessage());
+            }
+        } else {
+            System.out.println("Insert local OK (no hay cloud): id=" + data.getIdClasificacion());
+        }
+
+        return true;
+    }
+
+    public boolean update(Clasificacion data) {
+        String sql = "UPDATE clasificacion" + data.getIdTabla() +
+                " SET nombre = ?, activo = ? WHERE idclasificacion" + data.getIdTabla() + " = ?";
+        Object[] params = { data.getNombre(), data.isActivo() ? 1 : 0, data.getIdClasificacion() };
+        try {
+            return ConnectionBD.executeUpdate(
+                    new Connection[] { ConnectionBD.getConexion(), ConnectionBD.getConexionCloud() },
+                    sql, params, true);
+        } catch (SQLException e) {
+            System.out.println("Error al actualizar: " + e.getMessage());
             return false;
         }
     }
 
-    /**
-     * Actualiza la informacion de una clasificacion
-     * @param data Informacion a actualizar
-     * @return retorna true si se modifica correctamente
-     */
-    @Override
-    public Boolean update(Clasificacion data) {
-        String sql =  "UPDATE clasificacion? set nombre = ?, activo = ? WHERE idclasificacion? = ?";
-//        PreparedStatement preparedStatement = null;
+    public boolean delete(Clasificacion data) {
+        String sql = "DELETE FROM clasificacion" + data.getIdTabla() +
+                " WHERE idclasificacion" + data.getIdTabla() + " = ?";
+        Object[] params = { data.getIdClasificacion() };
         try {
-//            preparedStatement = ConnectionBD.getConexion().prepareStatement(sql);
-//            preparedStatement.setInt(1, data.getIdTabla());
-//            preparedStatement.setString(2, data.getNombre());
-//            preparedStatement.setInt(3, data.isActivo() ? 1 : 0);
-//            preparedStatement.setInt(4, data.getIdTabla());
-//            preparedStatement.setInt(5, data.getIdClasificacion());
-//
-//            return preparedStatement.executeUpdate() > 0;
-            return  ConnectionBD.executeUpdate(new Connection[]{ConnectionBD.getConexion(), ConnectionBD.getConexionCloud()}, sql,
-                    new Object[]{
-                            data.getIdTabla(),
-                            data.getNombre(),
-                            data.isActivo(),
-                            (data.isActivo() ? 1 : 0),
-                            data.getIdTabla(),
-                            data.getIdClasificacion()
-                    }, true);
+            return ConnectionBD.executeUpdate(
+                    new Connection[] { ConnectionBD.getConexion(), ConnectionBD.getConexionCloud() },
+                    sql, params, true);
         } catch (SQLException e) {
-            System.out.println("Error al actualizar clasificacion, " + e.getMessage());
+            System.out.println("Error al eliminar: " + e.getMessage());
             return false;
         }
     }
 
-    /**
-     * Elimina una clasificacion
-     * @param data Clasificacion a eliminar
-     * @return retorna true si se elimina correctamente.
-     */
-    @Override
-    public Boolean delete(Clasificacion data) {
-        String sql = "DELETE FROM clasificacion? where idclasificacion? = ?";
-//        PreparedStatement preparedStatement = null;
-        try {
-//            preparedStatement = ConnectionBD.getConexion().prepareStatement(sql);
-//            preparedStatement.setInt(1, data.getIdTabla());
-//            preparedStatement.setInt(2, data.getIdTabla());
-//            preparedStatement.setInt(3, data.getIdClasificacion());
-//            return preparedStatement.executeUpdate() > 0;
-
-            return  ConnectionBD.executeUpdate(new Connection[]{ConnectionBD.getConexion(), ConnectionBD.getConexionCloud()}, sql,
-                    new Object[]{
-                           data.getIdTabla(),
-                           data.getIdTabla(),
-                            data.getIdClasificacion()
-                    }, true);
-        } catch (SQLException e) {
-            System.out.println("Error al eliminar clasificacion, " + e.getMessage());
-            return false;
-        }
-    }
+    // getClasificacion(nivel) lo puedes implementar con SELECT * FROM
+    // clasificacionN
 }

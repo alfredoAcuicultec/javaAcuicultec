@@ -4,7 +4,7 @@ module com.acuicultec.acuicultec {
     requires MaterialFX;
     requires jdk.compiler;
     requires java.sql;
-    requires mysql.connector.j;
+    //requires mysql.connector.j;
     requires static lombok;
     requires org.controlsfx.controls;
     requires javafx.web;

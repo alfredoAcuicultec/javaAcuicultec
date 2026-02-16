@@ -1,0 +1,10 @@
+UPDATE clasificacion1 SET nombre = 'Granja Francisco Villa', activo = 1 WHERE idclasificacion1 = 6;
+UPDATE clasificacion1 SET nombre = 'Granja Francisco Villa', activo = 0 WHERE idclasificacion1 = 6;
+UPDATE clasificacion1 SET nombre = 'Granja Francisco Villa', activo = 1 WHERE idclasificacion1 = 6;
+UPDATE clasificacion1 SET nombre = 'Granja Francisco Villa', activo = 0 WHERE idclasificacion1 = 6;
+UPDATE clasificacion1 SET nombre = 'Granja Francisco Villa', activo = 1 WHERE idclasificacion1 = 6;
+UPDATE clasificacion1 SET nombre = 'Granja Francisco Villa', activo = 0 WHERE idclasificacion1 = 6;
+UPDATE clasificacion1 SET nombre = 'Granja Francisco Villa', activo = 1 WHERE idclasificacion1 = 6;
+UPDATE clasificacion1 SET nombre = 'Granja Francisco Villa', activo = 0 WHERE idclasificacion1 = 6;
+UPDATE clasificacion1 SET nombre = 'Granja Francisco Villa', activo = 1 WHERE idclasificacion1 = 6;
+UPDATE clasificacion1 SET nombre = 'Granja Francisco Villa', activo = 0 WHERE idclasificacion1 = 6;

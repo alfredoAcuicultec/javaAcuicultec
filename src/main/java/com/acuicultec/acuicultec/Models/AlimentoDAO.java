@@ -45,7 +45,7 @@ public class AlimentoDAO implements CRUD<Alimento>{
 
     @Override
     public Boolean insert(Alimento data) {
-        String sql = "INSERT INTO alimento(cantidad_total, idmarcas_alimento) values(?,?)";
+        String sql = "INSERT INTO alimento(cantidad_total, idmarcas_alimento) values(?,?,?)";
         try {
             return ConnectionBD.executeUpdate(new Connection[]{ConnectionBD.getConexion(), ConnectionBD.getConexionCloud()}, sql,
                     new Object[]{

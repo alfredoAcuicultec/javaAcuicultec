@@ -6,77 +6,102 @@
 <?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ProgressIndicator?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="350.0" style="-fx-background-color: #fff;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.acuicultec.acuicultec.Controllers.LoginController">
-   <top>
-      <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
-         <children>
-            <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@../images/katanalogo.png" />
-               </image>
-               <cursor>
-                  <Cursor fx:constant="HAND" />
-               </cursor>
-            </ImageView>
-            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Administrador">
-               <font>
-                  <Font name="Calibri Bold" size="29.0" />
-               </font>
-            </Text>
-            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Base de datos Acuicultec">
-               <font>
-                  <Font name="Calibri" size="18.0" />
-               </font>
-            </Text>
-         </children>
-      </VBox>
-   </top>
-   <center>
-      <VBox alignment="TOP_CENTER" prefHeight="200.0" prefWidth="100.0" spacing="10.0" BorderPane.alignment="CENTER">
-         <children>
-            <Label maxWidth="200.0" text="Usuario">
-               <font>
-                  <Font name="Segoe UI" size="15.0" />
-               </font>
-            </Label>
-            <TextField fx:id="username" maxWidth="200.0" minHeight="40.0" promptText="Ingresa tu usuario">
-               <font>
-                  <Font name="Segoe UI" size="15.0" />
-               </font>
-            </TextField>
-            <Label maxWidth="200.0" text="Contraseña" textFill="#545454">
-               <font>
-                  <Font name="Segoe UI" size="15.0" />
-               </font>
-            </Label>
-            <PasswordField fx:id="passwd" maxWidth="200.0" minHeight="40.0" promptText="Ingresa tu contraseña">
-               <font>
-                  <Font name="Segoe UI" size="15.0" />
-               </font>
-            </PasswordField>
-            <Text fx:id="lblIncorrect" fill="#da0000" text="Datos incorrectos" visible="false" />
-            <MFXCheckbox fx:id="cmbRemember" gap="2.0" maxWidth="200.0" text="Recuerdame" textExpand="true" wrapText="true">
-               <font>
-                  <Font name="Segoe UI" size="13.0" />
-               </font>
-            </MFXCheckbox>
-            <MFXButton fx:id="button" alignment="CENTER" buttonType="RAISED" defaultButton="true" depthLevel="LEVEL1" minHeight="40.0" onAction="#handleButtonClick" prefWidth="200.0" rippleAnimateBackground="false" rippleColor="#0a3780" style="-fx-background-color: #6C757D;" text="Iniciar Sesión" textFill="WHITE" textOverrun="WORD_ELLIPSIS">
-               <font>
-                  <Font name="Calibri Bold" size="13.0" />
-               </font>
-            </MFXButton>
-         </children>
-         <BorderPane.margin>
-            <Insets top="30.0" />
-         </BorderPane.margin>
-      </VBox>
-   </center>
-</BorderPane>
+<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.acuicultec.acuicultec.Controllers.LoginController" fx:id="rootStack">
+
+    <!-- Contenido principal (tu BorderPane original) -->
+    <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity"
+                prefHeight="500.0" prefWidth="350.0" style="-fx-background-color: #fff;" fx:id="mainBorder">
+        <top>
+            <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
+                <children>
+                    <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+                        <image>
+                            <Image url="@../images/katanalogo.png" />
+                        </image>
+                        <cursor>
+                            <Cursor fx:constant="HAND" />
+                        </cursor>
+                    </ImageView>
+                    <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Administrador">
+                        <font>
+                            <Font name="Calibri Bold" size="29.0" />
+                        </font>
+                    </Text>
+                    <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Base de datos Acuicultec">
+                        <font>
+                            <Font name="Calibri" size="18.0" />
+                        </font>
+                    </Text>
+                </children>
+            </VBox>
+        </top>
+        <center>
+            <VBox alignment="TOP_CENTER" prefHeight="200.0" prefWidth="100.0" spacing="10.0" BorderPane.alignment="CENTER">
+                <children>
+                    <Label maxWidth="200.0" text="Usuario">
+                        <font>
+                            <Font name="Segoe UI" size="15.0" />
+                        </font>
+                    </Label>
+                    <TextField fx:id="username" maxWidth="200.0" minHeight="40.0" promptText="Ingresa tu usuario">
+                        <font>
+                            <Font name="Segoe UI" size="15.0" />
+                        </font>
+                    </TextField>
+                    <Label maxWidth="200.0" text="Contraseña" textFill="#545454">
+                        <font>
+                            <Font name="Segoe UI" size="15.0" />
+                        </font>
+                    </Label>
+                    <PasswordField fx:id="passwd" maxWidth="200.0" minHeight="40.0" promptText="Ingresa tu contraseña">
+                        <font>
+                            <Font name="Segoe UI" size="15.0" />
+                        </font>
+                    </PasswordField>
+                    <Text fx:id="lblIncorrect" fill="#da0000" text="Datos incorrectos" visible="false" />
+                    <MFXCheckbox fx:id="cmbRemember" gap="2.0" maxWidth="200.0" text="Recuerdame" textExpand="true" wrapText="true">
+                        <font>
+                            <Font name="Segoe UI" size="13.0" />
+                        </font>
+                    </MFXCheckbox>
+                    <MFXButton fx:id="button" alignment="CENTER" buttonType="RAISED" defaultButton="true" depthLevel="LEVEL1" minHeight="40.0"
+                               onAction="#handleButtonClick" prefWidth="200.0" rippleAnimateBackground="false" rippleColor="#0a3780"
+                               style="-fx-background-color: #6C757D;" text="Iniciar Sesión" textFill="WHITE" textOverrun="WORD_ELLIPSIS">
+                        <font>
+                            <Font name="Calibri Bold" size="13.0" />
+                        </font>
+                    </MFXButton>
+                </children>
+                <BorderPane.margin>
+                    <Insets top="30.0" />
+                </BorderPane.margin>
+            </VBox>
+        </center>
+    </BorderPane>
+
+    <!-- Overlay de carga (invisible por defecto) -->
+    <AnchorPane fx:id="loadingOverlay" visible="false" pickOnBounds="true"
+                style="-fx-background-color: rgba(0,0,0,0.45);">
+        <children>
+            <VBox alignment="CENTER" spacing="10.0"
+                  AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0"
+                  AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+                <ProgressIndicator fx:id="progressIndicator" prefWidth="64.0" prefHeight="64.0" />
+                <Label fx:id="lblLoading" text="Cargando..." style="-fx-text-fill: white; -fx-font-size: 14px;" />
+            </VBox>
+        </children>
+    </AnchorPane>
+
+</StackPane>

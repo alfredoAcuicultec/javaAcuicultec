@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import io.github.palexdev.materialfx.controls.MFXButton?>
+<?import io.github.palexdev.materialfx.controls.MFXTableView?>
+<?import io.github.palexdev.materialfx.controls.MFXTextField?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TreeView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+
+<BorderPane fx:id="parentClasificacion" maxHeight="1.7976931348623157E308" maxWidth="-Infinity"
+   minHeight="-Infinity" minWidth="-Infinity" prefHeight="580.0" prefWidth="699.0"
+   xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+   fx:controller="com.acuicultec.acuicultec.Controllers.ClasificacionController">
+
+   <padding>
+      <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+   </padding>
+
+   <center>
+      <VBox spacing="6.0" BorderPane.alignment="CENTER">
+         <children>
+            <!-- TreeView con fuente más grande y que crece verticalmente -->
+            <TreeView fx:id="treeview"
+               prefWidth="200.0"
+               VBox.vgrow="ALWAYS"
+               style="-fx-font-size: 20px; -fx-padding: 4;" />
+            <!-- Label debajo del TreeView -->
+            <Label fx:id="lblCantidad"
+               prefHeight="27.0"
+               prefWidth="179.0"
+               text="0 clasificaciones registradas"
+               style="-fx-padding: 6 0 0 4; -fx-font-size: 12px;" />
+         </children>
+      </VBox>
+   </center>
+
+   <left>
+      <VBox prefHeight="530.0" prefWidth="187.0" BorderPane.alignment="CENTER">
+         <children>
+            <MFXButton fx:id="btnAgregar" alignment="CENTER" buttonType="RAISED"
+               contentDisplay="CENTER" defaultButton="true"
+               maxWidth="1.7976931348623157E308" minHeight="50.0" prefWidth="200.0"
+               rippleColor="#948b8b" style="-fx-background-color: #0D6EFD; -fx-cursor: HAND;"
+               text="Agregar" textFill="WHITE" BorderPane.alignment="CENTER">
+               <VBox.margin>
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+               </VBox.margin>
+               <font>
+                  <Font name="Calibri Bold" size="14.0" />
+               </font>
+            </MFXButton>
+            <MFXButton fx:id="btnAgregarHijo" alignment="CENTER" buttonType="RAISED"
+               contentDisplay="CENTER" defaultButton="true"
+               maxWidth="1.7976931348623157E308" minHeight="50.0" prefWidth="200.0"
+               rippleColor="#948b8b" style="-fx-background-color: #0D6EFD; -fx-cursor: HAND;"
+               text="Agregar hijo" textFill="WHITE" BorderPane.alignment="CENTER">
+               <VBox.margin>
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+               </VBox.margin>
+               <font>
+                  <Font name="Calibri Bold" size="14.0" />
+               </font>
+            </MFXButton>
+            <MFXButton fx:id="btnEliminar" alignment="CENTER" buttonType="RAISED"
+               contentDisplay="CENTER" defaultButton="true"
+               maxWidth="1.7976931348623157E308" minHeight="50.0" prefWidth="200.0"
+               rippleColor="#948b8b" style="-fx-background-color: #0D6EFD; -fx-cursor: HAND;"
+               text="Eliminar" textFill="WHITE" BorderPane.alignment="CENTER">
+               <VBox.margin>
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+               </VBox.margin>
+               <font>
+                  <Font name="Calibri Bold" size="14.0" />
+               </font>
+            </MFXButton>
+            <MFXButton fx:id="btnEstado" alignment="CENTER" buttonType="RAISED"
+               contentDisplay="CENTER" defaultButton="true"
+               maxWidth="1.7976931348623157E308" minHeight="50.0" prefWidth="200.0"
+               rippleColor="#948b8b" style="-fx-background-color: #0D6EFD; -fx-cursor: HAND;"
+               text="Activar/Desactivar" textFill="WHITE" BorderPane.alignment="CENTER">
+               <VBox.margin>
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+               </VBox.margin>
+               <font>
+                  <Font name="Calibri Bold" size="14.0" />
+               </font>
+            </MFXButton>
+            
+         </children>
+      </VBox>
+   </left>
+</BorderPane>

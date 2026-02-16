@@ -32,7 +32,7 @@ import javafx.scene.input.KeyCodeCombination;
 import javafx.scene.input.KeyCombination;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.Region;
+//import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.WindowEvent;
@@ -113,6 +113,7 @@ public class SondasController implements Initializable, Shorcut {
     /**
      * Inicializa la tabla de sondas con las columnas y sus respectivas celdas.
      */
+    @SuppressWarnings("unchecked")
     private void initTable(){
         MFXTableColumn<Sondas> identificadorColumn = new MFXTableColumn<>("ID Sonda", true);
         MFXTableColumn<Sondas> macColumn = new MFXTableColumn<>("MAC", true);
@@ -424,6 +425,7 @@ public class SondasController implements Initializable, Shorcut {
 
     }
 
+    @SuppressWarnings("incomplete-switch")
     @Override
     public void setupShortcuts(Scene scene) {
         tblSondas.getSelectionModel().setAllowsMultipleSelection(false);

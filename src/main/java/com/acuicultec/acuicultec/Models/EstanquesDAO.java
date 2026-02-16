@@ -1,43 +1,49 @@
 package com.acuicultec.acuicultec.Models;
 
 import com.acuicultec.acuicultec.Classes.ConnectionBD;
-import com.acuicultec.acuicultec.Classes.Constants;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 
 import java.sql.*;
 import java.util.ArrayList;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+
+import com.acuicultec.acuicultec.Classes.Constants;
 
 /**
- * La clase `EstanquesDAO` implementa la interfaz `CRUD` para realizar operaciones CRUD en la base de datos
+ * La clase `EstanquesDAO` implementa la interfaz `CRUD` para realizar
+ * operaciones CRUD en la base de datos
  * relacionadas con la entidad `Estanques`.
  */
 public class EstanquesDAO implements CRUD<Estanques> {
 
-    private EstanquesDAO(){
+    private EstanquesDAO() {
 
     }
+
     private static EstanquesDAO instance;
 
-    public static EstanquesDAO getInstance(){
+    public static EstanquesDAO getInstance() {
         if (instance == null) {
             instance = new EstanquesDAO();
         }
         return instance;
     }
 
-
     /**
-     * Obtiene una lista observable de objetos `Estanques` basada en una cadena de consulta.
+     * Obtiene una lista observable de objetos `Estanques` basada en una cadena de
+     * consulta.
      *
      * @param cad la cadena de consulta para filtrar los datos.
      * @return una lista observable de objetos `Estanques`.
      */
     @Override
     public ObservableList<Estanques> getData(String cad) {
-        try(ResultSet rs = ConnectionBD.Consulta("select * from estanques where nombre like '%"+cad+"%'")){
+        try (ResultSet rs = ConnectionBD.Consulta("select * from estanques where nombre like '%" + cad + "%'")) {
             ArrayList<Estanques> temp = new ArrayList<>();
-            while(rs.next()){
+            while (rs.next()) {
                 Estanques estanque = new Estanques();
                 estanque.setIdEstanque(rs.getInt("idestanque"));
                 estanque.setNombre(rs.getString("nombre"));
@@ -54,8 +60,9 @@ public class EstanquesDAO implements CRUD<Estanques> {
                 temp.add(estanque);
             }
             return FXCollections.observableArrayList(temp);
-        }catch (SQLException e){
+        } catch (SQLException e) {
             System.out.printf("Error GetData Estanques, " + e.getMessage());
+            Logger.getLogger(EstanquesDAO.class.getName()).log(Level.SEVERE, null, e);
             return null;
         }
 
@@ -67,10 +74,10 @@ public class EstanquesDAO implements CRUD<Estanques> {
      * @param id el ID del estanque.
      * @return el objeto `Estanques` correspondiente al ID proporcionado.
      */
-    public Estanques getDataById(int id){
-        try(ResultSet rs = ConnectionBD.Consulta("select * from estanques where idestanque = " + id)){
+    public Estanques getDataById(int id) {
+        try (ResultSet rs = ConnectionBD.Consulta("select * from estanques where idestanque = " + id)) {
             Estanques estanque = new Estanques();
-            if(rs.next()){
+            if (rs.next()) {
                 estanque.setIdEstanque(rs.getInt("idestanque"));
                 estanque.setNombre(rs.getString("nombre"));
                 estanque.setCapacidad(rs.getString("capacidad"));
@@ -85,7 +92,7 @@ public class EstanquesDAO implements CRUD<Estanques> {
                 estanque.setHectarea(rs.getDouble("hectarea"));
             }
             return estanque;
-        }catch (SQLException e){
+        } catch (SQLException e) {
             System.out.println(e.getMessage());
             return null;
         }
@@ -98,11 +105,12 @@ public class EstanquesDAO implements CRUD<Estanques> {
      * @param idClasficacion el ID de la clasificación.
      * @return una lista de objetos `Estanques` que coinciden con la clasificación.
      */
-    public ArrayList<Estanques> getEstanquesByClasficacion(int idTabla, int idClasficacion){
-        try(ResultSet rs = ConnectionBD.Consulta("select * from estanques where idclasificacion" + idTabla +" = "+idClasficacion)){
+    public ArrayList<Estanques> getEstanquesByClasficacion(int idTabla, int idClasficacion) {
+        try (ResultSet rs = ConnectionBD
+                .Consulta("select * from estanques where idclasificacion" + idTabla + " = " + idClasficacion)) {
             ArrayList<Estanques> lista = new ArrayList<>();
 
-            while(rs.next()){
+            while (rs.next()) {
                 Estanques estanque = new Estanques();
                 estanque.setIdEstanque(rs.getInt("idestanque"));
                 estanque.setNombre(rs.getString("nombre"));
@@ -119,7 +127,7 @@ public class EstanquesDAO implements CRUD<Estanques> {
                 lista.add(estanque);
             }
             return lista;
-        }catch (SQLException e){
+        } catch (SQLException e) {
             System.out.println(e.getMessage());
             return null;
         }
@@ -135,51 +143,56 @@ public class EstanquesDAO implements CRUD<Estanques> {
     public Boolean insert(Estanques data) {
         String sql = "INSERT INTO estanques(nombre, capacidad, estado, densidad, idclasificacion1," +
                 " idclasificacion2, idclasificacion3, idclasificacion4, idclasificacion5, tipo, hectarea) values(?,?,?,?,?,?,?,?,?,?,?)";
-//        PreparedStatement ps = null;
-//        System.out.println(data.getIdClasificacion1() + " > " + data.getIdClasificacion2() + " > " + data.getIdClasificacion3() + " > " + data.getIdClasificacion4() );
-        try{
-//            ps = ConnectionBD.getConexion().prepareStatement(sql);
-//            ps.setString(1, data.getNombre());
-//            ps.setString(2, data.getCapacidad());
-//            ps.setString(3, data.getEstado().name() );
-//            ps.setString(4, data.getDensidad());
-//            ps.setInt(5, data.getIdClasificacion1());
-//            if (data.getIdClasificacion2() == 0)
-//                ps.setNull(6, Types.INTEGER);
-//            else
-//                ps.setInt(6, data.getIdClasificacion2());
-//            if(data.getIdClasificacion3() == 0)
-//                ps.setNull(7, Types.INTEGER);
-//            else
-//                ps.setInt(7, data.getIdClasificacion3());
-//            if(data.getIdClasificacion4() == 0)
-//                ps.setNull(8, Types.INTEGER);
-//            else
-//                ps.setInt(8, data.getIdClasificacion4());
-//            if(data.getIdClasificacion5() == 0)
-//                ps.setNull(9, Types.INTEGER);
-//            else
-//                ps.setInt(9, data.getIdClasificacion5());
-//            ps.setString(10, data.getTipo().name());
-//            ps.setDouble(11, data.getHectarea());
-//            return ps.executeUpdate() > 0;
+        System.out.println("Param (estado): " + data.getEstado());
+        // PreparedStatement ps = null;
+        // System.out.println(data.getIdClasificacion1() + " > " +
+        // data.getIdClasificacion2() + " > " + data.getIdClasificacion3() + " > " +
+        // data.getIdClasificacion4() );
+        try {
+            // ps = ConnectionBD.getConexion().prepareStatement(sql);
+            // ps.setString(1, data.getNombre());
+            // ps.setString(2, data.getCapacidad());
+            // ps.setString(3, data.getEstado().name() );
+            // ps.setString(4, data.getDensidad());
+            // ps.setInt(5, data.getIdClasificacion1());
+            // if (data.getIdClasificacion2() == 0)
+            // ps.setNull(6, Types.INTEGER);
+            // else
+            // ps.setInt(6, data.getIdClasificacion2());
+            // if(data.getIdClasificacion3() == 0)
+            // ps.setNull(7, Types.INTEGER);
+            // else
+            // ps.setInt(7, data.getIdClasificacion3());
+            // if(data.getIdClasificacion4() == 0)
+            // ps.setNull(8, Types.INTEGER);
+            // else
+            // ps.setInt(8, data.getIdClasificacion4());
+            // if(data.getIdClasificacion5() == 0)
+            // ps.setNull(9, Types.INTEGER);
+            // else
+            // ps.setInt(9, data.getIdClasificacion5());
+            // ps.setString(10, data.getTipo().name());
+            // ps.setDouble(11, data.getHectarea());
+            // return ps.executeUpdate() > 0;
 
-            return  ConnectionBD.executeUpdate(new Connection[]{ConnectionBD.getConexion(), ConnectionBD.getConexionCloud()}, sql,
-                    new Object[]{
+            return ConnectionBD.executeUpdate(
+                    new Connection[] { ConnectionBD.getConexion(), ConnectionBD.getConexionCloud() }, sql,
+                    new Object[] {
                             data.getNombre(),
                             data.getCapacidad(),
                             data.getEstado().name(),
                             data.getDensidad(),
                             data.getIdClasificacion1(),
-                            (data.getIdClasificacion2() == 0  ? null : data.getIdClasificacion2()),
-                            (data.getIdClasificacion3() == 0  ? null : data.getIdClasificacion3()),
-                            (data.getIdClasificacion4() == 0  ? null : data.getIdClasificacion4()),
-                            (data.getIdClasificacion5() == 0  ? null : data.getIdClasificacion5()),
+                            (data.getIdClasificacion2() == 0 ? null : data.getIdClasificacion2()),
+                            (data.getIdClasificacion3() == 0 ? null : data.getIdClasificacion3()),
+                            (data.getIdClasificacion4() == 0 ? null : data.getIdClasificacion4()),
+                            (data.getIdClasificacion5() == 0 ? null : data.getIdClasificacion5()),
                             data.getTipo().name(),
                             data.getHectarea()
                     }, true);
-        }catch (SQLException e){
+        } catch (SQLException e) {
             System.out.print("Error insert Estanques, " + e.getMessage());
+            Constants.generarNotificacion("Estanques", "No se pudo insertar el estanque", 3).showError();
             return false;
         }
     }
@@ -194,53 +207,28 @@ public class EstanquesDAO implements CRUD<Estanques> {
     public Boolean update(Estanques data) {
         String sql = "UPDATE ESTANQUES SET nombre = ?, capacidad = ?, estado = ?, densidad = ?, idclasificacion1 = ?," +
                 " idclasificacion2 = ?, idclasificacion3 = ?, idclasificacion4 = ?, idclasificacion5 = ?, tipo = ?, hectarea = ? where idestanque = ?";
-//        PreparedStatement ps = null;
-        try{
-//            ps = ConnectionBD.getConexion().prepareStatement(sql);
-//            ps.setString(1, data.getNombre());
-//            ps.setString(2, data.getCapacidad());
-//            ps.setString(3, data.getEstado().name() );
-//            ps.setString(4, data.getDensidad());
-//            ps.setInt(5, data.getIdClasificacion1());
-//            if (data.getIdClasificacion2() == 0)
-//                ps.setNull(6, Types.INTEGER);
-//            else
-//                ps.setInt(6, data.getIdClasificacion2());
-//            if(data.getIdClasificacion3() == 0)
-//                ps.setNull(7, Types.INTEGER);
-//            else
-//                ps.setInt(7, data.getIdClasificacion3());
-//            if(data.getIdClasificacion4() == 0)
-//                ps.setNull(8, Types.INTEGER);
-//            else
-//                ps.setInt(8, data.getIdClasificacion4());
-//            if(data.getIdClasificacion5() == 0)
-//                ps.setNull(9, Types.INTEGER);
-//            else
-//                ps.setInt(9, data.getIdClasificacion5());
-//            ps.setString(10, data.getTipo().name());
-//            ps.setDouble(11, data.getHectarea());
-//            ps.setInt(12, data.getIdEstanque());
-//            return ps.executeUpdate() > 0;
-
-            return  ConnectionBD.executeUpdate(new Connection[]{ConnectionBD.getConexion(), ConnectionBD.getConexionCloud()}, sql,
-                    new Object[]{
+        // PreparedStatement ps = null;
+        try {
+            return ConnectionBD.executeUpdate(
+                    new Connection[] { ConnectionBD.getConexion(), ConnectionBD.getConexionCloud() }, sql,
+                    new Object[] {
                             data.getNombre(),
                             data.getCapacidad(),
                             data.getEstado().name(),
                             data.getDensidad(),
                             data.getIdClasificacion1(),
-                            (data.getIdClasificacion2() == 0  ? null : data.getIdClasificacion2()),
-                            (data.getIdClasificacion3() == 0  ? null : data.getIdClasificacion3()),
-                            (data.getIdClasificacion4() == 0  ? null : data.getIdClasificacion4()),
-                            (data.getIdClasificacion5() == 0  ? null : data.getIdClasificacion5()),
+                            (data.getIdClasificacion2() == 0 ? null : data.getIdClasificacion2()),
+                            (data.getIdClasificacion3() == 0 ? null : data.getIdClasificacion3()),
+                            (data.getIdClasificacion4() == 0 ? null : data.getIdClasificacion4()),
+                            (data.getIdClasificacion5() == 0 ? null : data.getIdClasificacion5()),
                             data.getTipo().name(),
                             data.getHectarea(),
                             data.getIdEstanque()
                     }, true);
-        }catch (SQLException e){
+        } catch (SQLException e) {
             System.out.printf("Error update Estanques, " + e.getMessage());
-            return null;
+            Constants.generarNotificacion("Estanques", "No se pudo actualizar el estanque", 3).showError();
+            return false;
         }
     }
 
@@ -253,17 +241,19 @@ public class EstanquesDAO implements CRUD<Estanques> {
     @Override
     public Boolean delete(Estanques data) {
         String sql = "DELETE FROM estanques where idEstanque = ?";
-//        PreparedStatement ps = null;
-        try{
-//            ps = ConnectionBD.getConexion().prepareStatement(sql);
-//            ps.setInt(1, data.getIdEstanque());
-//            return ps.executeUpdate() > 0;
-            return  ConnectionBD.executeUpdate(new Connection[]{ConnectionBD.getConexion(), ConnectionBD.getConexionCloud()}, sql,
-                    new Object[]{
+        // PreparedStatement ps = null;
+        try {
+            // ps = ConnectionBD.getConexion().prepareStatement(sql);
+            // ps.setInt(1, data.getIdEstanque());
+            // return ps.executeUpdate() > 0;
+            return ConnectionBD.executeUpdate(
+                    new Connection[] { ConnectionBD.getConexion(), ConnectionBD.getConexionCloud() }, sql,
+                    new Object[] {
                             data.getIdEstanque()
                     }, true);
-        }catch (SQLException e){
+        } catch (SQLException e) {
             System.out.printf("Error delete Estanques, " + e.getMessage());
+            Constants.generarNotificacion("Estanques", "No se pudo eliminar el estanque", 3).showError();
             return false;
         }
     }
